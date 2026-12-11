@@ -385,6 +385,7 @@
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 16px;
   }
+  .fc-genre { display: block; font-size: .72em; font-weight: 500; opacity: .72; letter-spacing: .02em; margin-top: .1em; }
   .fc-logo { width: 48px; height: 48px; display: block; transition: transform .35s ease; }
   .featured-card:hover .fc-logo { transform: translateY(-3px) rotate(-4deg); }
   .fc-icon {
@@ -1020,7 +1021,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <img class="fc-shot" src="shots/silex.webp" alt="Silex 0.1.0 — le port série d'un démarrage sous QEMU : la bannière du noyau, 249 Mio de mémoire utilisable, les contrôles de pagination et « boot: ok »" loading="lazy">
-        <div class="fc-title">Silex 🪨⚡</div>
+        <div class="fc-title">Silex 🪨⚡<span class="fc-genre">Système</span></div>
         <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust : <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche de rétrocompatibilité. Première étincelle, la <strong>0.1.0</strong> : un chargeur UEFI maison qui démarre le noyau… et sait aussi lancer <strong>Windows ou Linux</strong> depuis son menu, un noyau de 427 lignes qui vérifie ses propres tables de pages à chaque démarrage (jamais inscriptible <em>et</em> exécutable), et <strong>26 scénarios QEMU</strong> pour le prouver. Le bureau, le réseau et SSH viendront — pierre après pierre. Depuis, le noyau, le chargeur, la boîte à outils graphique, le compilateur, le répertoire d'applications, le système de fichiers, le coffre de mots de passe et la couche cryptographique ont chacun leur dépôt (voir plus bas, « Silex et ses pierres »). Décidé, pas encore construit : tout ce qui n'est pas dans le noyau, pilotes compris, tournera confiné en espace utilisateur ; comptes et écran de connexion ; mise à jour du système et magasin d'applications ; lanceur plein écran à grandes icônes et Alt-Tab ; effets visuels seulement avec le futur rendu sur carte graphique.</div>
         <div class="fc-tags">
           <span class="fc-tag">OS</span>
@@ -1394,9 +1395,9 @@
           <img class="fc-logo" src="logos/basalte.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <img class="fc-shot" src="shots/basalte.webp" alt="Basalte 0.6.5 — extrait de la sortie série du scénario boot sous QEMU : bannière, mémoire, contrôles de pagination, init démarré, « init: all checks passed »" loading="lazy">
-        <div class="fc-title">Basalte 🌋</div>
-        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; le reste vivra dans des processus isolés. Déjà là : mémoire du noyau, interruptions, objets et capacités, processus et ordonnanceur préemptif, KPTI et défenses contre l'exécution spéculative, et les premiers <strong>messages</strong> (<code>call</code>/<code>receive</code>/<code>reply</code>, chemin rapide). <strong>49 scénarios QEMU</strong> démarrent le vrai noyau pour le prouver. Pas encore de bureau ni de fichiers : le seul programme est un <code>init</code> de test. Jalon 1.6 (messages) clos en 0.6.0 ; sa relecture finale indépendante est en cours de correction. L'aller-retour sous 1 µs, visé, est <em>manqué</em> et consigné comme tel.</div>
+        <img class="fc-shot" src="shots/basalte.webp" alt="Basalte — extrait de la sortie série du scénario boot sous QEMU : bannière, mémoire, contrôles de pagination, init démarré, « init: all checks passed »" loading="lazy">
+        <div class="fc-title">Basalte 🌋<span class="fc-genre">Kernel</span></div>
+        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; le reste vivra dans des processus isolés. Déjà là : mémoire du noyau, interruptions, objets et capacités, processus et ordonnanceur préemptif, KPTI et défenses contre l'exécution spéculative, et les premiers <strong>messages</strong> (<code>call</code>/<code>receive</code>/<code>reply</code>, chemin rapide). <strong>49 scénarios QEMU</strong> démarrent le vrai noyau pour le prouver. Pas encore de bureau ni de fichiers : le seul programme est un <code>init</code> de test. Jalon 1.6 (messages) clos et relu, première release depuis la séparation : <strong>v0.6.6</strong> ; jalon 1.7 (<code>init</code>) ouvert en 0.6.7. L'aller-retour sous 1 µs, visé, est <em>manqué</em> et consigné comme tel.</div>
         <div class="fc-tags">
           <span class="fc-tag">micro-noyau</span>
           <span class="fc-tag">capacités</span>
@@ -1407,7 +1408,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">code 0.6.5 · pas de release</span>
+          <span class="fc-ver">v0.6.6 · release</span>
         </div>
       </a>
 
@@ -1418,7 +1419,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <img class="fc-shot" src="shots/galet.webp" alt="Galet 0.2.0 — captures réelles sous QEMU du menu de démarrage, en thème sombre puis en thème clair : panneau « Silex — démarrage », deux entrées, compte à rebours de 3 s" loading="lazy">
-        <div class="fc-title">Galet 🪨➡️</div>
+        <div class="fc-title">Galet 🪨➡️<span class="fc-genre">Amorceur</span></div>
         <div class="fc-desc">Le <strong>chargeur de démarrage</strong> de Silex, une application UEFI x86_64 en Rust qui remplace GRUB : menu des systèmes que le micrologiciel connaît, compte à rebours, chaînage vers leur chargeur (Windows, Linux…), puis chargement du noyau Basalte, tables de pages, carte mémoire et passage de la main. Depuis la <strong>0.2.0</strong>, le menu est <strong>dessiné par la boîte à outils Jaspe</strong> (binaire de 212 992 octets) ; testé par 28 scénarios QEMU dont six comparent des captures d'écran au pixel près. <em>Les captures ci-dessus sont de vraies captures de l'écran de QEMU, pas des maquettes.</em> Première release avec son binaire <code>BOOTX64.EFI</code>. Non signé : Secure Boot doit être désactivé.</div>
         <div class="fc-tags">
           <span class="fc-tag">UEFI</span>
@@ -1440,8 +1441,8 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <img class="fc-shot" src="shots/jaspe.webp" alt="Jaspe — planche réelle des widgets rendus par la boîte à outils sur le processeur : boutons, cases, segments, champs de saisie et listes, thème sombre" loading="lazy">
-        <div class="fc-title">Jaspe 💎</div>
-        <div class="fc-desc">La <strong>boîte à outils graphique</strong> de Silex, rendue sur le <strong>processeur</strong>, et son système de design (« pierre taillée » : surfaces opaques, coins à pans à 45°, icônes trichromes). Onze crates <code>no_std</code>, sans <code>unsafe</code> ni dépendance tierce : géométrie en virgule fixe, rastériseur anticrénelé, texte (bidirectionnel compris), icônes IconPark, thèmes et douze palettes, mise en page, widgets, menus et sous-menus, atlas de glyphes, profil de démarrage <code>jaspe-boot</code> ; les effets visuels (transparence, flou) n'existeront qu'avec le futur rendu sur carte graphique : sur le processeur, tout reste opaque et immédiat. Depuis la 0.38.0, le menu de démarrage a des icônes de tête, avec une place prête pour le logo de Silex. Testées par images de référence, tests de propriétés, entrées hostiles et Miri. Pas encore de compositeur ni de noyau dessous : seul le menu de Galet s'en sert, sous QEMU. <em>La capture est un rendu réel de Jaspe, pas une maquette.</em></div>
+        <div class="fc-title">Jaspe 💎<span class="fc-genre">Interface</span></div>
+        <div class="fc-desc">La <strong>boîte à outils graphique</strong> de Silex, rendue sur le <strong>processeur</strong>, et son système de design (« pierre taillée » : surfaces opaques, coins à pans à 45°, icônes trichromes). Onze crates <code>no_std</code>, sans <code>unsafe</code> ni dépendance tierce : géométrie en virgule fixe, rastériseur anticrénelé, texte (bidirectionnel compris), icônes IconPark, thèmes et douze palettes, mise en page, widgets, menus et sous-menus, atlas de glyphes, profil de démarrage <code>jaspe-boot</code> ; les effets visuels (transparence, flou) n'existeront qu'avec le futur rendu sur carte graphique : sur le processeur, tout reste opaque et immédiat. Depuis la 0.40.0, les logos des pierres et leur palette (accent bleu-vert du galet) sont dans la boîte à outils. Testées par images de référence, tests de propriétés, entrées hostiles et Miri. Pas encore de compositeur ni de noyau dessous : seul le menu de Galet s'en sert, sous QEMU. <em>La capture est un rendu réel de Jaspe, pas une maquette.</em></div>
         <div class="fc-tags">
           <span class="fc-tag">boîte à outils</span>
           <span class="fc-tag">rendu CPU</span>
@@ -1451,7 +1452,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.38.0 · release</span>
+          <span class="fc-ver">v0.40.0 · release</span>
         </div>
       </a>
 
@@ -1461,7 +1462,7 @@
           <img class="fc-logo" src="logos/geode.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <div class="fc-title">Géode 💠</div>
+        <div class="fc-title">Géode 💠<span class="fc-genre">Applications</span></div>
         <div class="fc-desc">Le <strong>répertoire d'applications</strong> de Silex : que l'installation soit sûre par construction — rien d'exécuté qui n'ait été vérifié, rien d'accordé qui n'ait été accepté. Chaque fichier d'un paquet est un « cristal » adressé par son empreinte (arbre de Merkle). Construits à ce jour : le format canonique, la fiche d'application, le fichier <code>.geode</code> déterministe, un outil <code>geode check/pack/inspect</code>, un fuzzing maison, et depuis la 0.5.0 les <strong>signatures et la chaîne de confiance</strong> : le client refuse chacune des attaques connues contre les dépôts de paquets, un test par attaque (Ed25519 seul pour l'instant). Dépôt et client restent à faire : Géode n'installe encore rien. Magasin d'applications et mise à jour du système : prévus, conçus, pas construits.</div>
         <div class="fc-tags">
           <span class="fc-tag">paquets</span>
@@ -1482,7 +1483,7 @@
           <img class="fc-logo" src="logos/pyrite.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <div class="fc-title">Pyrite 🔥</div>
+        <div class="fc-title">Pyrite 🔥<span class="fc-genre">Compilateur</span></div>
         <div class="fc-desc">Le <strong>compilateur Rust</strong> de Silex — pour que Silex compile Silex. Le plan : <code>rustc</code> avec <strong>Cranelift</strong> pour seul générateur de code, l'éditeur de liens <code>wild</code>, un assembleur et un outil de construction maison, la bibliothèque standard portée sans <code>libc</code>, chaque macro procédurale dans un processus sans aucune capacité. <strong>Conception seulement pour l'instant</strong> : étude de faisabilité sourcée et plans de jalons, aucun code, rien de mesuré.</div>
         <div class="fc-tags">
           <span class="fc-tag">compilateur</span>
@@ -1502,7 +1503,7 @@
           <img class="fc-logo" src="logos/ardoise.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <div class="fc-title">Ardoise 🪧</div>
+        <div class="fc-title">Ardoise 🪧<span class="fc-genre">Fichiers</span></div>
         <div class="fc-desc">Le <strong>système de fichiers</strong> de Silex : chaque bloc vérifié, chaque coupure survécue, chaque image traitée en ennemie. Tout l'arbre est en <strong>copie sur écriture</strong> : rien n'est réécrit en place sauf le superbloc, donc pas de journal à rejouer ni de <code>fsck</code> après une coupure. Une somme CRC32C dans chaque pointeur parent, et chaque champ d'une image est vérifié (un banc de fuzzing mute les champs d'images saines). Format v1 figé à l'octet, relu à l'identique par un lecteur Python indépendant. <strong>Lecture vérifiée seulement à ce jour</strong> : l'écriture en ligne, les quotas et le service sous Silex restent à faire ; le chiffrement par utilisateur est prévu, pas écrit. Un outil hôte <code>mkfs</code>/<code>ls</code>/<code>check</code> permet de l'essayer.</div>
         <div class="fc-tags">
           <span class="fc-tag">système de fichiers</span>
@@ -1523,7 +1524,7 @@
           <img class="fc-logo" src="logos/obsidienne.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <div class="fc-title">Obsidienne 🖤</div>
+        <div class="fc-title">Obsidienne 🖤<span class="fc-genre">Coffre</span></div>
         <div class="fc-desc">Le <strong>coffre de mots de passe</strong> de Silex : un service, <code>vaultd</code>, que <strong>aucune application ne lit</strong>. Elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié. Comme le verre volcanique noir et opaque dont elle porte le nom : on y voit son reflet, jamais à travers. <strong>Jalon O.1 clos, sur l'hôte</strong> : conception, format v1 spécifié à l'octet et sa crate <code>obsidienne-format</code>, six heures de fuzzing sans un défaut. Sa cryptographie vient désormais d'<strong>Onyx</strong>. Rien ne s'installe encore sur Silex : le moteur du coffre, c'est le jalon suivant.</div>
         <div class="fc-tags">
           <span class="fc-tag">coffre-fort</span>
@@ -1543,7 +1544,7 @@
           <img class="fc-logo" src="logos/onyx.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <div class="fc-title">Onyx 🔏</div>
+        <div class="fc-title">Onyx 🔏<span class="fc-genre">Cryptographie</span></div>
         <div class="fc-desc">La <strong>couche cryptographique commune</strong> de Silex. L'onyx, c'est la pierre où l'on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système. Chiffrement authentifié, dérivation de clés, Argon2id, SHA-256 et signatures Ed25519 strictes, derrière une interface qui empêche les bêtises : un nonce ne sert qu'une fois (le réutiliser ne compile pas), la séparation de domaine est obligatoire, les clés s'effacent. <strong>Rust seulement, aucune ligne de C</strong>, vérifié par <code>cargo tree</code>. Et dit sans détour : <strong>aucun audit publié</strong>, ni d'Onyx ni des crates qu'il enveloppe à leurs versions employées ; un audit est exigé avant toute 1.0, ce n'est pas une bibliothèque prête pour la production.</div>
         <div class="fc-tags">
           <span class="fc-tag">cryptographie</span>
