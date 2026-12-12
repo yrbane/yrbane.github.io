@@ -1397,7 +1397,7 @@
         </div>
         <img class="fc-shot" src="shots/basalte.webp" alt="Basalte — extrait de la sortie série du scénario boot sous QEMU : bannière, mémoire, contrôles de pagination, init démarré, « init: all checks passed »" loading="lazy">
         <div class="fc-title">Basalte 🌋<span class="fc-genre">Kernel</span></div>
-        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; le reste vivra dans des processus isolés. Déjà là : mémoire du noyau, interruptions, objets et capacités, processus et ordonnanceur préemptif, KPTI et défenses contre l'exécution spéculative, et les premiers <strong>messages</strong> (<code>call</code>/<code>receive</code>/<code>reply</code>, chemin rapide). <strong>49 scénarios QEMU</strong> démarrent le vrai noyau pour le prouver. Pas encore de bureau ni de fichiers : le seul programme est un <code>init</code> de test. Jalon 1.6 (messages) clos et relu, première release depuis la séparation : <strong>v0.6.6</strong> ; jalon 1.7 (<code>init</code>) ouvert en 0.6.7. L'aller-retour sous 1 µs, visé, est <em>manqué</em> et consigné comme tel.</div>
+        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; le reste vivra dans des processus isolés. Déjà là : mémoire du noyau, interruptions, objets et capacités, processus et ordonnanceur préemptif, KPTI et défenses contre l'exécution spéculative, et les premiers <strong>messages</strong> (<code>call</code>/<code>receive</code>/<code>reply</code>, chemin rapide). Pas encore de bureau ni de fichiers : le seul programme est un <code>init</code> de test. Jalon 1.6 (messages) clos et relu, première release depuis la séparation : <strong>v0.6.6</strong> ; jalon 1.7 (<code>init</code>) en cours. L'aller-retour sous 1 µs, visé, est <em>manqué</em> et consigné comme tel. <strong>Note de sécurité du dépôt :</strong> les versions 0.6.2 à 0.6.10 portent un usage après libération dans le noyau (constat C1 de la relecture indépendante du 2026-12-12), y compris la version 0.6.6 publiée sous tag : un processus sans privilège qui appelle (<code>call</code>) un receveur d'un processus mourant en déplaçant dans le message la dernière poignée de l'<code>Endpoint</code> fait rendre l'enregistrement de cet objet avant que le noyau n'y inscrive l'appelant en attente — écriture dans de la mémoire libérée, puis double libération. Corrigé en 0.6.11 (l'appelant tient l'<code>Endpoint</code> avant la livraison ; preuve sous QEMU par la sonde <code>uaf:</code>), pas encore publié sous tag. N'utilisez aucune version de 0.6.2 à 0.6.10.</div>
         <div class="fc-tags">
           <span class="fc-tag">micro-noyau</span>
           <span class="fc-tag">capacités</span>
@@ -1452,7 +1452,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.40.0 · release</span>
+          <span class="fc-ver">v0.41.3 · release</span>
         </div>
       </a>
 
@@ -1473,7 +1473,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.4.0 · code 0.5.0</span>
+          <span class="fc-ver">v0.5.1 · release</span>
         </div>
       </a>
 
@@ -1504,7 +1504,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Ardoise 🪧<span class="fc-genre">Fichiers</span></div>
-        <div class="fc-desc">Le <strong>système de fichiers</strong> de Silex : chaque bloc vérifié, chaque coupure survécue, chaque image traitée en ennemie. Tout l'arbre est en <strong>copie sur écriture</strong> : rien n'est réécrit en place sauf le superbloc, donc pas de journal à rejouer ni de <code>fsck</code> après une coupure. Une somme CRC32C dans chaque pointeur parent, et chaque champ d'une image est vérifié (un banc de fuzzing mute les champs d'images saines). Format v1 figé à l'octet, relu à l'identique par un lecteur Python indépendant. <strong>Lecture vérifiée seulement à ce jour</strong> : l'écriture en ligne, les quotas et le service sous Silex restent à faire ; le chiffrement par utilisateur est prévu, pas écrit. Un outil hôte <code>mkfs</code>/<code>ls</code>/<code>check</code> permet de l'essayer.</div>
+        <div class="fc-desc">Le <strong>système de fichiers</strong> de Silex : chaque bloc vérifié, chaque coupure survécue, chaque image traitée en ennemie. Tout l'arbre est en <strong>copie sur écriture</strong> : rien n'est réécrit en place sauf le superbloc, donc pas de journal à rejouer ni de <code>fsck</code> après une coupure. Une somme CRC32C dans chaque pointeur parent, et chaque champ d'une image est vérifié (un banc de fuzzing mute les champs d'images saines). Format v2, première relecture adverse close et ses 21 constats corrigés. <strong>Lecture vérifiée, écriture en cours (jalon A.2)</strong> : le service sous Silex reste à faire ; le chiffrement par utilisateur est prévu, pas écrit. Un outil hôte <code>mkfs</code>/<code>ls</code>/<code>check</code> permet de l'essayer.</div>
         <div class="fc-tags">
           <span class="fc-tag">système de fichiers</span>
           <span class="fc-tag">copie sur écriture</span>
@@ -1514,7 +1514,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.2.0 · code 0.2.2</span>
+          <span class="fc-ver">v0.3.1 · release</span>
         </div>
       </a>
 
@@ -1525,7 +1525,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Obsidienne 🖤<span class="fc-genre">Coffre</span></div>
-        <div class="fc-desc">Le <strong>coffre de mots de passe</strong> de Silex : un service, <code>vaultd</code>, que <strong>aucune application ne lit</strong>. Elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié. Comme le verre volcanique noir et opaque dont elle porte le nom : on y voit son reflet, jamais à travers. <strong>Jalon O.1 clos, sur l'hôte</strong> : conception, format v1 spécifié à l'octet et sa crate <code>obsidienne-format</code>, six heures de fuzzing sans un défaut. Sa cryptographie vient désormais d'<strong>Onyx</strong>. Rien ne s'installe encore sur Silex : le moteur du coffre, c'est le jalon suivant.</div>
+        <div class="fc-desc">Le <strong>coffre de mots de passe</strong> de Silex : un service, <code>vaultd</code>, que <strong>aucune application ne lit</strong>. Elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié. Comme le verre volcanique noir et opaque dont elle porte le nom : on y voit son reflet, jamais à travers. <strong>Jalon O.1 clos, jalon O.2 (moteur du coffre) en cours, sur l'hôte</strong> : conception, format v1 spécifié à l'octet et sa crate <code>obsidienne-format</code>, six heures de fuzzing sans un défaut. Sa cryptographie vient désormais d'<strong>Onyx</strong>. Rien ne s'installe encore sur Silex : le moteur du coffre (jalon O.2) est en cours, sur l'hôte.</div>
         <div class="fc-tags">
           <span class="fc-tag">coffre-fort</span>
           <span class="fc-tag">cryptographie</span>
@@ -1534,7 +1534,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.2.1 · release</span>
+          <span class="fc-ver">v0.2.9 · release</span>
         </div>
       </a>
 
@@ -1545,7 +1545,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Onyx 🔏<span class="fc-genre">Cryptographie</span></div>
-        <div class="fc-desc">La <strong>couche cryptographique commune</strong> de Silex. L'onyx, c'est la pierre où l'on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système. Chiffrement authentifié, dérivation de clés, Argon2id, SHA-256 et signatures Ed25519 strictes, derrière une interface qui empêche les bêtises : un nonce ne sert qu'une fois (le réutiliser ne compile pas), la séparation de domaine est obligatoire, les clés s'effacent. <strong>Rust seulement, aucune ligne de C</strong>, vérifié par <code>cargo tree</code>. Et dit sans détour : <strong>aucun audit publié</strong>, ni d'Onyx ni des crates qu'il enveloppe à leurs versions employées ; un audit est exigé avant toute 1.0, ce n'est pas une bibliothèque prête pour la production.</div>
+        <div class="fc-desc">La <strong>couche cryptographique commune</strong> de Silex. L'onyx, c'est la pierre où l'on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système. Chiffrement authentifié, dérivation de clés, Argon2id, SHA-256 et signatures Ed25519 strictes, derrière une interface qui empêche les bêtises : un nonce ne sert qu'une fois (le réutiliser ne compile pas), la séparation de domaine est obligatoire, les clés s'effacent. <strong>Rust seulement, aucune ligne de C</strong>, vérifié par <code>cargo tree</code>. Deux relectures indépendantes y ont trouvé des défauts, tous corrigés (jusqu'à la 0.13.0). Et dit sans détour : <strong>aucun audit publié</strong>, ni d'Onyx ni des crates qu'il enveloppe à leurs versions employées ; un audit est exigé avant toute 1.0, ce n'est pas une bibliothèque prête pour la production.</div>
         <div class="fc-tags">
           <span class="fc-tag">cryptographie</span>
           <span class="fc-tag">Rust sans C</span>
@@ -1554,7 +1554,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.2.0 · release</span>
+          <span class="fc-ver">v0.13.0 · release</span>
         </div>
       </a>
 
