@@ -1022,9 +1022,9 @@
           <img class="fc-logo" src="logos/silex.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <img class="fc-shot" src="shots/silex.webp" alt="Silex 0.24.0 — captures de machine virtuelle (QEMU + OVMF) : l'explorateur Fichiers sur volume en mémoire à gauche, l'application Matériel à droite" loading="lazy">
+        <img class="fc-shot" src="shots/silex.webp" alt="Silex 0.26.0 — captures de machine virtuelle (QEMU + OVMF) : l'explorateur Fichiers sur volume en mémoire à gauche, l'application Matériel à droite" loading="lazy">
         <div class="fc-title">Silex 🪨⚡<span class="fc-genre">Système</span></div>
-        <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust — <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche héritée — qui <strong>démarre déjà jusqu'à son bureau sur une vraie machine</strong> ! Sur un portable du commerce (une seule machine essayée) : bureau graphique, application <strong>Matériel</strong>, explorateur <strong>Fichiers</strong>, <strong>souris USB</strong> et <strong>arrêt</strong> de la machine. Sous machine virtuelle (QEMU + OVMF), en plus : <strong>Notes</strong> qui enregistre dans un fichier et diagnostic de l'écran. Dit sans fard : les fichiers restent en mémoire (rien ne survit à l'arrêt), il n'y a encore ni pilote de disque, ni réseau, ni terminal, et l'écran est resté en 800 × 600 sur la machine essayée. Assemblé à partir de dix pierres (voir plus bas, « Silex et ses pierres », et le site <code>silex-forge.github.io</code>).</div>
+        <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust — <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche héritée — qui <strong>démarre déjà jusqu'à son bureau sur une vraie machine</strong> ! Sur un portable du commerce (clé <strong>0.22.0</strong>, une seule machine essayée) : bureau graphique, application <strong>Matériel</strong>, explorateur <strong>Fichiers</strong>, <strong>souris USB</strong> et <strong>arrêt</strong> propre. En <strong>0.26.0</strong> sous machine virtuelle (QEMU + OVMF), en plus : <strong>Galet 0.8.1</strong> (résolution native jusqu'à 3 840 × 2 400 sans jamais descendre sous celle du micrologiciel, menu habillé, erreurs en français), <strong>Notes</strong> qui enregistre sans écraser l'ancien texte et prévient avant de perdre une modification, et diagnostic complet de l'écran. Dit sans fard : rien de postérieur à la clé 0.22.0 n'a encore tourné sur matériel réel, les fichiers restent en mémoire (rien ne survit à l'arrêt), il n'y a encore ni pilote de disque, ni réseau, ni terminal, et l'écran était resté en 800 × 600 sur la machine essayée. Assemblé à partir de dix pierres (voir plus bas et <code>silex-forge.github.io</code>).</div>
         <div class="fc-tags">
           <span class="fc-tag">OS</span>
           <span class="fc-tag">micro-noyau</span>
@@ -1034,7 +1034,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.24.0 · release</span>
+          <span class="fc-ver">v0.26.0 · release</span>
         </div>
       </a>
 
@@ -1400,16 +1400,16 @@
         </div>
         <img class="fc-shot" src="shots/silex-site.webp" alt="Site officiel de Silex (silex-forge.github.io) en thème sombre : présentation du système, état d'avancement et les dix pierres" loading="lazy">
         <div class="fc-title">silex-forge.github.io 🌐<span class="fc-genre">Vitrine</span></div>
-        <div class="fc-desc">Le <strong>site du projet Silex</strong> (français et anglais) : état d'avancement honnête entre ce qui a tourné sur une vraie machine et ce qui reste en machine virtuelle, captures du premier bureau, fiches des dix pierres, schéma d'architecture, feuille de route et liens directs vers les dépôts et releases.</div>
+        <div class="fc-desc">Le <strong>site du projet Silex</strong> (français et anglais, <strong>v1.7.0</strong>) : état d'avancement honnête entre ce qui a tourné sur une vraie machine et ce qui reste en machine virtuelle, captures du premier bureau et de Galet 0.8, tableau comparatif <strong>« Galet face à GRUB »</strong> sans maquillage, fiches des dix pierres, schéma d'architecture, feuille de route et liens directs vers les dépôts et releases.</div>
         <div class="fc-tags">
           <span class="fc-tag">site statique</span>
           <span class="fc-tag">FR / EN</span>
-          <span class="fc-tag">architecture</span>
+          <span class="fc-tag">Galet face à GRUB</span>
           <span class="fc-tag">feuille de route</span>
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Visiter le site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">silex-forge.github.io</span>
+          <span class="fc-ver">v1.7.0 · silex-forge.github.io</span>
         </div>
       </a>
 
@@ -1421,7 +1421,7 @@
         </div>
         <img class="fc-shot" src="shots/basalte.webp" alt="Basalte — extrait de la sortie série du scénario boot sous QEMU : bannière, mémoire, contrôles de pagination, init démarré, « init: all checks passed »" loading="lazy">
         <div class="fc-title">Basalte 🌋<span class="fc-genre">Kernel</span></div>
-        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; pilotes, fichiers et bureau tournent dans des processus isolés supervisés par <code>init</code>. En <strong>0.8.1</strong> : noyau livré sans appels de développement, journal des services (capacité <code>log</code>), <strong>arrêt ACPI</strong> de la machine (capacité <code>power</code>, vu sur un portable du commerce), réveil des autres cœurs, traces sur l'écran GOP, et <strong>note de sécurité close</strong> (l'usage après libération des versions 0.6.2–0.6.10 est corrigé depuis 0.6.11).</div>
+        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; pilotes, fichiers et bureau tournent dans des processus isolés supervisés par <code>init</code>. En <strong>0.10.1</strong> : noyau livré qui annonce sa variante (<code>kernel: shipped</code>, sans appels de développement), <strong>tables SMBIOS</strong> remises en copie scellée à un seul service (capacité <code>smbios</code>), journal des services (<code>log</code>), <strong>arrêt ACPI</strong> (<code>power</code>, vu sur un portable du commerce avec la 0.7.16), réveil des autres cœurs, traces sur l'écran GOP, 95 scénarios QEMU et note de sécurité close (usage après libération 0.6.2–0.6.10 corrigé depuis 0.6.11). Silex 0.26.0 épingle encore 0.7.17 ; rien de postérieur à 0.7.16 n'a tourné sur matériel réel.</div>
         <div class="fc-tags">
           <span class="fc-tag">micro-noyau</span>
           <span class="fc-tag">capacités</span>
@@ -1432,7 +1432,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.8.1 · release</span>
+          <span class="fc-ver">v0.10.1 · release</span>
         </div>
       </a>
 
@@ -1442,19 +1442,19 @@
           <img class="fc-logo" src="logos/galet.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <img class="fc-shot" src="shots/galet.webp" alt="Galet — captures réelles sous QEMU du menu de démarrage, en thème sombre puis en thème clair : panneau « Silex — démarrage », deux entrées dont Silex avec son logo, compte à rebours de 3 s" loading="lazy">
+        <img class="fc-shot" src="shots/galet.webp" alt="Galet 0.8 — capture réelle en machine virtuelle (QEMU + OVMF, 2 560 × 1 600) du menu de démarrage habillé : panneau « Silex — démarrage » avec Silex, son logo et « Silex — diagnostic », mode d'écran et aide des touches en bas" loading="lazy">
         <div class="fc-title">Galet 🪨➡️<span class="fc-genre">Amorceur</span></div>
-        <div class="fc-desc">Le <strong>chargeur de démarrage</strong> UEFI x86_64 de Silex, en Rust, qui remplace GRUB : menu graphique dessiné par Jaspe avec le logo de Silex, chaînage vers les autres systèmes (Windows, Linux…), chargement de Basalte et récupération du journal préservé dans <code>\silex\dmesg.log</code>. En <strong>0.6.0</strong> : lecture de toutes les sorties GOP, mode sûr (Échap), <strong>diagnostic de l'écran</strong> et <strong>choix manuel du mode</strong> aux flèches dans le menu (vus sous QEMU ; sur le portable essayé, l'écran est resté en 800 × 600 sans cause établie). Non signé : Secure Boot doit être désactivé.</div>
+        <div class="fc-desc">Un <strong>chargeur UEFI x86_64 en Rust de 294 Ko, sans une ligne de C</strong>, qui remplace GRUB pour démarrer Silex : menu graphique dessiné par Jaspe avec le logo de Silex, chaînage vers les autres systèmes (Windows, Linux…), chargement de Basalte et récupération du journal dans <code>\silex\dmesg.log</code>. En <strong>0.8.1</strong> : prend la <strong>résolution native</strong> de l'écran jusqu'à 3 840 × 2 400 parmi toutes les sorties GOP <strong>sans jamais descendre sous celle du micrologiciel</strong> (et réessaie si un mode est refusé), <strong>menu habillé</strong> avec le mode d'écran, sa raison et l'aide des touches, choix manuel aux flèches, mode sûr (Échap), <strong>erreurs expliquées en français</strong>, rapport de diagnostic complet et transmission du point d'entrée SMBIOS au noyau — avec un tableau comparatif honnête <strong>« Galet face à GRUB »</strong> sur <code>silex-forge.github.io/#galet-grub</code>. <em>Capture réelle sous QEMU ; pas encore essayé sur matériel réel depuis la 0.6.0.</em> Non signé : Secure Boot doit être désactivé.</div>
         <div class="fc-tags">
           <span class="fc-tag">UEFI</span>
-          <span class="fc-tag">chargeur</span>
+          <span class="fc-tag">294 Ko sans C</span>
           <span class="fc-tag">remplace GRUB</span>
           <span class="fc-tag">no_std</span>
           <span class="fc-tag">Miri</span>
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.6.0 · release</span>
+          <span class="fc-ver">v0.8.1 · release</span>
         </div>
       </a>
 
@@ -1485,9 +1485,9 @@
           <img class="fc-logo" src="logos/jaspe.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <img class="fc-shot" src="shots/jaspe.webp" alt="Jaspe 0.59.0 — capture réelle en machine virtuelle (QEMU + OVMF) : l'application Notes qui enregistre essai.txt sur le bureau de Silex" loading="lazy">
+        <img class="fc-shot" src="shots/jaspe.webp" alt="Jaspe 0.60.1 — capture réelle en machine virtuelle (QEMU + OVMF) : l'application Notes qui enregistre essai.txt sur le bureau de Silex" loading="lazy">
         <div class="fc-title">Jaspe 💎<span class="fc-genre">Interface</span></div>
-        <div class="fc-desc">La <strong>boîte à outils graphique</strong> de Silex, rendue sur le <strong>processeur</strong>, et son système de design (« pierre taillée ») : crates <code>no_std</code> sans <code>unsafe</code> ni dépendance tierce. En <strong>0.59.0</strong>, Jaspe dessine le <strong>premier bureau complet</strong> de Silex : lanceur plein écran, Alt-Tab, échelle entière (×1/×2/×3), pilotage au clavier seul, explorateur <strong>Fichiers</strong>, inventaire <strong>Matériel</strong> (fonctions PCI nommées) et <strong>Notes</strong> qui ouvre et enregistre un fichier (sous QEMU). Effets visuels (transparence, flou) réservés au futur rendu GPU. <em>La capture est une vraie capture en machine virtuelle, plus une maquette.</em></div>
+        <div class="fc-desc">La <strong>boîte à outils graphique</strong> de Silex, rendue sur le <strong>processeur</strong>, et son système de design (« pierre taillée ») : crates <code>no_std</code> sans <code>unsafe</code> ni dépendance tierce. En <strong>0.60.1</strong>, Jaspe dessine le <strong>premier bureau complet</strong> de Silex : lanceur plein écran, Alt-Tab, échelle entière (×1/×2/×3), pilotage au clavier seul, explorateur <strong>Fichiers</strong> (<code>F2</code> renomme), inventaire <strong>Matériel</strong> (fonctions PCI nommées) et <strong>Notes</strong> qui ouvre et enregistre un fichier, <strong>prévient avant de perdre un texte modifié</strong> et laisse corriger une ligne (sous QEMU). Effets visuels (transparence, flou) réservés au futur rendu GPU. <em>La capture est une vraie capture en machine virtuelle, plus une maquette.</em></div>
         <div class="fc-tags">
           <span class="fc-tag">boîte à outils</span>
           <span class="fc-tag">bureau</span>
@@ -1497,7 +1497,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.59.0 · release</span>
+          <span class="fc-ver">v0.60.1 · release</span>
         </div>
       </a>
 
@@ -1742,8 +1742,8 @@
     </p>
     <div class="demo-gallery">
       <a class="demo-tile" href="https://silex-forge.github.io/">
-        <img src="shots/silex-site.webp" alt="Site officiel de Silex" loading="lazy">
-        <span>silex-forge.github.io — Site du projet Silex</span>
+        <img src="shots/silex-site.webp" alt="Site officiel de Silex (v1.7.0)" loading="lazy">
+        <span>silex-forge.github.io &mdash; site du projet Silex (v1.7.0) : état honnête, bureau et Galet face à GRUB 🪨</span>
       </a>
       <a class="demo-tile" href="https://nethttp.net">
         <img src="shots/micro-blog-static.webp" alt="micro-blog-static" loading="lazy">
