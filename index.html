@@ -1022,9 +1022,9 @@
           <img class="fc-logo" src="logos/silex.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <img class="fc-shot" src="shots/silex.webp" alt="Silex 0.36.0 — captures de machine virtuelle (QEMU + OVMF) : l'explorateur Fichiers sur partition d'essai persistante à gauche, l'application Réglages et le panneau Réseau connecté sur virtio-net à droite" loading="lazy">
+        <img class="fc-shot" src="shots/silex.webp" alt="Silex 0.42.0 — captures de machine virtuelle (QEMU + OVMF) : l'application Réglages et le panneau Réseau connecté sur virtio-net à gauche, l'application Terminal en session d'écho à droite" loading="lazy">
         <div class="fc-title">Silex 🪨⚡<span class="fc-genre">Système</span></div>
-        <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust — <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche héritée — qui <strong>démarre déjà jusqu'à son bureau sur une vraie machine</strong> ! Sur un portable du commerce (clé antérieure, une seule machine essayée) : bureau graphique en 800 × 600, application <strong>Matériel</strong>, explorateur <strong>Fichiers</strong> en mémoire, <strong>souris USB</strong> et <strong>arrêt</strong> propre. En <strong>0.36.0</strong> (« À chacun son dossier ») sous machine virtuelle (QEMU + OVMF, 26 scénarios), ça avance vite : <strong>fichiers et réglages persistants</strong> sur la partition d'essai NVMe <code>silex-essai</code> (avec repli en mémoire), <strong>dossiers privés par service</strong> (Ardoise 0.17.0, le bureau n'atteint pas les dossiers de <code>reglagesd</code> ni de <code>reseau</code>), lecture seule ext4 au journal, <strong>Réglages à treize catégories</strong> et <strong>panneau Réseau</strong> de Jaspe 0.65.0 sur <code>virtio-net</code> (DHCP, DNS, TCP), <strong>Wi-Fi WPA2-Personnel</strong> éprouvé avec une carte réelle prêtée à QEMU par VFIO sous IOMMU Intel VT-d (et éteinte avant l'arrêt), <strong>Galet 0.8.1</strong> (résolution native jusqu'à 3 840 × 2 400, menu habillé, erreurs en français) et <strong>Notes</strong> qui enregistre sans écraser l'ancien texte. Dit sans fard : disque NVMe, fichiers et réglages persistants, dossiers privés, réseau, Wi-Fi direct sur machine réelle et Galet 0.8.1 n'ont pas tourné sur matériel réel (machine virtuelle seulement), et il n'y a encore ni carte Ethernet réelle, ni terminal, ni applications isolées dans le bureau. Assemblé à partir de dix pierres (voir plus bas et <code>silex-forge.github.io</code>).</div>
+        <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust — <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche héritée — qui <strong>démarre déjà jusqu'à son bureau sur une vraie machine</strong> ! Sur un portable du commerce (clé antérieure, une seule machine essayée) : bureau graphique en 800 × 600, application <strong>Matériel</strong>, explorateur <strong>Fichiers</strong> en mémoire, <strong>souris USB</strong> et <strong>arrêt</strong> propre. En <strong>0.42.0</strong> (« Chacun sa classe, rien que son entrée ») sous machine virtuelle (QEMU + OVMF, 32 scénarios), ça avance vite : affichage <strong><code>virtio-gpu</code> 2D</strong> avec curseur matériel et repli sur le micrologiciel, <strong>droits PCI par classe exacte</strong> (Quartz 0.34.0, inventaire sans capacité matérielle) et accès borné à une seule entrée de l'image (<code>boot-entry:</code> de Basalte 0.29.0, plus aucun service ne tient <code>boot-image</code>), <strong>fichiers et réglages persistants</strong> sur la partition d'essai NVMe <code>silex-essai</code> avec <strong>dossiers privés et quotas à place gardée</strong> (Ardoise 0.18.0), lecture seule ext4 au journal, <strong>Fichiers</strong> avec copier-couper-coller et historique, <strong>Réglages à treize catégories</strong>, panneau Réseau et première fenêtre <strong>Terminal</strong> (session d'écho sans shell) de Jaspe 0.68.0, réseau sur <code>virtio-net</code> (DHCP, DNS, TCP, sonde HTTPS/TLS 1.3 sur l'image d'essai via Onyx 0.17.0), Wi-Fi WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO sous IOMMU Intel VT-d (aucune carte essayée en 0.42.0) et <strong>Galet 0.8.1</strong> (résolution native jusqu'à 3 840 × 2 400, menu habillé, erreurs en français). Dit sans fard : tout ce qui suit la clé antérieure (disque NVMe, fichiers et réglages persistants, quotas, <code>virtio-gpu</code>, réseau, Wi-Fi direct sur machine réelle, Terminal et Galet 0.8.1) n'a pas tourné sur matériel réel (machine virtuelle seulement), et il n'y a encore ni carte Ethernet réelle, ni shell derrière Terminal, ni applications isolées dans le bureau. Assemblé à partir de dix pierres (voir plus bas et <code>silex-forge.github.io</code>).</div>
         <div class="fc-tags">
           <span class="fc-tag">OS</span>
           <span class="fc-tag">micro-noyau</span>
@@ -1034,7 +1034,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.36.0 · release</span>
+          <span class="fc-ver">v0.42.0 · release</span>
         </div>
       </a>
 
@@ -1400,7 +1400,7 @@
         </div>
         <img class="fc-shot" src="shots/silex-site.webp" alt="Site officiel de Silex (silex-forge.github.io) en thème sombre : présentation du système, état d'avancement et les dix pierres" loading="lazy">
         <div class="fc-title">silex-forge.github.io 🌐<span class="fc-genre">Vitrine</span></div>
-        <div class="fc-desc">Le <strong>site du projet Silex</strong> (français et anglais, <strong>v1.9.0</strong>) : état d'avancement honnête entre ce qui a tourné sur une vraie machine et ce qui reste en machine virtuelle (dossiers privés, Réglages, réseau, Wi-Fi sous VFIO, <code>virtio-gpu</code> et Pyrite qui construit le noyau sous QEMU), captures du premier bureau et de Galet 0.8.1, tableau comparatif <strong>« Galet face à GRUB »</strong> sans maquillage, fiches des dix pierres, schéma d'architecture, feuille de route et liens directs vers les dépôts et releases.</div>
+        <div class="fc-desc">Le <strong>site du projet Silex</strong> (français et anglais, <strong>v1.10.0</strong>) : état d'avancement honnête entre ce qui a tourné sur une vraie machine et ce qui reste en machine virtuelle (droits PCI resserrés, <code>boot-entry:</code>, <code>virtio-gpu</code>, quotas Ardoise, Réglages, réseau et sonde HTTPS/TLS 1.3, Terminal en écho et noyau Basalte reproductible par Pyrite sous QEMU), captures du premier bureau et de Galet 0.8.1, tableau comparatif <strong>« Galet face à GRUB »</strong> sans maquillage, fiches des dix pierres, schéma d'architecture, feuille de route et liens directs vers les dépôts et releases.</div>
         <div class="fc-tags">
           <span class="fc-tag">site statique</span>
           <span class="fc-tag">FR / EN</span>
@@ -1409,7 +1409,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Visiter le site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v1.9.0 · silex-forge.github.io</span>
+          <span class="fc-ver">v1.10.0 · silex-forge.github.io</span>
         </div>
       </a>
 
@@ -1421,7 +1421,7 @@
         </div>
         <img class="fc-shot" src="shots/basalte.webp" alt="Basalte — extrait de la sortie série du scénario boot sous QEMU : bannière, mémoire, contrôles de pagination, init démarré, « init: all checks passed »" loading="lazy">
         <div class="fc-title">Basalte 🌋<span class="fc-genre">Kernel</span></div>
-        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; pilotes, fichiers et bureau tournent dans des processus isolés supervisés par <code>init</code>. En <strong>0.25.0</strong> (« Une pile par cœur, gardée et assez grande ») : <strong>ordonnancement sur tous les cœurs</strong> (invalidation des TLB entre cœurs), <strong>IOMMU Intel VT-d</strong> (confinement DMA par fonction PCI, blocs DMA à la demande, pages épinglées <code>memory_pin</code> et remappage des interruptions), image de démarrage partagée en lecture seule sans copie, horloge monotone et heure murale réglable par capacité <code>Clock</code>, zones d'affichage dérivables, bancs indépendants de la fréquence de l'hôte, <strong>pile de 256 Kio avec page de garde par cœur</strong> et piles de secours IST de 64 Kio, tables SMBIOS scellées, arrêt ACPI et 111 scénarios QEMU. Les défauts de sécurité trouvés lors des premières relectures sont corrigés ; cette 0.25.0 n'est pas encore adoptée dans Silex 0.36.0 ni essayée sur matériel réel.</div>
+        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; pilotes, fichiers et bureau tournent dans des processus isolés supervisés par <code>init</code>. En <strong>0.29.0</strong> (« Une entrée de l'image », adopté dans Silex 0.42.0, 116 scénarios QEMU) : <strong>ordonnancement sur tous les cœurs</strong> (invalidation des TLB entre cœurs et interruptions dirigées vers un cœur choisi), <strong>IOMMU Intel VT-d</strong> (confinement DMA par fonction PCI, blocs DMA à la demande, pages épinglées et remappage des interruptions), <strong>32 capacités par service</strong>, <strong><code>boot-entry:</code></strong> (fenêtre en lecture seule sur une seule entrée de l'image de démarrage, sans exposer ni sa table ni les autres entrées), durcissement de l'ABI (mémoire écrivable et exécutable refusée, <code>memory_attach</code> en écriture soumis au droit <code>WRITE</code>, fuzz sur 4 cœurs), <strong>pile de 256 Kio avec page de garde par cœur</strong> et piles de secours IST de 64 Kio, horloge monotone et heure murale réglable par capacité <code>Clock</code>, tables SMBIOS scellées et arrêt ACPI. Cette 0.29.0 n'a pas encore été essayée sur matériel réel.</div>
         <div class="fc-tags">
           <span class="fc-tag">micro-noyau</span>
           <span class="fc-tag">capacités</span>
@@ -1432,7 +1432,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.25.0 · release</span>
+          <span class="fc-ver">v0.29.0 · release</span>
         </div>
       </a>
 
@@ -1465,7 +1465,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Quartz 🔮<span class="fc-genre">Pilotes</span></div>
-        <div class="fc-desc">Les <strong>pilotes en espace utilisateur</strong> de Silex : un processus confiné par pilote, logique pure sans dépendance tierce ni code C. En <strong>0.32.0</strong> (« Le pilote meurt, l'écran reste ») : pilote graphique <strong><code>virtio-gpu</code> 2D</strong> (<code>quartz-gpud</code> sous QEMU uniquement : curseur matériel, changement de définition à chaud et repli sur l'écran du micrologiciel si le pilote meurt puis reprise au redémarrage), pilote <strong>Wi-Fi</strong> (<code>quartz-wifid</code>, éprouvé avec une carte réelle prêtée à QEMU par VFIO), confinement DMA par <strong>IOMMU</strong> dans <code>quartz-devmgr</code>, pilote réseau <strong><code>virtio-net</code></strong> (<code>quartz-netd</code>, sous QEMU uniquement), pilote de <strong>disque NVMe</strong> (<code>quartz-nvmed</code>, lecture seule par défaut, relais d'écriture borné à <code>silex-essai</code>, sous QEMU uniquement), pilotes <strong>PS/2</strong> et <strong>USB xHCI</strong> (clavier et souris) et inventaire matériel. Sur un portable du commerce : souris USB active (seule partie essayée sur matériel réel). Limites dites : pas de carte graphique ou Ethernet réelle, pas de Wi-Fi direct sur machine réelle, ni disque réel essayé, ni concentrateur USB, ni pavé tactile.</div>
+        <div class="fc-desc">Les <strong>pilotes en espace utilisateur</strong> de Silex : un processus confiné par pilote, logique pure sans dépendance tierce ni code C. En <strong>0.34.0</strong> (« Rien que son entrée », adopté dans Silex 0.42.0) : chaque pilote ne reçoit plus que sa <strong>classe PCI exacte</strong> (filaire et Wi-Fi séparés), <code>quartz-inventory</code> ne tient plus aucune capacité matérielle, et le pilote Wi-Fi <code>quartz-wifid</code> ne lit plus toute l'image de démarrage mais la seule entrée de son micrologiciel par <code>boot-entry:</code> (lecture jouée sous QEMU sans carte Wi-Fi en 0.34.0 ; Wi-Fi éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO). Plus <strong><code>virtio-gpu</code> 2D</strong> (<code>quartz-gpud</code> branché au bureau sous QEMU : curseur matériel, changement de définition à chaud et repli sur l'écran du micrologiciel), confinement DMA par <strong>IOMMU</strong> dans <code>quartz-devmgr</code>, <strong><code>virtio-net</code></strong> (<code>quartz-netd</code>, sous QEMU uniquement), <strong>NVMe</strong> (<code>quartz-nvmed</code>, lecture seule par défaut, relais d'écriture borné à <code>silex-essai</code>, sous QEMU uniquement), <strong>PS/2</strong> et <strong>USB xHCI</strong>. Sur un portable du commerce : souris USB active (seule partie essayée sur matériel réel). Limites dites : pas de carte graphique ou Ethernet réelle, pas de Wi-Fi direct sur machine réelle, ni disque réel essayé, ni concentrateur USB, ni pavé tactile.</div>
         <div class="fc-tags">
           <span class="fc-tag">pilotes</span>
           <span class="fc-tag">virtio-gpu</span>
@@ -1476,7 +1476,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.32.0 · release</span>
+          <span class="fc-ver">v0.34.0 · release</span>
         </div>
       </a>
 
@@ -1486,9 +1486,9 @@
           <img class="fc-logo" src="logos/jaspe.svg" width="48" height="48" alt="">
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
-        <img class="fc-shot" src="shots/jaspe.webp" alt="Jaspe 0.65.0 — capture réelle en machine virtuelle (QEMU + OVMF) : l'application Notes qui enregistre essai.txt sur le bureau de Silex" loading="lazy">
+        <img class="fc-shot" src="shots/jaspe.webp" alt="Jaspe 0.68.0 — capture réelle en machine virtuelle (QEMU + OVMF) : l'application Terminal en session d'écho sur le bureau de Silex" loading="lazy">
         <div class="fc-title">Jaspe 💎<span class="fc-genre">Interface</span></div>
-        <div class="fc-desc">La <strong>boîte à outils graphique</strong> de Silex, rendue sur le <strong>processeur</strong>, et son système de design (« pierre taillée ») : crates <code>no_std</code> sans <code>unsafe</code> ni dépendance tierce. Jaspe dessine le <strong>premier bureau</strong> de Silex (lanceur plein écran, Alt-Tab, échelle entière ×1/×2/×3, Fichiers, Matériel et Notes) et en <strong>0.65.0</strong> : le magasin typé <code>jaspe-reglages</code>, l'application <strong>Réglages à treize catégories</strong> (thème, schéma, échelle et clavier AZERTY/QWERTY appliqués aussitôt), le panneau <code>jaspe-reseau</code> et le champ masqué <code>SecretField</code> — désormais <strong>branchés dans Silex 0.36.0 sous QEMU</strong> (pas encore essayés sur matériel réel). Le protocole d'affichage hors processus (<code>jaspe-wire</code>) reste testé sur l'hôte seulement, et les effets visuels sont réservés au futur rendu GPU. <em>Capture réelle en machine virtuelle, pas une maquette.</em></div>
+        <div class="fc-desc">La <strong>boîte à outils graphique</strong> de Silex, rendue sur le <strong>processeur</strong>, et son système de design (« pierre taillée ») : crates <code>no_std</code> sans <code>unsafe</code> ni dépendance tierce. Jaspe dessine le <strong>premier bureau</strong> de Silex et en <strong>0.68.0</strong> (« Copier, coller, revenir », adopté dans Silex 0.42.0 sous QEMU) : conduite sur carte graphique <code>jaspe-gpu</code> (curseur matériel, zones abîmées, repli sur le micrologiciel), émulateur VT/xterm <code>jaspe-vt</code> et application <strong>Terminal</strong> (grille JetBrains Mono, sélection et presse-papiers ; session d'écho dans Silex faute de shell), <strong>copier, couper, coller</strong>, historique Précédent/Suivant, fichiers cachés (Ctrl+H) et erreurs distinctes de quota et de lecture seule dans <strong>Fichiers</strong>, en plus de Matériel, Notes, <strong>Réglages à treize catégories</strong> et du panneau Réseau (non encore essayés sur matériel réel). Le protocole d'affichage hors processus (<code>jaspe-wire</code>) reste testé sur l'hôte seulement, et les effets visuels sont réservés au futur rendu GPU. <em>Capture réelle en machine virtuelle, pas une maquette.</em></div>
         <div class="fc-tags">
           <span class="fc-tag">boîte à outils</span>
           <span class="fc-tag">bureau</span>
@@ -1498,7 +1498,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.65.0 · release</span>
+          <span class="fc-ver">v0.68.0 · release</span>
         </div>
       </a>
 
@@ -1509,7 +1509,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Ardoise 🪧<span class="fc-genre">Fichiers</span></div>
-        <div class="fc-desc">Le <strong>système de fichiers</strong> de Silex : copie sur écriture, CRC32C dans chaque pointeur parent, chaque image traitée en ennemie. En <strong>0.17.0</strong> (adopté dans Silex 0.36.0, sous QEMU uniquement hors volume en mémoire) : <code>ardoised</code> <strong>persiste sur la partition d'essai NVMe</strong> via Quartz (repli en mémoire de 8 Mio, remplacement atomique <code>Client::replace</code>), dérive des poignées bornées à un dossier, et donne à <strong>chaque service son dossier privé</strong> isolé par étiquette vérifiée d'<code>init</code> (en clair sur le volume en attendant le chiffrement) ; <code>ext4d</code> lit une partition ext4 sur disque NVMe en lecture seule. Aucun disque réel n'a encore été lu ni écrit.</div>
+        <div class="fc-desc">Le <strong>système de fichiers</strong> de Silex : copie sur écriture, CRC32C dans chaque pointeur parent, chaque image traitée en ennemie. En <strong>0.18.0</strong> (« Chacun sa part », adopté dans Silex 0.42.0, sous QEMU uniquement hors volume en mémoire, 13 scénarios) : <code>ardoised</code> persiste sur la partition d'essai NVMe via Quartz (repli en mémoire de 8 Mio, remplacement atomique), donne à chaque service son dossier privé isolé par étiquette d'<code>init</code>, et ajoute un <strong>quota par client</strong> (octets et nombre d'objets durables dans la table des domaines) avec une <strong>place gardée</strong> par dossier privé afin qu'un client remplissant le volume ne prive pas <code>reseau</code> ni <code>reglagesd</code> d'espace pour enregistrer ; <code>ext4d</code> lit une partition ext4 sur NVMe en lecture seule. Aucun disque réel n'a encore été lu ni écrit.</div>
         <div class="fc-tags">
           <span class="fc-tag">système de fichiers</span>
           <span class="fc-tag">copie sur écriture</span>
@@ -1519,7 +1519,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.17.0 · release</span>
+          <span class="fc-ver">v0.18.0 · release</span>
         </div>
       </a>
 
@@ -1551,7 +1551,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Pyrite 🔥<span class="fc-genre">Compilateur</span></div>
-        <div class="fc-desc">Le <strong>compilateur Rust</strong> de Silex — pour que Silex compile Silex. En <strong>0.18.0</strong> (« Silex construit son noyau », sous QEMU uniquement, jamais essayé sur matériel réel) : la bibliothèque <code>std</code> portée sur <code>x86_64-unknown-silex</code>, <code>rustc</code> statique avec <strong>Cranelift</strong> sans LLVM, l'éditeur de liens <code>wild</code>, l'assembleur <code>silex-as</code> (modes 16, 32 et 64 bits), les macros procédurales confinées et le pilote <code>sbuild</code> <strong>compilent et lient déjà sous Silex l'entier du noyau Basalte</strong> (25 unités), qui démarre ensuite sous QEMU (avec et sans KVM) et lance <code>init</code> et des essais <code>std</code>. Le réseau dans <code>std</code> et la construction complète du système restent à venir.</div>
+        <div class="fc-desc">Le <strong>compilateur Rust</strong> de Silex — pour que Silex compile Silex. En <strong>0.19.0</strong> (« Le noyau reproductible, et contrôlé », sous QEMU uniquement, jamais essayé sur matériel réel) : <code>std</code> sur <code>x86_64-unknown-silex</code>, <code>rustc</code> statique avec <strong>Cranelift</strong> sans LLVM, <code>wild</code>, <code>silex-as</code> et <code>sbuild</code> construisent sous Silex un noyau Basalte <strong>identique octet pour octet</strong> à celui construit sur l'hôte par la même chaîne (<code>repro</code>), vérifié par <code>check-codegen</code> (aucune écriture MMX/SSE/AVX/x87 ni accès sous <code>rsp</code>), qui démarre ensuite sous QEMU sur un cœur (avec et sans KVM). Le noyau Cranelift restant plus gros, les versions livrées restent construites par LLVM ; le réseau dans <code>std</code> et la construction complète du système restent à venir.</div>
         <div class="fc-tags">
           <span class="fc-tag">compilateur</span>
           <span class="fc-tag">Cranelift</span>
@@ -1561,7 +1561,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.18.0 · release</span>
+          <span class="fc-ver">v0.19.0 · release</span>
         </div>
       </a>
 
@@ -1592,7 +1592,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Onyx 🔏<span class="fc-genre">Cryptographie</span></div>
-        <div class="fc-desc">La <strong>couche cryptographique commune</strong> de Silex. L'onyx, c'est la pierre où l'on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système. Chiffrement authentifié, dérivation de clés, Argon2id, SHA-256 et signatures Ed25519 strictes, derrière une interface qui empêche les bêtises : un nonce ne sert qu'une fois (le réutiliser ne compile pas), la séparation de domaine est obligatoire, les clés s'effacent. <strong>Rust seulement, aucune ligne de C</strong>, vérifié par <code>cargo tree</code>. Deux relectures indépendantes y ont trouvé des défauts, tous corrigés (jusqu'à la 0.13.0). Et dit sans détour : <strong>aucun audit publié</strong>, ni d'Onyx ni des crates qu'il enveloppe à leurs versions employées ; un audit est exigé avant toute 1.0, ce n'est pas une bibliothèque prête pour la production.</div>
+        <div class="fc-desc">La <strong>couche cryptographique commune</strong> de Silex. L'onyx, c'est la pierre où l'on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système. Chiffrement authentifié, dérivation de clés, Argon2id, SHA-256 et signatures Ed25519 strictes, derrière une interface qui empêche les bêtises : un nonce ne sert qu'une fois (le réutiliser ne compile pas), la séparation de domaine est obligatoire, les clés s'effacent. En <strong>0.17.0</strong> (« Sceller sur place ») : primitives WPA2 et <strong>TLS 1.3</strong>, fournisseur <code>onyx-rustls</code> sans code C (employé dans Silex pour la sonde HTTPS sous QEMU), <strong>scellement AEAD sur place sans allocation</strong> (<code>seal_detached</code> / <code>open_detached</code> avec remise à zéro sur refus) et balayage de pile deux fois plus rapide. <strong>Rust seulement, aucune ligne de C</strong>, vérifié par <code>cargo tree</code>. Et dit sans détour : <strong>aucun audit publié</strong>, ni d'Onyx ni des crates qu'il enveloppe à leurs versions employées ; un audit est exigé avant toute 1.0, ce n'est pas une bibliothèque prête pour la production.</div>
         <div class="fc-tags">
           <span class="fc-tag">cryptographie</span>
           <span class="fc-tag">Rust sans C</span>
@@ -1601,7 +1601,7 @@
         </div>
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.13.0 · release</span>
+          <span class="fc-ver">v0.17.0 · release</span>
         </div>
       </a>
 
@@ -1744,8 +1744,8 @@
     </p>
     <div class="demo-gallery">
       <a class="demo-tile" href="https://silex-forge.github.io/">
-        <img src="shots/silex-site.webp" alt="Site officiel de Silex (v1.9.0)" loading="lazy">
-        <span>silex-forge.github.io &mdash; site du projet Silex (v1.9.0) : état honnête, bureau, Réglages, réseau, Pyrite et Galet face à GRUB 🪨</span>
+        <img src="shots/silex-site.webp" alt="Site officiel de Silex (v1.10.0)" loading="lazy">
+        <span>silex-forge.github.io &mdash; site du projet Silex (v1.10.0) : état honnête, bureau, droits resserrés, virtio-gpu, quotas, Terminal, Pyrite et Galet face à GRUB 🪨</span>
       </a>
       <a class="demo-tile" href="https://nethttp.net">
         <img src="shots/micro-blog-static.webp" alt="micro-blog-static" loading="lazy">
