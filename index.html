@@ -1024,7 +1024,7 @@
         </div>
         <img class="fc-shot" src="shots/silex.webp" alt="Silex 0.42.0 — captures de machine virtuelle (QEMU + OVMF) : l'application Réglages et le panneau Réseau connecté sur virtio-net à gauche, l'application Terminal en session d'écho à droite" loading="lazy">
         <div class="fc-title">Silex 🪨⚡<span class="fc-genre">Système</span></div>
-        <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust — <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche héritée — qui <strong>démarre déjà jusqu'à son bureau sur une vraie machine</strong> ! Sur un portable du commerce (clé antérieure, une seule machine essayée) : bureau graphique en 800 × 600, application <strong>Matériel</strong>, explorateur <strong>Fichiers</strong> en mémoire, <strong>souris USB</strong> et <strong>arrêt</strong> propre. En <strong>0.42.0</strong> (« Chacun sa classe, rien que son entrée ») sous machine virtuelle (QEMU + OVMF, 32 scénarios), ça avance vite : affichage <strong><code>virtio-gpu</code> 2D</strong> avec curseur matériel et repli sur le micrologiciel, <strong>droits PCI par classe exacte</strong> (Quartz 0.34.0, inventaire sans capacité matérielle) et accès borné à une seule entrée de l'image (<code>boot-entry:</code> de Basalte 0.29.0, plus aucun service ne tient <code>boot-image</code>), <strong>fichiers et réglages persistants</strong> sur la partition d'essai NVMe <code>silex-essai</code> avec <strong>dossiers privés et quotas à place gardée</strong> (Ardoise 0.18.0), lecture seule ext4 au journal, <strong>Fichiers</strong> avec copier-couper-coller et historique, <strong>Réglages à treize catégories</strong>, panneau Réseau et première fenêtre <strong>Terminal</strong> (session d'écho sans shell) de Jaspe 0.68.0, réseau sur <code>virtio-net</code> (DHCP, DNS, TCP, sonde HTTPS/TLS 1.3 sur l'image d'essai via Onyx 0.17.0), Wi-Fi WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO sous IOMMU Intel VT-d (aucune carte essayée en 0.42.0) et <strong>Galet 0.8.1</strong> (résolution native jusqu'à 3 840 × 2 400, menu habillé, erreurs en français). Dit sans fard : tout ce qui suit la clé antérieure (disque NVMe, fichiers et réglages persistants, quotas, <code>virtio-gpu</code>, réseau, Wi-Fi direct sur machine réelle, Terminal et Galet 0.8.1) n'a pas tourné sur matériel réel (machine virtuelle seulement), et il n'y a encore ni carte Ethernet réelle, ni shell derrière Terminal, ni applications isolées dans le bureau. Assemblé à partir de dix pierres (voir plus bas et <code>silex-forge.github.io</code>).</div>
+        <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust — <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche héritée — qui <strong>démarre déjà jusqu'à son bureau sur une vraie machine</strong> ! Sur un portable du commerce (clé antérieure, une seule machine essayée) : bureau graphique en 800 × 600, application <strong>Matériel</strong>, explorateur <strong>Fichiers</strong> en mémoire, <strong>souris USB</strong> et <strong>arrêt</strong> propre. En <strong>0.42.0</strong> (« Chacun sa classe, rien que son entrée ») sous machine virtuelle (QEMU + OVMF, 32 scénarios), ça avance vite : affichage <strong><code>virtio-gpu</code> 2D</strong> avec curseur matériel et repli sur le micrologiciel, <strong>droits PCI par classe exacte</strong> (Quartz 0.34.0, inventaire sans capacité matérielle) et accès borné à une seule entrée de l'image (<code>boot-entry:</code> de Basalte 0.29.0, plus aucun service ne tient <code>boot-image</code>), <strong>fichiers et réglages persistants</strong> sur la partition d'essai NVMe <code>silex-essai</code> avec <strong>dossiers privés et quotas à place gardée</strong> (Ardoise 0.18.0), lecture seule ext4 au journal, <strong>Fichiers</strong> avec copier-couper-coller et historique, <strong>Réglages à treize catégories</strong>, panneau Réseau et première fenêtre <strong>Terminal</strong> (session d'écho sans shell) de Jaspe 0.68.0, réseau sur <code>virtio-net</code> (DHCP, DNS, TCP, sonde HTTPS/TLS 1.3 sur l'image d'essai via Onyx 0.17.0), Wi-Fi WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO sous IOMMU Intel VT-d (aucune carte essayée en 0.42.0) et <strong>Galet 0.8.1</strong> (résolution native jusqu'à 3 840 × 2 400, menu habillé, erreurs en français). Dit sans fard : tout ce qui suit la clé antérieure (disque NVMe, fichiers et réglages persistants, quotas, <code>virtio-gpu</code>, réseau, Wi-Fi direct sur machine réelle, Terminal et Galet 0.8.1) n'a pas tourné sur matériel réel (machine virtuelle seulement), et il n'y a encore ni carte Ethernet réelle, ni shell derrière Terminal, ni applications isolées dans le bureau. Assemblé à partir de douze pierres (voir plus bas et <code>silex-forge.github.io</code>).</div>
         <div class="fc-tags">
           <span class="fc-tag">OS</span>
           <span class="fc-tag">micro-noyau</span>
@@ -1386,9 +1386,9 @@
     <div class="section-tag">Un système d'exploitation</div>
     <h2 class="section-title">Silex et ses <em>pierres</em> 🪨</h2>
     <p class="section-desc">
-      Silex est un OS écrit de zéro en Rust, à micro-noyau à capacités, découpé en projets qui portent des noms de pierres. Chaque pierre a son dépôt, son banc de tests et son journal des versions, tous réunis dans l'organisation <a href="https://github.com/silex-forge">silex-forge</a> sur GitHub et présentés sur <a href="https://silex-forge.github.io/">silex-forge.github.io</a>. <strong>Dix pierres</strong> à ce jour, chacune avec son logo, un seul fichier SVG, le même partout — dont <strong>Quartz</strong>, la dixième, pour les pilotes confinés en espace utilisateur. 🪨✨
+      Silex est un OS écrit de zéro en Rust, à micro-noyau à capacités, découpé en projets qui portent des noms de pierres. Chaque pierre a son dépôt, son banc de tests et son journal des versions, tous réunis dans l'organisation <a href="https://github.com/silex-forge">silex-forge</a> sur GitHub et présentés sur <a href="https://silex-forge.github.io/">silex-forge.github.io</a>. <strong>Douze pierres</strong> à ce jour — dix déjà dotées de leur logo SVG unique, plus <strong>Tourmaline</strong> (la pile réseau) et <strong>Grès</strong> (les briques partagées <code>no_std</code>), dont les logos de la charte restent à dessiner. 🪨✨
     </p>
-    <img class="fc-shot" src="shots/silex-pierres.webp" alt="Silex et ses dix pierres, chacune avec son logo : Silex assemble Basalte (le noyau), Galet (l'amorceur), Quartz (les pilotes), Jaspe (l'interface), Ardoise (les fichiers), Géode (les applications), Pyrite (le compilateur), Obsidienne (le coffre) et Onyx (la cryptographie)" loading="lazy" style="margin-bottom:24px">
+    <img class="fc-shot" src="shots/silex-pierres.webp" alt="Silex et ses douze pierres : Silex assemble Basalte (le noyau), Galet (l'amorceur), Quartz (les pilotes), Jaspe (l'interface), Ardoise (les fichiers), Géode (les applications), Pyrite (le compilateur), Obsidienne (le coffre), Onyx (la cryptographie), Tourmaline (le réseau) et Grès (les briques partagées)" loading="lazy" style="margin-bottom:24px">
 
     <div class="featured-grid">
 
@@ -1444,7 +1444,7 @@
         </div>
         <img class="fc-shot" src="shots/galet.webp" alt="Galet 0.8.1 — capture réelle en machine virtuelle (QEMU + OVMF, 2 560 × 1 600) du menu de démarrage habillé : panneau « Silex — démarrage » avec Silex, son logo et « Silex — diagnostic », mode d'écran et aide des touches en bas" loading="lazy">
         <div class="fc-title">Galet 🪨➡️<span class="fc-genre">Amorceur</span></div>
-        <div class="fc-desc">Un <strong>chargeur UEFI x86_64 en Rust de 294 Ko, sans une ligne de C</strong>, qui remplace GRUB pour démarrer Silex : menu graphique dessiné par Jaspe avec le logo de Silex, chaînage vers les autres systèmes (Windows, Linux…), chargement de Basalte et récupération du journal dans <code>\silex\dmesg.log</code>. En <strong>0.8.1</strong> : prend la <strong>résolution native</strong> de l'écran jusqu'à 3 840 × 2 400 parmi toutes les sorties GOP <strong>sans jamais descendre sous celle du micrologiciel</strong> (et réessaie si un mode est refusé), <strong>menu habillé</strong> avec le mode d'écran, sa raison et l'aide des touches, choix manuel aux flèches, mode sûr (Échap), <strong>erreurs expliquées en français</strong>, rapport de diagnostic complet et transmission du point d'entrée SMBIOS au noyau — avec un tableau comparatif honnête <strong>« Galet face à GRUB »</strong> sur <code>silex-forge.github.io/#galet-grub</code>. <em>Capture réelle sous QEMU ; cette 0.8.1 n'a pas encore été essayée sur matériel réel.</em> Non signé : Secure Boot doit être désactivé.</div>
+        <div class="fc-desc">Un <strong>chargeur UEFI x86_64 en Rust de 294 Ko, sans une ligne de C</strong>, qui remplace GRUB pour démarrer Silex : menu graphique dessiné par Jaspe avec le logo de Silex, chaînage vers les autres systèmes (Windows, Linux…), chargement de Basalte et récupération du journal dans <code>\silex\dmesg.log</code>. En <strong>0.8.1</strong> (« Les limites, relues ») : prend la <strong>résolution native</strong> de l'écran jusqu'à 3 840 × 2 400 parmi toutes les sorties GOP <strong>sans jamais descendre sous celle du micrologiciel</strong> (et réessaie si un mode est refusé), <strong>menu habillé</strong> avec le mode d'écran, sa raison et l'aide des touches, choix manuel aux flèches, mode sûr (Échap), <strong>erreurs expliquées en français</strong>, rapport de diagnostic complet et transmission du point d'entrée SMBIOS au noyau — avec un tableau comparatif honnête <strong>« Galet face à GRUB »</strong> sur <code>silex-forge.github.io/#galet-grub</code>. <em>Capture réelle sous QEMU ; cette 0.8.1 n'a pas encore été essayée sur matériel réel.</em> Non signé : Secure Boot doit être désactivé.</div>
         <div class="fc-tags">
           <span class="fc-tag">UEFI</span>
           <span class="fc-tag">294 Ko sans C</span>
@@ -1530,7 +1530,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Géode 💠<span class="fc-genre">Applications</span></div>
-        <div class="fc-desc">Le <strong>répertoire d'applications</strong> de Silex : que l'installation soit sûre par construction — rien d'exécuté qui n'ait été vérifié, rien d'accordé qui n'ait été accepté. Chaque fichier d'un paquet est un « cristal » adressé par son empreinte (arbre de Merkle). En <strong>0.5.1</strong> : le format canonique, la fiche d'application, le fichier <code>.geode</code> déterministe, l'outil <code>geode check/pack/inspect</code>, un fuzzing maison, et les <strong>signatures et la chaîne de confiance</strong> : le client refuse chacune des attaques connues contre les dépôts de paquets, un test par attaque (Ed25519 seul pour l'instant). Dépôt et client restent à faire : Géode n'installe encore rien. Magasin d'applications et mise à jour du système : prévus, conçus, pas construits.</div>
+        <div class="fc-desc">Le <strong>répertoire d'applications</strong> de Silex : que l'installation soit sûre par construction — rien d'exécuté qui n'ait été vérifié, rien d'accordé qui n'ait été accepté. Chaque fichier d'un paquet est un « cristal » adressé par son empreinte (arbre de Merkle). En <strong>0.5.1</strong> (« Miri dans les temps ») : le format canonique, la fiche d'application, le fichier <code>.geode</code> déterministe, l'outil <code>geode check/pack/inspect</code>, un fuzzing maison, et les <strong>signatures et la chaîne de confiance</strong> : le client refuse chacune des attaques connues contre les dépôts de paquets, un test par attaque (Ed25519 seul pour l'instant). Dépôt et client restent à faire : Géode n'installe encore rien. Magasin d'applications et mise à jour du système : prévus, conçus, pas construits.</div>
         <div class="fc-tags">
           <span class="fc-tag">paquets</span>
           <span class="fc-tag">Merkle</span>
@@ -1572,7 +1572,7 @@
           <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
         </div>
         <div class="fc-title">Obsidienne 🖤<span class="fc-genre">Coffre</span></div>
-        <div class="fc-desc">Le <strong>coffre de mots de passe</strong> de Silex : un service, <code>vaultd</code>, que <strong>aucune application ne lit</strong>. Elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié. En <strong>0.2.12</strong> (sur l'hôte) : format v1 spécifié à l'octet, basculé sur <strong>Onyx 0.13.0</strong>, verrouillage qui efface les clés, verrouillage par inactivité et réglages sur ticket. Rien ne s'installe encore sur Silex.</div>
+        <div class="fc-desc">Le <strong>coffre de mots de passe</strong> de Silex : un service, <code>vaultd</code>, que <strong>aucune application ne lit</strong>. Elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié. En <strong>0.2.12</strong> (« Le verrou », sur l'hôte) : format v1 spécifié à l'octet, basculé sur <strong>Onyx 0.13.0</strong>, verrouillage qui efface les clés, verrouillage par inactivité et réglages sur ticket. Rien ne s'installe encore sur Silex.</div>
         <div class="fc-tags">
           <span class="fc-tag">coffre-fort</span>
           <span class="fc-tag">cryptographie</span>
@@ -1602,6 +1602,52 @@
         <div class="fc-bottom">
           <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
           <span class="fc-ver">v0.17.0 · release</span>
+        </div>
+      </a>
+
+      <!-- tourmaline -->
+      <a href="https://github.com/silex-forge/tourmaline" class="featured-card fc-cyan">
+        <div class="fc-header">
+          <div class="fc-icon fci-cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><polygon points="12 7 16 9.5 16 14.5 12 17 8 14.5 8 9.5"/></svg>
+          </div>
+          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+        </div>
+        <div class="fc-title">Tourmaline 📡<span class="fc-genre">Réseau</span></div>
+        <div class="fc-desc">La <strong>pile réseau</strong> de Silex : gestionnaire d'interfaces Ethernet et Wi-Fi, profils de connexion, machine à états, <strong>WPA2-Personnel</strong>, couche IP (<code>smoltcp</code> : DHCPv4, DNS, client TCP) et client <strong>TLS 1.3</strong> (<code>tourmaline-tls</code>, <code>rustls</code> sur <code>onyx-rustls</code>). Toutes les crates sont <code>no_std</code> + <code>alloc</code> et sans <code>unsafe</code> ; le service <code>reseau</code> vit dans Silex, les pilotes de cartes dans Quartz. En <strong>0.8.0</strong> (« Révoqué, donc refusé », sur l'hôte et sous QEMU via <code>reseau</code> sur <code>virtio-net</code> pour DHCP, DNS et TCP ; TLS non encore branché dans l'image livrée de Silex 0.42.0) : ajoute la <strong>révocation des certificats par listes CRL</strong> fournies par l'appelant (<code>RevocationLists</code>, <code>client_config_with_revocation</code>), avec politique explicite (<code>Accept</code> ou <code>Refuse</code>), entrées bornées et alertes fatales TLS au refus ; WPA2-Personnel vérifie le MIC sur les octets reçus et ne retient le compteur de rejeu qu'après MIC vérifié. Jamais essayé sur matériel réel démarré directement sur Silex.</div>
+        <div class="fc-tags">
+          <span class="fc-tag">réseau</span>
+          <span class="fc-tag">TLS 1.3</span>
+          <span class="fc-tag">WPA2</span>
+          <span class="fc-tag">no_std</span>
+          <span class="fc-tag">sans unsafe</span>
+        </div>
+        <div class="fc-bottom">
+          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <span class="fc-ver">v0.8.0 · release</span>
+        </div>
+      </a>
+
+      <!-- gres -->
+      <a href="https://github.com/silex-forge/gres" class="featured-card fc-green">
+        <div class="fc-header">
+          <div class="fc-icon fci-green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="6" rx="1"/><rect x="13" y="4" width="8" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><rect x="11" y="14" width="10" height="6" rx="1"/></svg>
+          </div>
+          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+        </div>
+        <div class="fc-title">Grès 🧱<span class="fc-genre">Briques</span></div>
+        <div class="fc-desc">Les <strong>petites briques partagées</strong> de Silex, tout en bas de la pile : une crate par sujet, <strong>aucune dépendance tierce</strong> ni vers un autre projet de Silex, aucun code C, <code>no_std</code>, sans allocation par défaut et sans <code>unsafe</code> — chaque octet lu (disque, fil, micrologiciel) est tenu pour hostile. En <strong>0.4.1</strong> (« Une intégration continue qui se lit », sur l'hôte et cible nue <code>x86_64-unknown-none</code>) : réunit <code>gres-crc32</code> (CRC-32 IEEE 802.3 bit à bit), <code>gres-gpt</code> (lecteur de tables de partitions GPT sans allocation, ~2,9 Kio de code) et <code>gres-secu</code> (lecture sûre de données hostiles), plus côté hôte — jamais embarqués — <code>gres-essai</code>, le banc QEMU commun <code>gres-banc</code> et la porte de qualité et les mutants partagés (<code>outils/porte.py</code>, <code>outils/mutants.py</code>), avec une intégration continue corrigée pour que les mutants tournent. N'a pas encore tourné sur matériel réel.</div>
+        <div class="fc-tags">
+          <span class="fc-tag">no_std</span>
+          <span class="fc-tag">GPT</span>
+          <span class="fc-tag">CRC-32</span>
+          <span class="fc-tag">données hostiles</span>
+          <span class="fc-tag">Miri</span>
+        </div>
+        <div class="fc-bottom">
+          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <span class="fc-ver">v0.4.1 · release</span>
         </div>
       </a>
 
