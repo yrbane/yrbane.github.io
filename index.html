@@ -27,27 +27,29 @@
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", monospace;
 
     /* Palette spatiale sombre */
-    --bg: #06060c;
-    --bg-elev: rgba(12, 16, 28, .84);
-    --bg-elev-solid: #0d1220;
-    --bg-soft: rgba(20, 27, 45, .88);
-    --bg-btn: rgba(24, 32, 54, .92);
-    --border: rgba(46, 58, 86, .72);
-    --border-strong: rgba(94, 108, 152, .85);
-    --text: #e9edf6;
-    --text-muted: #9faac2;
+    --bg: #050711;
+    --bg-elev: rgba(11, 16, 30, .74);
+    --bg-elev-solid: #0c1222;
+    --bg-soft: rgba(18, 25, 44, .82);
+    --bg-btn: rgba(24, 34, 58, .88);
+    --border: rgba(88, 108, 158, .36);
+    --border-strong: rgba(126, 146, 204, .68);
+    --glass-hi: rgba(255, 255, 255, .10);
+    --glass-shadow: 0 14px 36px -18px rgba(0, 0, 0, .72);
+    --text: #edf1fa;
+    --text-muted: #aebad4;
     --heading: #ffffff;
 
-    --primary: #8a83ff;
-    --primary-ink: #06060c;
-    --primary-soft: rgba(138, 131, 255, .16);
-    --secondary: #10d9b0;
-    --accent-red: #ff7575;
-    --accent-cyan: #57c8f8;
-    --accent-blue: #7aa7ff;
-    --accent-gold: #ffd93d;
+    --primary: #8f88ff;
+    --primary-ink: #050711;
+    --primary-soft: rgba(143, 136, 255, .17);
+    --secondary: #18e0b8;
+    --accent-red: #ff7a7a;
+    --accent-cyan: #5fd0ff;
+    --accent-blue: #80adff;
+    --accent-gold: #ffd94a;
 
-    --nav-bg: rgba(6, 6, 12, .84);
+    --nav-bg: rgba(5, 7, 17, .76);
     --radius-lg: 16px;
     --radius-md: 12px;
     --radius-sm: 9px;
@@ -57,28 +59,30 @@
   }
 
   [data-theme="light"] {
-    /* Ciel clair lumineux d'altitude */
-    --bg: #eaf1fb;
-    --bg-elev: rgba(255, 255, 255, .86);
-    --bg-elev-solid: #ffffff;
-    --bg-soft: rgba(235, 242, 252, .92);
-    --bg-btn: rgba(229, 237, 250, .95);
-    --border: rgba(178, 195, 224, .78);
-    --border-strong: rgba(120, 146, 192, .88);
-    --text: #162033;
-    --text-muted: #45546e;
-    --heading: #0a1224;
+    /* Ciel d'aube et haute atmosphère (jamais de fond blanc nu) */
+    --bg: #cfe1f8;
+    --bg-elev: rgba(252, 254, 255, .76);
+    --bg-elev-solid: #f7faff;
+    --bg-soft: rgba(226, 238, 253, .84);
+    --bg-btn: rgba(218, 232, 250, .88);
+    --border: rgba(112, 142, 194, .44);
+    --border-strong: rgba(74, 106, 166, .74);
+    --glass-hi: rgba(255, 255, 255, .88);
+    --glass-shadow: 0 14px 32px -18px rgba(24, 52, 104, .22);
+    --text: #101b30;
+    --text-muted: #364766;
+    --heading: #071022;
 
-    --primary: #453cd8;
+    --primary: #4036cf;
     --primary-ink: #ffffff;
-    --primary-soft: rgba(69, 60, 216, .11);
-    --secondary: #00755d;
-    --accent-red: #be2d2d;
-    --accent-cyan: #03659b;
-    --accent-blue: #2553b4;
-    --accent-gold: #9a6700;
+    --primary-soft: rgba(64, 54, 207, .12);
+    --secondary: #006f58;
+    --accent-red: #b92828;
+    --accent-cyan: #025f93;
+    --accent-blue: #1e4cab;
+    --accent-gold: #8c5c00;
 
-    --nav-bg: rgba(234, 241, 251, .86);
+    --nav-bg: rgba(206, 224, 248, .78);
   }
 
   /* Teintes des treize pierres (sombre, contraste >= 4,5:1) */
@@ -143,7 +147,7 @@
     transition: background-color .22s ease, color .22s ease;
   }
 
-  /* Fond atmosphérique spatial (sombre) & ciel d'altitude (clair) */
+  /* Fond atmosphérique spatial (sombre) & ciel d'aube en haute atmosphère (clair) */
   body::before {
     content: "";
     position: fixed;
@@ -151,13 +155,18 @@
     pointer-events: none;
     z-index: 0;
     background:
-      radial-gradient(ellipse 85% 55% at 22% 8%, rgba(108, 99, 255, .13), transparent 65%),
-      radial-gradient(ellipse 65% 50% at 80% 82%, rgba(0, 212, 170, .09), transparent 65%),
-      radial-gradient(ellipse 45% 35% at 52% 48%, rgba(255, 107, 107, .05), transparent 65%);
+      radial-gradient(ellipse 95% 60% at 18% 8%, rgba(114, 96, 255, .17), transparent 62%),
+      radial-gradient(ellipse 75% 55% at 82% 24%, rgba(24, 200, 220, .10), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 78% 84%, rgba(16, 224, 184, .11), transparent 62%),
+      radial-gradient(ellipse 55% 40% at 48% 52%, rgba(255, 110, 140, .06), transparent 65%),
+      linear-gradient(180deg, #04060e 0%, #070b18 46%, #0b1024 100%);
   }
   [data-theme="light"] body::before {
     background:
-      linear-gradient(180deg, #dce9fb 0%, #eaf1fb 38%, #f4f7fc 75%, #e6eefb 100%);
+      radial-gradient(ellipse 80% 45% at 22% 10%, rgba(122, 162, 248, .34), transparent 65%),
+      radial-gradient(ellipse 70% 42% at 82% 18%, rgba(255, 206, 158, .32), transparent 62%),
+      radial-gradient(ellipse 75% 50% at 70% 85%, rgba(114, 210, 216, .24), transparent 65%),
+      linear-gradient(180deg, #b3cff4 0%, #cde0fa 28%, #e2ecfc 62%, #f4e6db 88%, #d7e6fa 100%);
   }
 
   a {
@@ -181,7 +190,7 @@
   .skip-link:focus, .skip-link:hover { top: 14px; color: var(--primary-ink); }
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     UNIVERS SPATIAL : ÉTOILES, SCINTILLEMENT, NÉBULEUSES, ORBITES
+     UNIVERS SPATIAL : 4 PLANS D'ÉTOILES EN PARALLAXE, ÉTOILES FILANTES, NÉBULEUSES
      ═══════════════════════════════════════════════════════════════════════════ */
   .stars {
     position: fixed;
@@ -189,88 +198,157 @@
     pointer-events: none;
     z-index: 0;
     contain: strict;
+    overflow: hidden;
   }
-  .stars-1, .stars-2, .stars-3 {
+  .stars-1, .stars-2, .stars-3, .stars-4 {
     position: absolute;
-    inset: -60px;
+    inset: -720px -120px;
     background-repeat: repeat;
     will-change: transform;
   }
   .stars-1 {
     background-image:
-      radial-gradient(1.1px 1.1px at 50px 120px, rgba(255,255,255,.82), transparent),
-      radial-gradient(1px 1px at 180px 300px, rgba(255,255,255,.6), transparent),
-      radial-gradient(1.2px 1.2px at 340px 80px, rgba(255,255,255,.72), transparent),
-      radial-gradient(1px 1px at 470px 250px, rgba(255,255,255,.5), transparent),
-      radial-gradient(1.2px 1.2px at 620px 420px, rgba(255,255,255,.68), transparent),
-      radial-gradient(1px 1px at 90px 480px, rgba(255,255,255,.62), transparent),
-      radial-gradient(1.3px 1.3px at 750px 160px, rgba(255,255,255,.78), transparent),
-      radial-gradient(1px 1px at 400px 530px, rgba(255,255,255,.52), transparent),
-      radial-gradient(1px 1px at 260px 190px, rgba(210,225,255,.65), transparent),
-      radial-gradient(1.1px 1.1px at 690px 510px, rgba(255,240,210,.58), transparent);
-    background-size: 800px 600px;
-    animation: star-twinkle 7s ease-in-out infinite;
+      radial-gradient(1px 1px at 42px 86px, rgba(255,255,255,.76), transparent),
+      radial-gradient(1px 1px at 140px 230px, rgba(220,234,255,.55), transparent),
+      radial-gradient(1.1px 1.1px at 265px 62px, rgba(255,255,255,.72), transparent),
+      radial-gradient(1px 1px at 360px 190px, rgba(255,244,224,.52), transparent),
+      radial-gradient(1.1px 1.1px at 480px 330px, rgba(255,255,255,.68), transparent),
+      radial-gradient(1px 1px at 95px 395px, rgba(210,226,255,.62), transparent),
+      radial-gradient(1.2px 1.2px at 590px 128px, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 310px 440px, rgba(255,255,255,.52), transparent),
+      radial-gradient(1px 1px at 210px 150px, rgba(196,220,255,.65), transparent),
+      radial-gradient(1.1px 1.1px at 540px 410px, rgba(255,236,204,.58), transparent),
+      radial-gradient(1px 1px at 28px 310px, rgba(255,255,255,.58), transparent),
+      radial-gradient(1px 1px at 445px 46px, rgba(205,235,255,.66), transparent);
+    background-size: 640px 480px;
+    animation: star-twinkle 7.5s ease-in-out infinite;
   }
   .stars-2 {
     background-image:
-      radial-gradient(1.6px 1.6px at 120px 200px, rgba(200,215,255,.75), transparent),
-      radial-gradient(1.4px 1.4px at 350px 50px, rgba(255,220,200,.62), transparent),
-      radial-gradient(1.6px 1.6px at 500px 380px, rgba(190,255,235,.68), transparent),
-      radial-gradient(1.4px 1.4px at 680px 120px, rgba(255,205,255,.58), transparent),
-      radial-gradient(1.6px 1.6px at 220px 450px, rgba(200,225,255,.65), transparent),
-      radial-gradient(1.3px 1.3px at 800px 320px, rgba(255,255,200,.55), transparent);
-    background-size: 900px 550px;
-    animation: star-twinkle 9.5s ease-in-out infinite reverse;
+      radial-gradient(1.5px 1.5px at 110px 185px, rgba(206,222,255,.82), transparent),
+      radial-gradient(1.4px 1.4px at 315px 48px, rgba(255,222,196,.68), transparent),
+      radial-gradient(1.6px 1.6px at 465px 345px, rgba(182,255,236,.74), transparent),
+      radial-gradient(1.4px 1.4px at 630px 116px, rgba(244,205,255,.66), transparent),
+      radial-gradient(1.5px 1.5px at 205px 420px, rgba(198,224,255,.72), transparent),
+      radial-gradient(1.3px 1.3px at 740px 290px, rgba(255,248,198,.64), transparent),
+      radial-gradient(1.4px 1.4px at 38px 275px, rgba(255,255,255,.74), transparent),
+      radial-gradient(1.5px 1.5px at 540px 485px, rgba(168,220,255,.70), transparent);
+    background-size: 800px 540px;
+    animation: star-twinkle-alt 10s ease-in-out infinite;
   }
   .stars-3 {
     background-image:
-      radial-gradient(2.4px 2.4px at 200px 100px, rgba(138,131,255,.72), transparent),
-      radial-gradient(2.3px 2.3px at 550px 300px, rgba(16,217,176,.62), transparent),
-      radial-gradient(2px 2px at 100px 350px, rgba(255,255,255,.75), transparent),
-      radial-gradient(2.2px 2.2px at 700px 180px, rgba(255,117,117,.55), transparent),
-      radial-gradient(2.5px 2.5px at 400px 480px, rgba(87,200,248,.65), transparent);
-    background-size: 1000px 550px;
-    animation: starglow-pulse 6s ease-in-out infinite;
+      radial-gradient(2.3px 2.3px at 185px 96px, rgba(143,136,255,.86), transparent),
+      radial-gradient(2.2px 2.2px at 520px 280px, rgba(24,224,184,.76), transparent),
+      radial-gradient(2px 2px at 96px 340px, rgba(255,255,255,.88), transparent),
+      radial-gradient(2.2px 2.2px at 680px 175px, rgba(255,134,134,.66), transparent),
+      radial-gradient(2.4px 2.4px at 385px 460px, rgba(95,208,255,.78), transparent),
+      radial-gradient(2px 2px at 845px 420px, rgba(255,222,132,.72), transparent);
+    background-size: 960px 580px;
+    animation: starglow-pulse 6.5s ease-in-out infinite;
+  }
+  .stars-4 {
+    background-image:
+      radial-gradient(3px 3px at 240px 160px, rgba(255,255,255,.92), rgba(143,136,255,.28) 45%, transparent 72%),
+      radial-gradient(2.8px 2.8px at 760px 380px, rgba(255,255,255,.9), rgba(24,224,184,.25) 45%, transparent 72%),
+      radial-gradient(2.6px 2.6px at 510px 520px, rgba(255,248,230,.86), rgba(255,190,120,.22) 45%, transparent 72%);
+    background-size: 1120px 640px;
+    animation: starglow-pulse 8.5s ease-in-out infinite reverse;
   }
 
-  /* Ciel diurne du thème clair : poussière stellaire & étoiles bleutées d'altitude */
-  [data-theme="light"] .stars {
-    opacity: .65;
-  }
+  /* Ciel d'altitude du thème clair : poussière stellaire & étoiles d'aube */
+  [data-theme="light"] .stars { opacity: .72; }
   [data-theme="light"] .stars-1 {
     background-image:
-      radial-gradient(1.4px 1.4px at 50px 120px, rgba(69,60,216,.42), transparent),
-      radial-gradient(1.2px 1.2px at 180px 300px, rgba(3,101,155,.35), transparent),
-      radial-gradient(1.4px 1.4px at 340px 80px, rgba(255,255,255,.95), transparent),
-      radial-gradient(1.2px 1.2px at 470px 250px, rgba(69,60,216,.34), transparent),
-      radial-gradient(1.5px 1.5px at 620px 420px, rgba(0,117,93,.32), transparent),
-      radial-gradient(1.3px 1.3px at 90px 480px, rgba(255,255,255,.9), transparent),
-      radial-gradient(1.5px 1.5px at 750px 160px, rgba(37,83,180,.4), transparent),
-      radial-gradient(1.2px 1.2px at 400px 530px, rgba(69,60,216,.3), transparent);
+      radial-gradient(1.3px 1.3px at 42px 86px, rgba(64,54,207,.38), transparent),
+      radial-gradient(1.2px 1.2px at 140px 230px, rgba(2,95,147,.32), transparent),
+      radial-gradient(1.5px 1.5px at 265px 62px, rgba(255,255,255,.96), transparent),
+      radial-gradient(1.2px 1.2px at 360px 190px, rgba(64,54,207,.30), transparent),
+      radial-gradient(1.4px 1.4px at 480px 330px, rgba(0,111,88,.30), transparent),
+      radial-gradient(1.4px 1.4px at 95px 395px, rgba(255,255,255,.92), transparent),
+      radial-gradient(1.5px 1.5px at 590px 128px, rgba(30,76,171,.36), transparent),
+      radial-gradient(1.2px 1.2px at 310px 440px, rgba(255,255,255,.88), transparent);
   }
   [data-theme="light"] .stars-2 {
     background-image:
-      radial-gradient(2px 2px at 120px 200px, rgba(255,255,255,.92), transparent),
-      radial-gradient(1.8px 1.8px at 350px 50px, rgba(69,60,216,.36), transparent),
-      radial-gradient(2px 2px at 500px 380px, rgba(3,101,155,.35), transparent),
-      radial-gradient(1.8px 1.8px at 680px 120px, rgba(255,255,255,.88), transparent),
-      radial-gradient(2px 2px at 220px 450px, rgba(0,117,93,.32), transparent);
+      radial-gradient(2px 2px at 110px 185px, rgba(255,255,255,.94), transparent),
+      radial-gradient(1.8px 1.8px at 315px 48px, rgba(64,54,207,.34), transparent),
+      radial-gradient(2px 2px at 465px 345px, rgba(2,95,147,.32), transparent),
+      radial-gradient(1.9px 1.9px at 630px 116px, rgba(255,255,255,.9), transparent),
+      radial-gradient(2px 2px at 205px 420px, rgba(0,111,88,.28), transparent);
   }
   [data-theme="light"] .stars-3 {
     background-image:
-      radial-gradient(2.8px 2.8px at 200px 100px, rgba(69,60,216,.38), transparent),
-      radial-gradient(2.6px 2.6px at 550px 300px, rgba(0,117,93,.34), transparent),
-      radial-gradient(2.5px 2.5px at 100px 350px, rgba(255,255,255,.95), transparent),
-      radial-gradient(2.6px 2.6px at 700px 180px, rgba(3,101,155,.35), transparent);
+      radial-gradient(2.8px 2.8px at 185px 96px, rgba(64,54,207,.34), transparent),
+      radial-gradient(2.6px 2.6px at 520px 280px, rgba(0,111,88,.30), transparent),
+      radial-gradient(2.6px 2.6px at 96px 340px, rgba(255,255,255,.95), transparent),
+      radial-gradient(2.6px 2.6px at 680px 175px, rgba(2,95,147,.32), transparent);
+  }
+  [data-theme="light"] .stars-4 {
+    background-image:
+      radial-gradient(3.2px 3.2px at 240px 160px, rgba(255,255,255,.95), rgba(64,54,207,.16) 45%, transparent 72%),
+      radial-gradient(3px 3px at 760px 380px, rgba(255,255,255,.92), rgba(2,95,147,.16) 45%, transparent 72%);
   }
 
   @keyframes star-twinkle {
-    0%, 100% { opacity: .78; }
+    0%, 100% { opacity: .72; }
     50%      { opacity: 1; }
   }
+  @keyframes star-twinkle-alt {
+    0%, 100% { opacity: .96; }
+    45%      { opacity: .66; }
+    75%      { opacity: 1; }
+  }
   @keyframes starglow-pulse {
-    0%, 100% { opacity: .68; filter: brightness(1); }
-    50%      { opacity: 1;   filter: brightness(1.28); }
+    0%, 100% { opacity: .62; }
+    50%      { opacity: 1; }
+  }
+
+  /* Rares étoiles filantes autonomes (CSS transform + opacity uniquement) */
+  .shooting-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .shooting-star {
+    position: absolute;
+    top: var(--sy, 14%);
+    left: var(--sx, 72%);
+    width: var(--slen, 150px);
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(143,136,255,.55) 35%, transparent 100%);
+    opacity: 0;
+    transform-origin: left center;
+    will-change: transform, opacity;
+    animation: shoot-streak var(--sdur, 14s) ease-out var(--sdel, 2s) infinite;
+  }
+  .shooting-star::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px 2px rgba(170,210,255,.85);
+  }
+  [data-theme="light"] .shooting-star {
+    background: linear-gradient(90deg, rgba(64,54,207,.82), rgba(2,95,147,.4) 40%, transparent 100%);
+  }
+  [data-theme="light"] .shooting-star::before {
+    background: #ffffff;
+    box-shadow: 0 0 8px 2px rgba(64,54,207,.55);
+  }
+  @keyframes shoot-streak {
+    0%, 84% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(.35); }
+    87%     { opacity: .95; }
+    94%     { opacity: .85; transform: translate3d(-420px, 260px, 0) rotate(-32deg) scaleX(1.1); }
+    100%    { opacity: 0; transform: translate3d(-520px, 320px, 0) rotate(-32deg) scaleX(.6); }
   }
 
   /* Nébuleuses flottantes */
@@ -279,44 +357,110 @@
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
+    will-change: transform;
   }
   .orb-1 {
-    width: 560px; height: 560px; top: -160px; left: -160px;
-    background: radial-gradient(circle, rgba(108,99,255,.11) 0%, transparent 70%);
+    width: 620px; height: 620px; top: -180px; left: -180px;
+    background: radial-gradient(circle, rgba(114,102,255,.14) 0%, transparent 68%);
+    animation: orb-drift 34s ease-in-out infinite alternate;
   }
   .orb-2 {
-    width: 500px; height: 500px; bottom: -140px; right: -140px;
-    background: radial-gradient(circle, rgba(0,212,170,.09) 0%, transparent 70%);
+    width: 560px; height: 560px; bottom: -160px; right: -160px;
+    background: radial-gradient(circle, rgba(24,224,184,.11) 0%, transparent 68%);
+    animation: orb-drift 42s ease-in-out infinite alternate-reverse;
   }
   .orb-3 {
-    width: 400px; height: 400px; top: 38%; left: 58%;
-    background: radial-gradient(circle, rgba(255,107,107,.06) 0%, transparent 70%);
+    width: 440px; height: 440px; top: 36%; left: 56%;
+    background: radial-gradient(circle, rgba(255,114,148,.07) 0%, transparent 68%);
+    animation: orb-drift 38s ease-in-out infinite alternate;
+  }
+  @keyframes orb-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(32px, -24px, 0) scale(1.07); }
   }
   [data-theme="light"] .orb-1 {
-    background: radial-gradient(circle, rgba(110,152,255,.22) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(96,144,248,.26) 0%, transparent 68%);
   }
   [data-theme="light"] .orb-2 {
-    background: radial-gradient(circle, rgba(80,210,190,.16) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(64,204,196,.20) 0%, transparent 68%);
   }
   [data-theme="light"] .orb-3 {
-    background: radial-gradient(circle, rgba(255,215,120,.18) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255,194,132,.24) 0%, transparent 68%);
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     FUSÉE, MÉTÉORITES, ÉTOILE CARTOON, PLANÈTE MARS TERRAFORMÉE
+     FUSÉE VIVANTE (TRAJECTOIRE, TRAÎNÉE, CLIC TURBO), MÉTÉORITES, ÉTOILE CARTOON
      ═══════════════════════════════════════════════════════════════════════════ */
   .rocket {
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: 1;
-    pointer-events: none;
-    width: 64px; height: 64px;
-    left: -80px; bottom: -80px;
+    pointer-events: auto;
+    cursor: pointer;
+    width: 60px;
+    height: 86px;
     opacity: 0;
+    background: none;
+    border: 0;
+    padding: 0;
+    will-change: transform, opacity;
     contain: layout style;
+    transition: opacity .25s ease;
+  }
+  .rocket-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .22s ease;
+  }
+  .rocket:hover .rocket-inner {
+    transform: scale(1.16);
+  }
+  .rocket.boosting .rocket-inner {
+    animation: rocket-boost .7s ease-out;
+  }
+  @keyframes rocket-boost {
+    0%   { transform: scale(1) rotate(0deg); }
+    35%  { transform: scale(1.32) rotate(-14deg) translateY(-10px); }
+    70%  { transform: scale(1.18) rotate(10deg) translateY(-4px); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .rocket-trail {
+    position: absolute;
+    left: 50%;
+    top: 70%;
+    width: 14px;
+    height: 92px;
+    margin-left: -7px;
+    border-radius: 999px;
+    background: linear-gradient(180deg,
+      rgba(255, 224, 102, .85) 0%,
+      rgba(255, 118, 56, .55) 26%,
+      rgba(143, 136, 255, .28) 62%,
+      transparent 100%);
+    transform-origin: center top;
+    opacity: .68;
+    animation: trail-pulse .24s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .rocket:hover .rocket-trail,
+  .rocket.boosting .rocket-trail {
+    opacity: 1;
+  }
+  @keyframes trail-pulse {
+    from { transform: scaleY(.82) scaleX(.86); opacity: .55; }
+    to   { transform: scaleY(1.18) scaleX(1.06); opacity: .92; }
   }
   @keyframes flame {
     0%, 100% { transform: scaleY(1) scaleX(1); opacity: .9; }
-    50%      { transform: scaleY(1.3) scaleX(.8); opacity: 1; }
+    50%      { transform: scaleY(1.34) scaleX(.8); opacity: 1; }
+  }
+  .rocket svg {
+    position: relative;
+    width: 60px;
+    height: 86px;
+    display: block;
   }
   .rocket svg .flame1, .rocket svg .flame2, .rocket svg .flame3 {
     transform-origin: center top;
@@ -331,6 +475,32 @@
   .rocket svg .flame1 { animation-duration: .12s; }
   .rocket svg .flame2 { animation-duration: .1s; animation-delay: .05s; }
   .rocket svg .flame3 { animation-duration: .14s; animation-delay: .08s; }
+
+  .rocket-toast {
+    position: fixed;
+    right: clamp(14px, 2.2vw, 28px);
+    bottom: clamp(16px, 2.5vh, 28px);
+    z-index: 120;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--primary);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--heading);
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    font-weight: 600;
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .55);
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    pointer-events: none;
+    transition: opacity .24s ease, transform .24s ease;
+  }
+  .rocket-toast.is-shown {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 
   .meteors {
     position: fixed;
@@ -358,8 +528,8 @@
   [data-theme="light"] .meteor {
     background: linear-gradient(to bottom,
       transparent 0%,
-      rgba(69,60,216,.08) 15%,
-      rgba(3,101,155,.35) 60%,
+      rgba(64,54,207,.08) 15%,
+      rgba(2,95,147,.35) 60%,
       rgba(255,160,40,.85) 100%
     );
   }
@@ -377,37 +547,46 @@
     position: fixed;
     top: 0; left: 0;
     z-index: 1;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
     opacity: 0;
     contain: layout style;
   }
 
-  /* Planète du pied de page (Mars terraformée avec océans, forêts, villes, nuages, aurore et lune) */
+  /* ═══════════════════════════════════════════════════════════════════════════
+     PLANÈTE DU PIED DE PAGE EN POINT D'ORGUE (MARS TERRAFORMÉE)
+     ═══════════════════════════════════════════════════════════════════════════ */
   .planet-footer {
     position: fixed;
     bottom: 0; left: 50%;
-    transform: translateX(-50%) translateY(100%);
-    width: 140vw;
-    height: 140vw;
+    transform: translate3d(-50%, 100%, 0);
+    width: clamp(920px, 132vw, 2400px);
+    height: clamp(920px, 132vw, 2400px);
     z-index: 1;
     pointer-events: none;
     opacity: 0;
+    will-change: transform, opacity;
     contain: layout style;
     border-radius: 50%;
     overflow: visible;
     background: url('mars.webp') center/cover no-repeat;
     background-clip: padding-box;
     box-shadow:
-      inset 0 60px 80px -20px rgba(6,6,12,.72),
-      0 0 80px 30px rgba(80,180,220,.22),
-      0 0 200px 60px rgba(120,200,255,.10),
-      0 -8px 40px rgba(180,100,40,.18);
+      inset 0 60px 90px -18px rgba(5, 8, 20, .72),
+      inset 0 12px 38px rgba(120, 224, 255, .42),
+      0 0 70px 20px rgba(72, 186, 236, .28),
+      0 0 180px 55px rgba(110, 196, 255, .14),
+      0 -10px 44px rgba(190, 118, 54, .20);
   }
   [data-theme="light"] .planet-footer {
     box-shadow:
-      inset 0 40px 60px -20px rgba(18,35,68,.35),
-      0 0 70px 24px rgba(56,162,224,.22),
-      0 -6px 32px rgba(210,130,60,.16);
+      inset 0 42px 68px -18px rgba(16, 36, 72, .38),
+      inset 0 10px 30px rgba(154, 226, 255, .52),
+      0 0 64px 20px rgba(48, 152, 224, .28),
+      0 -8px 34px rgba(210, 132, 64, .18);
   }
   .planet-footer::before,
   .planet-footer::after,
@@ -416,6 +595,7 @@
     overflow: hidden;
   }
 
+  /* Continents et forêts terraformation */
   .planet-footer::before {
     content: "";
     position: absolute;
@@ -446,52 +626,74 @@
     pointer-events: none;
   }
 
+  /* Océans et reflets spéculaires sur l'eau */
   .planet-water {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
+      radial-gradient(ellipse 9% 4% at 48% 18%, rgba(36,138,224,.78), transparent 62%),
       radial-gradient(ellipse 7% 3% at 50% 45%, rgba(40,120,200,.72), transparent 60%),
+      radial-gradient(ellipse 10% 4.5% at 31% 24%, rgba(32,126,214,.74), transparent 62%),
       radial-gradient(ellipse 9% 4% at 30% 60%, rgba(35,110,190,.68), transparent 62%),
       radial-gradient(ellipse 4% 2% at 68% 55%, rgba(50,140,220,.62), transparent 58%),
       radial-gradient(ellipse 5% 2% at 80% 38%, rgba(45,130,210,.64), transparent 60%),
       radial-gradient(ellipse 3% 1.5% at 20% 38%, rgba(60,150,230,.58), transparent 55%);
     mix-blend-mode: overlay;
   }
+  .planet-water-glint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background:
+      radial-gradient(ellipse 7% 1.6% at 34% 12%, rgba(215, 246, 255, .72), rgba(110, 210, 255, .24) 48%, transparent 72%),
+      radial-gradient(ellipse 5% 1.2% at 44% 16%, rgba(255, 252, 232, .62), rgba(120, 220, 255, .18) 52%, transparent 72%);
+    animation: water-shimmer 5.5s ease-in-out infinite alternate;
+  }
+  @keyframes water-shimmer {
+    from { opacity: .45; transform: translate3d(-0.6%, 0, 0) scaleX(.96); }
+    to   { opacity: .95; transform: translate3d(0.8%, 0, 0) scaleX(1.06); }
+  }
 
+  /* Terminateur jour / nuit (hémisphère nuit à droite) */
+  .planet-terminator {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 26% 18%, transparent 32%, rgba(5, 9, 24, .36) 54%, rgba(3, 6, 16, .82) 78%);
+  }
+  [data-theme="light"] .planet-terminator {
+    background:
+      radial-gradient(circle at 26% 18%, transparent 38%, rgba(12, 24, 54, .22) 58%, rgba(8, 16, 40, .58) 82%);
+  }
+
+  /* Villes lumineuses côté nuit (animation opacity pure) */
   .planet-cities {
     position: absolute;
     inset: 0;
     pointer-events: none;
     mix-blend-mode: screen;
     background:
-      radial-gradient(circle .35% at 31% 40%,   rgba(255,220,140,.95), transparent 55%),
-      radial-gradient(circle .25% at 32.5% 41%, rgba(255,210,120,.85), transparent 55%),
-      radial-gradient(circle .22% at 30% 41.5%, rgba(255,230,160,.8), transparent 55%),
-      radial-gradient(circle .2%  at 32% 39.5%, rgba(255,200,110,.78), transparent 55%),
-      radial-gradient(circle .18% at 30.5% 39%, rgba(255,225,140,.7), transparent 55%),
-      radial-gradient(circle .3%  at 58% 52%,   rgba(255,215,130,.92), transparent 55%),
-      radial-gradient(circle .22% at 59.5% 51%, rgba(255,225,150,.82), transparent 55%),
-      radial-gradient(circle .2%  at 57% 53%,   rgba(255,210,125,.78), transparent 55%),
-      radial-gradient(circle .18% at 58.5% 52.8%, rgba(255,220,135,.72), transparent 55%),
-      radial-gradient(circle .28% at 72% 35%,   rgba(255,220,140,.9), transparent 55%),
-      radial-gradient(circle .2%  at 73.2% 35.8%, rgba(255,210,125,.78), transparent 55%),
-      radial-gradient(circle .3%  at 22% 50%,   rgba(255,225,150,.92), transparent 55%),
-      radial-gradient(circle .22% at 23.5% 51%, rgba(255,215,135,.8), transparent 55%),
-      radial-gradient(circle .25% at 65% 65%,   rgba(255,220,140,.88), transparent 55%),
-      radial-gradient(circle .18% at 66.2% 64%, rgba(255,210,125,.75), transparent 55%),
-      radial-gradient(circle .25% at 42% 30%,   rgba(255,225,150,.9), transparent 55%),
-      radial-gradient(circle .22% at 80% 50%,   rgba(255,215,135,.88), transparent 55%),
-      radial-gradient(circle .15% at 50% 47%,   rgba(255,220,140,.7), transparent 55%),
-      radial-gradient(circle .15% at 38% 60%,   rgba(255,225,150,.7), transparent 55%),
-      radial-gradient(circle .14% at 75% 55%,   rgba(255,215,135,.7), transparent 55%),
-      radial-gradient(circle .14% at 28% 65%,   rgba(255,220,140,.65), transparent 55%);
-    animation: city-twinkle 3s ease-in-out infinite;
-    filter: drop-shadow(0 0 4px rgba(255,200,100,.6));
+      radial-gradient(circle .42% at 56% 5.5%, rgba(255,226,142,1), transparent 58%),
+      radial-gradient(circle .32% at 57.5% 6.6%, rgba(255,212,122,.92), transparent 58%),
+      radial-gradient(circle .36% at 61.5% 8.2%, rgba(255,230,152,.98), transparent 58%),
+      radial-gradient(circle .28% at 63% 9.4%, rgba(255,214,126,.88), transparent 58%),
+      radial-gradient(circle .38% at 66.5% 12%, rgba(255,222,138,.96), transparent 58%),
+      radial-gradient(circle .26% at 67.8% 13.2%, rgba(255,210,120,.86), transparent 58%),
+      radial-gradient(circle .32% at 53.5% 9.2%, rgba(255,228,154,.92), transparent 58%),
+      radial-gradient(circle .36% at 58.5% 13.5%, rgba(255,218,132,.95), transparent 58%),
+      radial-gradient(circle .26% at 60% 14.8%, rgba(255,225,150,.86), transparent 58%),
+      radial-gradient(circle .32% at 71% 16.5%, rgba(255,222,140,.92), transparent 58%),
+      radial-gradient(circle .24% at 72.4% 17.6%, rgba(255,210,125,.82), transparent 58%),
+      radial-gradient(circle .30% at 64.5% 19%, rgba(255,220,140,.90), transparent 58%),
+      radial-gradient(circle .26% at 75% 21%, rgba(255,215,135,.88), transparent 58%);
+    animation: city-twinkle 3.8s ease-in-out infinite;
   }
   @keyframes city-twinkle {
-    0%, 100% { opacity: .8; filter: drop-shadow(0 0 4px rgba(255,200,100,.5)) brightness(1); }
-    50%      { opacity: 1;  filter: drop-shadow(0 0 8px rgba(255,210,120,.85)) brightness(1.2); }
+    0%, 100% { opacity: .72; }
+    50%      { opacity: 1; }
   }
 
   .planet-clouds {
@@ -503,23 +705,26 @@
   }
   .planet-clouds-1 {
     background:
+      radial-gradient(ellipse 14% 3.5% at 32% 10%, rgba(255,255,255,.72), transparent 65%),
+      radial-gradient(ellipse 16% 4.5% at 58% 14%, rgba(255,255,255,.64), transparent 70%),
       radial-gradient(ellipse 13% 4% at 30% 28%, rgba(255,255,255,.7), transparent 65%),
       radial-gradient(ellipse 16% 5% at 60% 35%, rgba(255,255,255,.62), transparent 70%),
       radial-gradient(ellipse 11% 3.5% at 78% 50%, rgba(255,255,255,.6), transparent 65%),
       radial-gradient(ellipse 14% 4% at 25% 60%, rgba(255,255,255,.65), transparent 68%),
       radial-gradient(ellipse 10% 3% at 50% 70%, rgba(255,255,255,.55), transparent 65%),
       radial-gradient(ellipse  8% 2.5% at 88% 38%, rgba(255,255,255,.5), transparent 65%);
-    animation: cloud-drift 90s linear infinite;
+    animation: cloud-drift 95s linear infinite;
   }
   .planet-clouds-2 {
     background:
+      radial-gradient(ellipse 11% 2.8% at 44% 12%, rgba(255,255,255,.58), transparent 65%),
       radial-gradient(ellipse  9% 3% at 45% 25%, rgba(255,255,255,.55), transparent 65%),
       radial-gradient(ellipse 12% 3.5% at 70% 60%, rgba(255,255,255,.5), transparent 65%),
       radial-gradient(ellipse 11% 3% at 18% 45%, rgba(255,255,255,.55), transparent 65%),
       radial-gradient(ellipse  8% 2.5% at 85% 32%, rgba(255,255,255,.5), transparent 60%),
       radial-gradient(ellipse  7% 2% at 38% 55%, rgba(255,255,255,.45), transparent 60%);
-    animation: cloud-drift 140s linear infinite reverse;
-    opacity: .95;
+    animation: cloud-drift 145s linear infinite reverse;
+    opacity: .92;
   }
   @keyframes cloud-drift {
     from { transform: rotate(0deg); }
@@ -531,37 +736,39 @@
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 60% 14% at 50% -2%,  rgba(80,255,180,.55), transparent 65%),
-      radial-gradient(ellipse 45% 10% at 50%  4%,  rgba(120,220,255,.5), transparent 70%),
-      radial-gradient(ellipse 30% 6%  at 50%  8%,  rgba(180,255,220,.45), transparent 70%);
+      radial-gradient(ellipse 56% 12% at 48% -1%,  rgba(40, 255, 186, .62), transparent 65%),
+      radial-gradient(ellipse 42% 9%  at 53%  3%,  rgba(96, 222, 255, .54), transparent 70%),
+      radial-gradient(ellipse 30% 6%  at 45%  5%,  rgba(176, 138, 255, .44), transparent 70%);
     mix-blend-mode: screen;
-    animation: aurora-pulse 5s ease-in-out infinite;
-    filter: blur(2px);
+    animation: aurora-pulse 6s ease-in-out infinite;
   }
   @keyframes aurora-pulse {
-    0%, 100% { opacity: .55; transform: translateX(-2%); }
-    50%      { opacity: 1;   transform: translateX(2%); }
+    0%, 100% { opacity: .52; transform: translate3d(-2.2%, 0, 0) scaleX(.97); }
+    50%      { opacity: 1;   transform: translate3d(2.2%, 0, 0) scaleX(1.04); }
   }
 
   .planet-moon {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 2.2%;
-    aspect-ratio: 1;
-    margin: -1.1% 0 0 -1.1%;
+    width: clamp(22px, 2.4vw, 44px);
+    height: clamp(22px, 2.4vw, 44px);
+    margin: calc(clamp(22px, 2.4vw, 44px) / -2) 0 0 calc(clamp(22px, 2.4vw, 44px) / -2);
     border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, #f8f3e4 0%, #d8cfb4 50%, #8a8068 100%);
+    background:
+      radial-gradient(circle at 28% 36%, rgba(110,102,84,.42) 0%, transparent 22%),
+      radial-gradient(circle at 64% 60%, rgba(92,86,72,.38) 0%, transparent 18%),
+      radial-gradient(circle at 32% 30%, #fcf7ea 0%, #dcd2b8 50%, #7d735e 100%);
     box-shadow:
-      0 0 18px rgba(255,240,200,.7),
-      0 0 36px rgba(200,180,140,.35),
-      inset -3px -3px 6px rgba(0,0,0,.45);
-    animation: moon-orbit 35s linear infinite;
+      0 0 18px rgba(255,242,206,.72),
+      0 0 38px rgba(200,180,140,.35),
+      inset -5px -4px 8px rgba(0,0,0,.48);
+    animation: moon-orbit 38s linear infinite;
     pointer-events: none;
   }
   @keyframes moon-orbit {
-    from { transform: rotate(0deg)   translateX(72vw); }
-    to   { transform: rotate(360deg) translateX(72vw); }
+    from { transform: rotate(-115deg) translateX(calc(clamp(920px, 132vw, 2400px) * .54)); }
+    to   { transform: rotate(245deg)  translateX(calc(clamp(920px, 132vw, 2400px) * .54)); }
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
@@ -612,13 +819,57 @@
   }
   .theme-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
 
-  /* ── HERO SPATIAL ── */
+  /* ── HERO SPATIAL + NÉBULEUSE DÉRIVANTE ── */
   .hero {
     position: relative;
     padding: clamp(4.5rem, 10vh, 8rem) 0 clamp(3.5rem, 7vh, 5.5rem);
     text-align: center;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
+  }
+  .hero-nebula {
+    position: absolute;
+    inset: -18% -12%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .hero-nebula-a, .hero-nebula-b {
+    position: absolute;
+    inset: 0;
+    will-change: transform, opacity;
+  }
+  .hero-nebula-a {
+    background:
+      radial-gradient(ellipse 46% 38% at 34% 46%, rgba(128, 96, 255, .28), transparent 68%),
+      radial-gradient(ellipse 42% 34% at 68% 42%, rgba(24, 212, 198, .20), transparent 66%),
+      radial-gradient(ellipse 36% 28% at 52% 68%, rgba(255, 110, 146, .14), transparent 68%);
+    animation: nebula-drift-a 28s ease-in-out infinite alternate;
+  }
+  .hero-nebula-b {
+    background:
+      radial-gradient(ellipse 40% 30% at 58% 36%, rgba(92, 168, 255, .20), transparent 68%),
+      radial-gradient(ellipse 34% 32% at 38% 60%, rgba(160, 108, 255, .18), transparent 68%);
+    animation: nebula-drift-b 36s ease-in-out infinite alternate;
+  }
+  [data-theme="light"] .hero-nebula-a {
+    background:
+      radial-gradient(ellipse 48% 38% at 30% 44%, rgba(110, 142, 255, .34), transparent 68%),
+      radial-gradient(ellipse 44% 36% at 72% 40%, rgba(255, 196, 146, .38), transparent 66%),
+      radial-gradient(ellipse 38% 30% at 52% 72%, rgba(96, 206, 214, .26), transparent 68%);
+  }
+  [data-theme="light"] .hero-nebula-b {
+    background:
+      radial-gradient(ellipse 42% 32% at 62% 34%, rgba(255, 224, 178, .32), transparent 68%),
+      radial-gradient(ellipse 36% 30% at 38% 58%, rgba(132, 164, 255, .24), transparent 68%);
+  }
+  @keyframes nebula-drift-a {
+    from { transform: translate3d(-2.5%, -1.5%, 0) scale(1) rotate(-2deg); opacity: .82; }
+    to   { transform: translate3d(2.5%, 1.8%, 0) scale(1.06) rotate(2deg); opacity: 1; }
+  }
+  @keyframes nebula-drift-b {
+    from { transform: translate3d(2%, 1.5%, 0) scale(1.04) rotate(2deg); opacity: .75; }
+    to   { transform: translate3d(-2.5%, -2%, 0) scale(.98) rotate(-2deg); opacity: .96; }
   }
   #webgl-geo {
     position: absolute;
@@ -750,7 +1001,12 @@
   }
   .section-head {
     margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 2.5vw, 2rem);
   }
+  .section-head-copy { min-width: 0; }
   .section-title {
     margin: 0 0 10px;
     font-family: var(--font-mono);
@@ -763,6 +1019,244 @@
     margin: 0; max-width: 68ch;
     font-size: clamp(.95rem, 1.05vw, 1.08rem);
     color: var(--text-muted);
+  }
+
+  /* ── ASTRE REPÈRE PAR FAMILLE DE PROJETS ── */
+  .section-planet {
+    position: relative;
+    flex-shrink: 0;
+    width: clamp(58px, 6.2vw, 84px);
+    height: clamp(58px, 6.2vw, 84px);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    animation: planet-bob 7s ease-in-out infinite alternate;
+  }
+  @keyframes planet-bob {
+    from { transform: translate3d(0, -3px, 0); }
+    to   { transform: translate3d(0, 4px, 0); }
+  }
+  .section-planet .orb-core {
+    position: relative;
+    width: 68%;
+    height: 68%;
+    border-radius: 50%;
+  }
+  .section-planet .orb-ring {
+    position: absolute;
+    width: 124%;
+    height: 36%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(143, 136, 255, .48);
+    transform: rotate(-18deg);
+  }
+  /* Silex : cœur minéral doré */
+  .planet-silex .orb-core {
+    background: radial-gradient(circle at 30% 28%, #f3e4d2 0%, #c7b3a0 45%, #5b4d3f 85%, #241c16 100%);
+    box-shadow: 0 0 24px rgba(199, 179, 160, .42), inset -6px -5px 12px rgba(0, 0, 0, .48);
+  }
+  .planet-silex .orb-ring { border-color: rgba(199, 179, 160, .55); }
+  /* Système : Mars (mars.webp) avec anneau de bouclier orbital */
+  .planet-mars .orb-core {
+    background: url('mars.webp') center/cover no-repeat;
+    box-shadow: 0 0 26px rgba(224, 114, 72, .42), inset -8px -6px 14px rgba(8, 8, 18, .68), inset 3px 3px 8px rgba(255, 196, 148, .35);
+  }
+  .planet-mars .orb-ring {
+    border-color: rgba(255, 148, 108, .55);
+    border-style: dashed;
+    animation: orbit-spin 28s linear infinite;
+  }
+  /* Audio : géante gazeuse aux anneaux harmoniques */
+  .planet-saturn .orb-core {
+    background:
+      linear-gradient(162deg, rgba(16, 224, 184, .32) 0%, transparent 40%, rgba(143, 136, 255, .36) 72%),
+      radial-gradient(circle at 32% 28%, #a6f2ff 0%, #3d98d4 45%, #1d2f66 85%, #0d1430 100%);
+    box-shadow: 0 0 24px rgba(95, 208, 255, .38), inset -7px -5px 12px rgba(0, 0, 0, .52);
+  }
+  .planet-saturn .orb-ring {
+    width: 138%;
+    height: 34%;
+    border-width: 2.5px;
+    border-color: rgba(24, 224, 184, .62);
+    box-shadow: 0 0 12px rgba(95, 208, 255, .32);
+  }
+  /* Web : planète océan connectée */
+  .planet-ocean .orb-core {
+    background:
+      radial-gradient(circle at 64% 38%, rgba(24, 224, 184, .55), transparent 36%),
+      radial-gradient(circle at 30% 28%, #b8e8ff 0%, #2f86e0 48%, #15357a 86%, #091638 100%);
+    box-shadow: 0 0 24px rgba(80, 168, 255, .4), inset -7px -5px 12px rgba(0, 0, 0, .5);
+  }
+  .planet-ocean .orb-ring {
+    border-color: rgba(128, 173, 255, .52);
+    transform: rotate(22deg);
+  }
+  /* Créatif : croissant prismatique */
+  .planet-crescent .orb-core {
+    background: radial-gradient(circle at 28% 28%, #ffe0f2 0%, #b58cff 48%, #5b329c 86%, #241046 100%);
+    box-shadow: 0 0 26px rgba(181, 140, 255, .45), inset -12px -4px 12px rgba(6, 6, 18, .62);
+  }
+  /* Démos : étoile binaire */
+  .planet-beacon .orb-core {
+    width: 52%;
+    height: 52%;
+    background: radial-gradient(circle at 35% 35%, #fff8d6 0%, #ffd94a 45%, #ff8f3c 88%);
+    box-shadow: 0 0 26px rgba(255, 217, 74, .55);
+  }
+  .planet-beacon .orb-ring {
+    width: 112%;
+    height: 112%;
+    border-style: dotted;
+    border-color: rgba(255, 217, 74, .52);
+    animation: orbit-spin 22s linear infinite;
+  }
+  .planet-beacon .orb-ring::after {
+    content: "";
+    position: absolute;
+    top: -4px; left: 50%;
+    width: 9px; height: 9px; margin-left: -4.5px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+  }
+  /* Stack : constellation */
+  .planet-constellation svg {
+    width: 100%;
+    height: 100%;
+    color: var(--primary);
+    opacity: .85;
+  }
+
+  /* ── SYSTÈME ORBITAL DES TREIZE PIERRES DE SILEX ── */
+  .silex-orrery-wrap {
+    margin: clamp(1.5rem, 2.8vw, 2.4rem) 0;
+    padding: clamp(1.2rem, 2.2vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+    text-align: center;
+    overflow: hidden;
+  }
+  .silex-orrery-head {
+    margin: 0 0 clamp(.75rem, 1.4vw, 1.1rem);
+    font-family: var(--font-mono);
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .silex-orrery {
+    position: relative;
+    width: min(100%, 560px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+  }
+  .orrery-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed var(--border-strong);
+    pointer-events: none;
+  }
+  .orrery-ring-1 { width: 42%; height: 42%; }
+  .orrery-ring-2 { width: 68%; height: 68%; }
+  .orrery-ring-3 { width: 92%; height: 92%; }
+
+  .orrery-core {
+    position: relative;
+    z-index: 3;
+    width: clamp(56px, 12%, 74px);
+    height: clamp(56px, 12%, 74px);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, rgba(199, 179, 160, .34) 0%, var(--bg-elev-solid) 72%);
+    border: 2px solid var(--stone);
+    box-shadow: 0 0 32px rgba(199, 179, 160, .42);
+    transition: transform .2s ease;
+  }
+  .orrery-core:hover { transform: scale(1.08); }
+  .orrery-core img { width: 64%; height: 64%; display: block; }
+
+  .orrery-track {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+    animation: orbit-spin var(--dur, 48s) linear infinite;
+  }
+  .orrery-track.rev { animation-direction: reverse; }
+  .silex-orrery:hover .orrery-track,
+  .silex-orrery:hover .orrery-sat-badge,
+  .silex-orrery:focus-within .orrery-track,
+  .silex-orrery:focus-within .orrery-sat-badge {
+    animation-play-state: paused;
+  }
+
+  .orrery-sat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: rotate(var(--ang, 0deg)) translateX(var(--rad, 110px)) rotate(calc(var(--ang, 0deg) * -1));
+  }
+  .orrery-sat-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 56px;
+    margin: -22px 0 0 -28px;
+    text-decoration: none;
+    will-change: transform;
+    animation: orbit-counter var(--dur, 48s) linear infinite;
+  }
+  .orrery-track.rev .orrery-sat-badge { animation-direction: reverse; }
+  @keyframes orbit-counter {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(-360deg); }
+  }
+  .orrery-sat-icon {
+    width: clamp(32px, 6.2vw, 42px);
+    height: clamp(32px, 6.2vw, 42px);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bg-elev-solid);
+    border: 1.5px solid var(--stone);
+    box-shadow: 0 0 16px -4px var(--stone);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .orrery-sat-badge:hover .orrery-sat-icon {
+    transform: scale(1.16);
+    box-shadow: 0 0 22px -2px var(--stone);
+  }
+  .orrery-sat-icon img { width: 66%; height: 66%; display: block; }
+  .orrery-sat-name {
+    font-family: var(--font-mono);
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--heading);
+    background: var(--bg-elev);
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  @media (max-width: 560px) {
+    .silex-orrery { width: min(100%, 310px); }
+    .orrery-sat-badge { width: 32px; margin: -15px 0 0 -16px; }
+    .orrery-sat-icon { width: 30px; height: 30px; }
+    .orrery-sat-name { display: none; }
   }
   .section-foot {
     margin-top: 28px; display: flex; justify-content: flex-end;
@@ -839,8 +1333,9 @@
     border-radius: var(--radius-lg);
     background: var(--bg-elev);
     border: 1px solid var(--border);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(14px) saturate(1.25);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
   .card::before {
@@ -1014,7 +1509,7 @@
   footer {
     position: relative;
     z-index: 3;
-    padding: clamp(3.5rem, 7vh, 5rem) 0 clamp(10rem, 22vh, 16rem);
+    padding: clamp(3.5rem, 7vh, 5rem) 0 clamp(14rem, 28vh, 21rem);
     text-align: center;
     font-size: .88rem;
     color: var(--text-muted);
@@ -1025,8 +1520,9 @@
     border-radius: var(--radius-lg);
     background: var(--bg-elev);
     border: 1px solid var(--border);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
   }
   footer p { margin: 0 0 12px; color: var(--text); }
   .footer-links {
@@ -1071,42 +1567,52 @@
 <body id="top">
 <a class="skip-link" href="#silex">Aller aux projets</a>
 
-<!-- Décor spatial en couches -->
+<!-- Décor spatial en couches (4 plans d'étoiles en parallaxe + étoiles filantes) -->
 <div class="stars" aria-hidden="true">
   <div class="stars-1"></div>
   <div class="stars-2"></div>
   <div class="stars-3"></div>
+  <div class="stars-4"></div>
+</div>
+<div class="shooting-stars" aria-hidden="true">
+  <div class="shooting-star" style="--sy:12%;--sx:78%;--slen:165px;--sdur:13s;--sdel:1.5s"></div>
+  <div class="shooting-star" style="--sy:34%;--sx:92%;--slen:130px;--sdur:19s;--sdel:7s"></div>
+  <div class="shooting-star" style="--sy:58%;--sx:84%;--slen:145px;--sdur:24s;--sdel:13s"></div>
 </div>
 <div class="orb orb-1" aria-hidden="true"></div>
 <div class="orb orb-2" aria-hidden="true"></div>
 <div class="orb orb-3" aria-hidden="true"></div>
 
-<!-- Fusée animée -->
-<div class="rocket" id="rocket" aria-hidden="true">
-  <svg viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <ellipse class="flame1" cx="32" cy="82" rx="6" ry="12" fill="#ff6b2b"/>
-    <ellipse class="flame2" cx="26" cy="80" rx="4" ry="10" fill="#ffb347"/>
-    <ellipse class="flame3" cx="38" cy="80" rx="4" ry="10" fill="#ffb347"/>
-    <ellipse cx="32" cy="78" rx="3" ry="6" fill="#ffe066"/>
-    <path d="M14 62 Q10 70 16 72 L22 62Z" fill="#ff6b6b" stroke="#d94848" stroke-width=".8"/>
-    <path d="M50 62 Q54 70 48 72 L42 62Z" fill="#ff6b6b" stroke="#d94848" stroke-width=".8"/>
-    <rect x="20" y="24" width="24" height="44" rx="12" fill="#e8eaf0" stroke="#b0b4c0" stroke-width="1"/>
-    <rect x="23" y="28" width="6" height="36" rx="3" fill="rgba(255,255,255,.45)"/>
-    <path d="M20 28 Q20 12 32 4 Q44 12 44 28Z" fill="#ff6b6b" stroke="#d94848" stroke-width=".8"/>
-    <path d="M24 26 Q26 16 32 10" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-    <circle cx="32" cy="40" r="7" fill="#1a1a3a" stroke="#8888aa" stroke-width="1.2"/>
-    <circle cx="32" cy="40" r="5" fill="#2a3a6a"/>
-    <ellipse cx="30" cy="38" rx="2" ry="1.5" fill="rgba(100,180,255,.4)"/>
-    <rect x="19" y="64" width="26" height="5" rx="2.5" fill="#b0b4c0" stroke="#888" stroke-width=".5"/>
-  </svg>
-</div>
+<!-- Fusée vivante interactive avec traînée -->
+<button type="button" class="rocket" id="rocket" aria-label="Activer le turbo de la fus&eacute;e" tabindex="-1">
+  <span class="rocket-inner">
+    <span class="rocket-trail" aria-hidden="true"></span>
+    <svg viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse class="flame1" cx="32" cy="82" rx="6" ry="12" fill="#ff6b2b"/>
+      <ellipse class="flame2" cx="26" cy="80" rx="4" ry="10" fill="#ffb347"/>
+      <ellipse class="flame3" cx="38" cy="80" rx="4" ry="10" fill="#ffb347"/>
+      <ellipse cx="32" cy="78" rx="3" ry="6" fill="#ffe066"/>
+      <path d="M14 62 Q10 70 16 72 L22 62Z" fill="#ff6b6b" stroke="#d94848" stroke-width=".8"/>
+      <path d="M50 62 Q54 70 48 72 L42 62Z" fill="#ff6b6b" stroke="#d94848" stroke-width=".8"/>
+      <rect x="20" y="24" width="24" height="44" rx="12" fill="#e8eaf0" stroke="#b0b4c0" stroke-width="1"/>
+      <rect x="23" y="28" width="6" height="36" rx="3" fill="rgba(255,255,255,.45)"/>
+      <path d="M20 28 Q20 12 32 4 Q44 12 44 28Z" fill="#ff6b6b" stroke="#d94848" stroke-width=".8"/>
+      <path d="M24 26 Q26 16 32 10" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <circle cx="32" cy="40" r="7" fill="#1a1a3a" stroke="#8888aa" stroke-width="1.2"/>
+      <circle cx="32" cy="40" r="5" fill="#2a3a6a"/>
+      <ellipse cx="30" cy="38" rx="2" ry="1.5" fill="rgba(100,180,255,.4)"/>
+      <rect x="19" y="64" width="26" height="5" rx="2.5" fill="#b0b4c0" stroke="#888" stroke-width=".5"/>
+    </svg>
+  </span>
+</button>
+<div class="rocket-toast" id="rocket-toast" role="status" aria-live="polite"></div>
 
 <!-- Météorites -->
 <div class="meteors" id="meteors" aria-hidden="true"></div>
 
-<!-- Étoile souriante en orbite -->
-<div class="cartoon-star" id="cartoon-star" aria-hidden="true">
-  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Étoile souriante en orbite (clin d'œil cliquable) -->
+<button type="button" class="cartoon-star" id="cartoon-star" aria-label="D&eacute;clencher une pluie d'&eacute;toiles filantes" tabindex="-1">
+  <svg width="76" height="76" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <circle cx="40" cy="40" r="38" fill="url(#starGlow)" opacity=".45"/>
     <polygon points="40,6 47,28 70,28 52,42 58,64 40,52 22,64 28,42 10,28 33,28"
       fill="#ffe44d" stroke="#ffcc00" stroke-width="1.5" stroke-linejoin="round"/>
@@ -1123,11 +1629,13 @@
       <radialGradient id="starGlow"><stop offset="0%" stop-color="#ffe44d" stop-opacity=".55"/><stop offset="100%" stop-color="#ffe44d" stop-opacity="0"/></radialGradient>
     </defs>
   </svg>
-</div>
+</button>
 
-<!-- Planète du pied de page : Mars terraformée -->
+<!-- Planète du pied de page : Mars terraformée en point d'orgue -->
 <div class="planet-footer" id="planet-footer" aria-hidden="true">
   <div class="planet-water"></div>
+  <div class="planet-water-glint"></div>
+  <div class="planet-terminator"></div>
   <div class="planet-cities"></div>
   <div class="planet-clouds planet-clouds-1"></div>
   <div class="planet-clouds planet-clouds-2"></div>
@@ -1156,6 +1664,10 @@
 </nav>
 
 <header class="hero">
+  <div class="hero-nebula" aria-hidden="true">
+    <div class="hero-nebula-a"></div>
+    <div class="hero-nebula-b"></div>
+  </div>
   <canvas id="webgl-geo" aria-hidden="true"></canvas>
   <div class="orbit-ring orbit-ring-1" aria-hidden="true"></div>
   <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
@@ -1183,8 +1695,14 @@
   <section id="silex" class="band" aria-labelledby="titre-silex">
     <div class="container">
       <div class="section-head">
-        <h2 id="titre-silex" class="section-title">Silex et ses <em>treize pierres</em> 🪨</h2>
-        <p class="section-desc">Treize projets fr&egrave;res en Rust dans <a href="https://github.com/silex-forge">silex-forge</a>, chacun avec son r&ocirc;le pr&eacute;cis et son logo.</p>
+        <div class="section-head-copy">
+          <h2 id="titre-silex" class="section-title">Silex et ses <em>treize pierres</em> 🪨</h2>
+          <p class="section-desc">Treize projets fr&egrave;res en Rust dans <a href="https://github.com/silex-forge">silex-forge</a>, chacun avec son r&ocirc;le pr&eacute;cis et son logo.</p>
+        </div>
+        <div class="section-planet planet-silex" aria-hidden="true">
+          <span class="orb-core"></span>
+          <span class="orb-ring"></span>
+        </div>
       </div>
 
       <article id="pierre-silex" class="card stone-card t-silex card-wide">
@@ -1221,11 +1739,107 @@
         </div>
       </article>
 
+      <div class="silex-orrery-wrap">
+        <p class="silex-orrery-head">Syst&egrave;me Silex &mdash; les douze pierres s&oelig;urs en orbite autour du c&oelig;ur</p>
+        <div class="silex-orrery" aria-label="Syst&egrave;me orbital des treize pierres de Silex">
+          <span class="orrery-ring orrery-ring-1" aria-hidden="true"></span>
+          <span class="orrery-ring orrery-ring-2" aria-hidden="true"></span>
+          <span class="orrery-ring orrery-ring-3" aria-hidden="true"></span>
+          <a class="orrery-core t-silex" href="#pierre-silex" title="Silex — Syst&egrave;me d'exploitation v0.47.0">
+            <img src="logos/silex.svg" width="44" height="44" alt="Silex">
+          </a>
+
+          <!-- Orbite int&eacute;rieure : noyau, amorceur, pilotes, interface -->
+          <div class="orrery-track" style="--dur:34s">
+            <div class="orrery-sat t-basalte" style="--ang:0deg;--rad:21cqw">
+              <a class="orrery-sat-badge" href="#pierre-basalte" title="Basalte — Kernel v0.34.0">
+                <span class="orrery-sat-icon"><img src="logos/basalte.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Basalte</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-galet" style="--ang:90deg;--rad:21cqw">
+              <a class="orrery-sat-badge" href="#pierre-galet" title="Galet — Amorceur v0.11.0">
+                <span class="orrery-sat-icon"><img src="logos/galet.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Galet</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-quartz" style="--ang:180deg;--rad:21cqw">
+              <a class="orrery-sat-badge" href="#pierre-quartz" title="Quartz — Pilotes v0.39.1">
+                <span class="orrery-sat-icon"><img src="logos/quartz.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Quartz</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-jaspe" style="--ang:270deg;--rad:21cqw">
+              <a class="orrery-sat-badge" href="#pierre-jaspe" title="Jaspe — Interface v0.72.2">
+                <span class="orrery-sat-icon"><img src="logos/jaspe.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Jaspe</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Orbite m&eacute;diane : rendu, fichiers, r&eacute;seau, coffre -->
+          <div class="orrery-track rev" style="--dur:52s">
+            <div class="orrery-sat t-opale" style="--ang:45deg;--rad:34cqw">
+              <a class="orrery-sat-badge" href="#pierre-opale" title="Opale — Rendu GPU">
+                <span class="orrery-sat-icon"><img src="logos/opale.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Opale</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-ardoise" style="--ang:135deg;--rad:34cqw">
+              <a class="orrery-sat-badge" href="#pierre-ardoise" title="Ardoise — Fichiers v0.21.6">
+                <span class="orrery-sat-icon"><img src="logos/ardoise.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Ardoise</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-tourmaline" style="--ang:225deg;--rad:34cqw">
+              <a class="orrery-sat-badge" href="#pierre-tourmaline" title="Tourmaline — R&eacute;seau v0.9.1">
+                <span class="orrery-sat-icon"><img src="logos/tourmaline.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Tourmaline</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-obsidienne" style="--ang:315deg;--rad:34cqw">
+              <a class="orrery-sat-badge" href="#pierre-obsidienne" title="Obsidienne — Coffre v0.2.12">
+                <span class="orrery-sat-icon"><img src="logos/obsidienne.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Obsidienne</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Orbite ext&eacute;rieure : crypto, compilateur, paquets, briques -->
+          <div class="orrery-track" style="--dur:72s">
+            <div class="orrery-sat t-onyx" style="--ang:20deg;--rad:46cqw">
+              <a class="orrery-sat-badge" href="#pierre-onyx" title="Onyx — Crypto v0.17.0">
+                <span class="orrery-sat-icon"><img src="logos/onyx.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Onyx</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-pyrite" style="--ang:110deg;--rad:46cqw">
+              <a class="orrery-sat-badge" href="#pierre-pyrite" title="Pyrite — Compilateur v0.20.1">
+                <span class="orrery-sat-icon"><img src="logos/pyrite.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Pyrite</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-geode" style="--ang:200deg;--rad:46cqw">
+              <a class="orrery-sat-badge" href="#pierre-geode" title="G&eacute;ode — Paquets v0.5.1">
+                <span class="orrery-sat-icon"><img src="logos/geode.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">G&eacute;ode</span>
+              </a>
+            </div>
+            <div class="orrery-sat t-gres" style="--ang:290deg;--rad:46cqw">
+              <a class="orrery-sat-badge" href="#pierre-gres" title="Gr&egrave;s — Briques v0.6.1">
+                <span class="orrery-sat-icon"><img src="logos/gres.svg" width="26" height="26" alt=""></span>
+                <span class="orrery-sat-name">Gr&egrave;s</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="stone-nav-block">
         <p class="stone-nav-title">Les treize pierres en un coup d'&oelig;il</p>
         <ul class="stone-nav" aria-label="Acc&egrave;s rapide aux treize pierres">
           <li class="t-silex"><a href="#pierre-silex-site"><img src="logos/silex.svg" width="32" height="32" alt=""><span><strong class="sn-name">Silex</strong><span class="sn-role">Syst&egrave;me · v0.47.0</span></span></a></li>
-          <li class="t-basalte"><a href="#pierre-basalte"><img src="logos/basalte.svg" width="32" height="32" alt=""><span><strong class="sn-name">Basalte</strong><span class="sn-role">Kernel · 0.33.0</span></span></a></li>
+          <li class="t-basalte"><a href="#pierre-basalte"><img src="logos/basalte.svg" width="32" height="32" alt=""><span><strong class="sn-name">Basalte</strong><span class="sn-role">Kernel · 0.34.0</span></span></a></li>
           <li class="t-galet"><a href="#pierre-galet"><img src="logos/galet.svg" width="32" height="32" alt=""><span><strong class="sn-name">Galet</strong><span class="sn-role">Amorceur · 0.11.0</span></span></a></li>
           <li class="t-quartz"><a href="#pierre-quartz"><img src="logos/quartz.svg" width="32" height="32" alt=""><span><strong class="sn-name">Quartz</strong><span class="sn-role">Pilotes · 0.39.1</span></span></a></li>
           <li class="t-jaspe"><a href="#pierre-jaspe"><img src="logos/jaspe.svg" width="32" height="32" alt=""><span><strong class="sn-name">Jaspe</strong><span class="sn-role">Interface · 0.72.2</span></span></a></li>
@@ -1279,10 +1893,10 @@
                 <span class="card-genre">Kernel</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.33.0 · Rust</span>
+            <span class="pill stone-pill">v0.34.0 · Rust</span>
           </div>
           <p class="card-pitch">Le micro-noyau &agrave; capacit&eacute;s de Silex : m&eacute;moire, ordonnancement multi-c&oelig;urs, messages et droits, rien de plus.</p>
-          <img class="card-shot" src="shots/basalte.webp" alt="Pr&eacute;sentation de Basalte v0.33.0 : isolation par capacit&eacute;s et IOMMU, multi-c&oelig;urs, IPC et journal syst&egrave;me" loading="lazy">
+          <img class="card-shot" src="shots/basalte.webp" alt="Pr&eacute;sentation de Basalte v0.34.0 : isolation par capacit&eacute;s et IOMMU, multi-c&oelig;urs, IPC et journal syst&egrave;me" loading="lazy">
           <ul class="card-list">
             <li><strong>Isolation stricte :</strong> Un processus par pilote ou service, confinement DMA par IOMMU et protection W^X.</li>
             <li><strong>Appels &agrave; &eacute;ch&eacute;ance :</strong> &Eacute;changes inter-processus born&eacute;s dans le temps et portes d'interruption versionn&eacute;es.</li>
@@ -1294,7 +1908,7 @@
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/basalte">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/basalte/releases/tag/v0.33.0">Release v0.33.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/basalte/releases/tag/v0.34.0">Release v0.34.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -1607,8 +2221,14 @@
   <section id="systeme" class="band" aria-labelledby="titre-systeme">
     <div class="container">
       <div class="section-head">
-        <h2 id="titre-systeme" class="section-title">Syst&egrave;me, <em>S&eacute;curit&eacute;</em> &amp; Outils 🛡️</h2>
-        <p class="section-desc">Terminaux, r&eacute;seau, pare-feu, messagerie chiffr&eacute;e et utilitaires rapides au quotidien.</p>
+        <div class="section-head-copy">
+          <h2 id="titre-systeme" class="section-title">Syst&egrave;me, <em>S&eacute;curit&eacute;</em> &amp; Outils 🛡️</h2>
+          <p class="section-desc">Terminaux, r&eacute;seau, pare-feu, messagerie chiffr&eacute;e et utilitaires rapides au quotidien.</p>
+        </div>
+        <div class="section-planet planet-mars" aria-hidden="true">
+          <span class="orb-core"></span>
+          <span class="orb-ring"></span>
+        </div>
       </div>
       <div class="cards-grid">
         <article class="card accent-purple">
@@ -1793,8 +2413,14 @@
   <section id="audio" class="band" aria-labelledby="titre-audio">
     <div class="container">
       <div class="section-head">
-        <h2 id="titre-audio" class="section-title">Audio, <em>Musique</em> &amp; DSP 🎛️</h2>
-        <p class="section-desc">Oscilloscope, platines DJ, synth&eacute; de percussions, plugin VST3/CLAP/AU, accordeur et visuels r&eacute;actifs.</p>
+        <div class="section-head-copy">
+          <h2 id="titre-audio" class="section-title">Audio, <em>Musique</em> &amp; DSP 🎛️</h2>
+          <p class="section-desc">Oscilloscope, platines DJ, synth&eacute; de percussions, plugin VST3/CLAP/AU, accordeur et visuels r&eacute;actifs.</p>
+        </div>
+        <div class="section-planet planet-saturn" aria-hidden="true">
+          <span class="orb-core"></span>
+          <span class="orb-ring"></span>
+        </div>
       </div>
       <div class="cards-grid">
         <article class="card accent-cyan">
@@ -1943,8 +2569,14 @@
   <section id="web" class="band" aria-labelledby="titre-web">
     <div class="container">
       <div class="section-head">
-        <h2 id="titre-web" class="section-title">Web, <em>Applis</em> &amp; Frameworks 🌐</h2>
-        <p class="section-desc">Veille d'actualit&eacute;s sans algorithme, auto-d&eacute;pistage visuel, anti-spam Android et socles web l&eacute;gers.</p>
+        <div class="section-head-copy">
+          <h2 id="titre-web" class="section-title">Web, <em>Applis</em> &amp; Frameworks 🌐</h2>
+          <p class="section-desc">Veille d'actualit&eacute;s sans algorithme, auto-d&eacute;pistage visuel, anti-spam Android et socles web l&eacute;gers.</p>
+        </div>
+        <div class="section-planet planet-ocean" aria-hidden="true">
+          <span class="orb-core"></span>
+          <span class="orb-ring"></span>
+        </div>
       </div>
       <div class="cards-grid">
         <article class="card accent-purple">
@@ -2079,8 +2711,13 @@
   <section id="creatif" class="band" aria-labelledby="titre-creatif">
     <div class="container">
       <div class="section-head">
-        <h2 id="titre-creatif" class="section-title">Cr&eacute;atif, <em>Bureau</em> &amp; Labo ✨</h2>
-        <p class="section-desc">Pixel art d&eacute;terministe, mouton Wayland, templates runiques et g&eacute;om&eacute;trie 3D filaire.</p>
+        <div class="section-head-copy">
+          <h2 id="titre-creatif" class="section-title">Cr&eacute;atif, <em>Bureau</em> &amp; Labo ✨</h2>
+          <p class="section-desc">Pixel art d&eacute;terministe, mouton Wayland, templates runiques et g&eacute;om&eacute;trie 3D filaire.</p>
+        </div>
+        <div class="section-planet planet-crescent" aria-hidden="true">
+          <span class="orb-core"></span>
+        </div>
       </div>
       <div class="cards-grid">
         <article class="card accent-purple">
@@ -2159,8 +2796,14 @@
   <section id="demos" class="band" aria-labelledby="titre-demos">
     <div class="container">
       <div class="section-head">
-        <h2 id="titre-demos" class="section-title"><em>D&eacute;mos</em> live 🚀</h2>
-        <p class="section-desc">Cliquez pour essayer directement dans le navigateur, sans rien installer.</p>
+        <div class="section-head-copy">
+          <h2 id="titre-demos" class="section-title"><em>D&eacute;mos</em> live 🚀</h2>
+          <p class="section-desc">Cliquez pour essayer directement dans le navigateur, sans rien installer.</p>
+        </div>
+        <div class="section-planet planet-beacon" aria-hidden="true">
+          <span class="orb-core"></span>
+          <span class="orb-ring"></span>
+        </div>
       </div>
       <div class="demo-gallery">
         <a class="demo-tile" href="https://silex-forge.github.io/"><img src="shots/silex-site.webp" alt="Site officiel de Silex v1.15.0" loading="lazy"><span>silex-forge.github.io &mdash; les treize pierres, le bureau et Galet face &agrave; GRUB 🪨</span></a>
@@ -2190,8 +2833,21 @@
   <section id="stack" class="band" aria-labelledby="titre-stack">
     <div class="container">
       <div class="section-head">
-        <h2 id="titre-stack" class="section-title"><em>Technologies</em> 🛠️</h2>
-        <p class="section-desc">Les langages et environnements utilis&eacute;s sur l'ensemble des projets.</p>
+        <div class="section-head-copy">
+          <h2 id="titre-stack" class="section-title"><em>Technologies</em> 🛠️</h2>
+          <p class="section-desc">Les langages et environnements utilis&eacute;s sur l'ensemble des projets.</p>
+        </div>
+        <div class="section-planet planet-constellation" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 54 L30 28 L52 38 L66 18 M30 28 L46 60 L66 48" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity=".65"/>
+            <circle cx="14" cy="54" r="3" fill="currentColor"/>
+            <circle cx="30" cy="28" r="4" fill="#18e0b8"/>
+            <circle cx="52" cy="38" r="3.2" fill="currentColor"/>
+            <circle cx="66" cy="18" r="3.8" fill="#ffd94a"/>
+            <circle cx="46" cy="60" r="2.8" fill="#5fd0ff"/>
+            <circle cx="66" cy="48" r="2.5" fill="currentColor"/>
+          </svg>
+        </div>
       </div>
       <div class="tech-grid">
         <span class="tech-pill"><span class="tech-dot" style="background:#dea584" aria-hidden="true"></span>Rust</span>
@@ -2294,20 +2950,61 @@
   },{passive:true});
 
   var starLayers=[
-    document.querySelector('.stars-1'),
-    document.querySelector('.stars-2'),
-    document.querySelector('.stars-3')
+    {el:document.querySelector('.stars-1'),p:.04,m:4,tile:480},
+    {el:document.querySelector('.stars-2'),p:.09,m:9,tile:540},
+    {el:document.querySelector('.stars-3'),p:.16,m:15,tile:580},
+    {el:document.querySelector('.stars-4'),p:.24,m:22,tile:640}
   ];
   var rocket=document.getElementById('rocket');
+  var rocketToast=document.getElementById('rocket-toast');
   var cartoonStar=document.getElementById('cartoon-star');
   var planetFooter=document.getElementById('planet-footer');
+  var heroAvatar=document.querySelector('.hero-avatar');
   var smoothVel=0,prevScroll=window.scrollY;
   var lastScrollRatio=-1;
   var rocketFlying=false,planetVis=false;
+  var toastTimer=null,warpBoost=0,avatarClicks=0;
 
   var PI=3.14159265,DEG=180/PI;
-  var R_START_A=PI*1.17,R_END_A=PI*0.17,R_SWEEP=R_END_A-R_START_A;
   var S_START_A=4.17689,S_END_A=0.34558,S_SWEEP=S_END_A-S_START_A;
+
+  function showToast(msg){
+    if(!rocketToast)return;
+    rocketToast.textContent=msg;
+    rocketToast.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){rocketToast.classList.remove('is-shown');},3200);
+  }
+
+  function triggerShower(){
+    if(reduced)return;
+    warpBoost=3.2;
+    showToast('Pluie d\u2019\u00e9toiles filantes ! \u2728');
+  }
+
+  if(rocket){
+    rocket.addEventListener('click',function(){
+      if(reduced){showToast('Cap sur Mars ! \ud83d\ude80');return;}
+      rocket.classList.remove('boosting');
+      void rocket.offsetWidth;
+      rocket.classList.add('boosting');
+      warpBoost=2.6;
+      showToast('Propulsion Silex activ\u00e9e \u2014 cap sur Mars ! \ud83d\ude80');
+      setTimeout(function(){rocket.classList.remove('boosting');},750);
+    });
+  }
+  if(cartoonStar){
+    cartoonStar.addEventListener('click',triggerShower);
+  }
+  if(heroAvatar){
+    heroAvatar.addEventListener('click',function(){
+      avatarClicks++;
+      if(avatarClicks>=5){
+        avatarClicks=0;
+        triggerShower();
+      }
+    });
+  }
 
   var meteorsBox=document.getElementById('meteors');
   var meteorData=[];
@@ -2327,14 +3024,16 @@
 
   function updatePlanet(scrollRatio){
     if(!planetFooter)return;
-    if(scrollRatio>.72){
-      var plp=Math.min(1,(scrollRatio-.72)/.28);
-      var rise=plp*26;
-      var pf=Math.min(1,plp/.18);
-      planetFooter.style.cssText='opacity:'+pf+';transform:translateX(-50%) translateY(calc(100% - '+rise+'vh))';
+    if(scrollRatio>.68){
+      var plp=Math.min(1,(scrollRatio-.68)/.32);
+      var rise=plp*30;
+      var pf=Math.min(1,plp/.16);
+      planetFooter.style.opacity=pf.toFixed(3);
+      planetFooter.style.transform='translate3d(-50%,calc(100% - '+rise.toFixed(2)+'vh),0)';
       planetVis=true;
     }else if(planetVis){
-      planetFooter.style.cssText='opacity:0;transform:translateX(-50%) translateY(100%)';
+      planetFooter.style.opacity='0';
+      planetFooter.style.transform='translate3d(-50%,100%,0)';
       planetVis=false;
     }
   }
@@ -2352,17 +3051,21 @@
     var delta=Math.abs(curScroll-prevScroll);
     prevScroll=curScroll;
     var rawVel=delta>0?Math.min(5,delta/16):0;
-    smoothVel+=(rawVel-smoothVel)*(rawVel>smoothVel?.15:.04);
+    smoothVel+=(rawVel-smoothVel)*(rawVel>smoothVel?.15:.05);
     if(smoothVel<.001)smoothVel=0;
+    if(warpBoost>.01)warpBoost*=.94;else warpBoost=0;
 
-    var warp=Math.min(10,smoothVel*7);
-    for(var si=0;si<3;si++){
-      if(!starLayers[si])continue;
-      var d=si+1;
-      starLayers[si].style.transform='translate('+mx*d*6+'px,'+my*d*6+'px) scaleY('+(1+warp*d*.3)+')';
+    var warp=Math.min(8,(smoothVel+warpBoost)*5);
+    for(var si=0;si<starLayers.length;si++){
+      var sl=starLayers[si];
+      if(!sl.el)continue;
+      var py=-((curScroll*sl.p)%sl.tile);
+      var px=mx*sl.m;
+      var myOff=my*sl.m;
+      sl.el.style.transform='translate3d('+px.toFixed(1)+'px,'+(py+myOff).toFixed(1)+'px,0) scaleY('+(1+warp*(si+1)*.18).toFixed(3)+')';
     }
 
-    if(scrollRatio===lastScrollRatio&&smoothVel===0)return;
+    if(scrollRatio===lastScrollRatio&&smoothVel===0&&warpBoost===0)return;
     lastScrollRatio=scrollRatio;
 
     for(var i=0;i<meteorData.length;i++){
@@ -2374,38 +3077,43 @@
       }
       var y=-120+p*(vh+200);
       var fade=p<.08?p/.08:p>.92?(1-p)/.08:1;
-      m.el.style.cssText=m.base+'opacity:'+fade+';transform:translate('+m.dr*p+'px,'+y+'px) rotate('+m.a+'deg) scale('+m.sc+')';
+      m.el.style.cssText=m.base+'opacity:'+fade.toFixed(3)+';transform:translate3d('+(m.dr*p).toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+m.a+'deg) scale('+m.sc+')';
       m.vis=true;
     }
 
     if(cartoonStar){
-      var csp=(scrollRatio-.05)/.4;
+      var csp=(scrollRatio-.06)/.38;
       if(csp>-.02&&csp<1.05){
         var th=S_START_A+S_SWEEP*csp;
         var cosT=Math.cos(th),sinT=Math.sin(th);
-        var sx=vw*.5+(vw*.45+60)*cosT+Math.sin(csp*14)*12;
-        var sy=vh*.45-(vh*.4+30)*sinT+Math.cos(csp*10)*8;
+        var sx=vw*.5+(vw*.44+40)*cosT+Math.sin(csp*14)*10;
+        var sy=vh*.44-(vh*.38+24)*sinT+Math.cos(csp*10)*8;
         var cf=csp<.08?csp/.08:csp>.88?(1-csp)/.12:1;
-        cartoonStar.style.cssText='opacity:'+cf+';transform:translate('+sx+'px,'+sy+'px) rotate('+csp*400+'deg) scale('+(.5+csp*.6)+')';
+        cartoonStar.style.opacity=cf.toFixed(3);
+        cartoonStar.style.transform='translate3d('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px,0) rotate('+(csp*360).toFixed(1)+'deg) scale('+(.5+csp*.55).toFixed(3)+')';
       }else if(cartoonStar.style.opacity!=='0'){
-        cartoonStar.style.cssText='opacity:0';
+        cartoonStar.style.opacity='0';
       }
     }
 
     if(rocket){
-      if(scrollRatio>.42){
-        var rp=Math.min(1,(scrollRatio-.42)/.55);
-        var theta=R_START_A+R_SWEEP*rp;
-        var cosR=Math.cos(theta),sinR=Math.sin(theta);
-        var rcx=vw*.5,rcy=vh*.65;
-        var rrx=vw*.52+60,rry=vh*.42+30;
-        var rx=rcx+rrx*cosR,ry=rcy-rry*sinR;
-        var tdx=-rrx*sinR*R_SWEEP,tdy=-rry*cosR*R_SWEEP;
-        var tilt=Math.atan2(tdy,tdx)*DEG+90;
-        var rsc=.35+rp*1.55;
-        var rfade=rp<.08?rp/.08:rp>.9?(1-rp)/.1:1;
+      if(scrollRatio>.02&&scrollRatio<.99){
+        var rp=(scrollRatio-.02)/.97;
+        var margin=vw<640?28:Math.min(110,vw*.07);
+        var amp=(vw-margin*2-60)*.46;
+        var cx=vw*.5-30;
+        var phase=rp*PI*2.4;
+        var rx=cx+Math.sin(phase)*amp;
+        var ry=vh*.16+rp*(vh*.68)+Math.cos(phase*1.5)*22;
+        var drx=Math.cos(phase)*amp*PI*2.4;
+        var dry=vh*.68-Math.sin(phase*1.5)*22*PI*3.6;
+        var tilt=Math.atan2(dry,drx)*DEG+90;
+        var baseScale=vw<640?.64:.92;
+        var rsc=baseScale*(.82+Math.sin(rp*PI)*.28);
+        var rfade=rp<.05?rp/.05:rp>.94?(1-rp)/.06:1;
         if(!rocketFlying){rocket.classList.add('flying');rocketFlying=true;}
-        rocket.style.cssText='left:'+rx+'px;top:'+ry+'px;bottom:auto;opacity:'+rfade+';transform:rotate('+tilt+'deg) scale('+rsc+')';
+        rocket.style.opacity=rfade.toFixed(3);
+        rocket.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0) rotate('+tilt.toFixed(1)+'deg) scale('+rsc.toFixed(3)+')';
       }else{
         if(rocketFlying){rocket.classList.remove('flying');rocketFlying=false;}
         if(rocket.style.opacity!=='0')rocket.style.opacity='0';
