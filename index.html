@@ -791,8 +791,8 @@
     border-bottom: 1px solid var(--border);
   }
   .nav-inner {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    min-height: 62px; padding-block: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    min-height: 54px; padding-block: 6px;
   }
   .nav-logo {
     font-family: var(--font-mono); font-weight: 700; font-size: clamp(1rem, 1.2vw, 1.15rem);
@@ -801,23 +801,28 @@
   .nav-logo span { color: var(--primary); font-weight: 500; }
   .nav-links {
     list-style: none; margin: 0; padding: 0;
-    display: flex; align-items: center; gap: clamp(4px, .6vw, 10px); flex-wrap: wrap;
+    display: flex; align-items: center; gap: clamp(2px, .5vw, 8px);
   }
   .nav-links a {
-    display: inline-block; padding: 6px 12px; border-radius: 8px;
+    display: inline-block; padding: 6px 11px; border-radius: 8px;
     font-size: clamp(.82rem, .9vw, .92rem); font-weight: 500; color: var(--text-muted);
+    white-space: nowrap;
     transition: background-color .18s ease, color .18s ease;
   }
   .nav-links a:hover { background: var(--bg-soft); color: var(--heading); }
-  .theme-toggle {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 14px; border-radius: 999px;
+  .nav-controls {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .theme-toggle, .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 36px; padding: 0 12px; border-radius: 999px;
     border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
     font-family: var(--font-sans); font-size: .82rem; font-weight: 600;
     cursor: pointer; flex-shrink: 0;
     transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
   }
-  .theme-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .theme-toggle:hover, .nav-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .nav-toggle { display: none; }
 
   /* ── HERO SPATIAL + NÉBULEUSE DÉRIVANTE ── */
   .hero {
@@ -1539,11 +1544,72 @@
   }
   .js-ready .reveal.is-visible { opacity: 1; transform: none; }
 
+  .card-more { margin: 0; }
+  .card-more-summary {
+    display: none;
+    cursor: pointer; font-weight: 600; font-size: .84rem; color: var(--primary);
+    list-style: none; padding: 4px 0;
+    align-items: center; gap: 6px;
+  }
+  .stone-card .card-more-summary { color: var(--stone); }
+  .card-more-summary::-webkit-details-marker { display: none; }
+  .card-more-summary::before { content: "▸"; display: inline-block; transition: transform .18s ease; }
+  .card-more[open] .card-more-summary::before { transform: rotate(90deg); }
+
+  .mobile-fold-summary {
+    cursor: pointer; list-style: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 12px; font-family: var(--font-mono); font-size: .84rem;
+    font-weight: 600; color: var(--text-muted);
+  }
+  .mobile-fold-summary::-webkit-details-marker { display: none; }
+  .mobile-fold-summary::before { content: "▸"; display: inline-block; transition: transform .18s ease; color: var(--primary); }
+  .mobile-fold[open] .mobile-fold-summary::before { transform: rotate(90deg); }
+  @media (min-width: 721px) {
+    .mobile-fold-summary { pointer-events: none; }
+    .mobile-fold-summary::before { display: none; }
+  }
+
   /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    html { scroll-padding-top: 4.2rem; }
+    .nav-inner { min-height: 52px; padding-block: 0; flex-wrap: nowrap; }
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 2px;
+      padding: 10px clamp(1rem, 3.2vw, 2rem) 14px;
+      background: var(--bg-elev-solid);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6);
+    }
+    .site-nav.is-open .nav-links { display: flex; }
+    .nav-links a { padding: 10px 12px; font-size: .92rem; }
+  }
   @media (max-width: 720px) {
-    .nav-inner { flex-wrap: wrap; gap: 10px; }
-    .nav-links { order: 3; width: 100%; gap: 4px; }
-    .nav-links a { padding: 5px 9px; font-size: .82rem; }
+    .hero { padding: 2.5rem 0 2.2rem; }
+    .hero-avatar { margin-bottom: 14px; }
+    .hero-badge { margin-bottom: 14px; }
+    .hero-sub { margin-bottom: 20px; }
+    .hero-stats { margin-bottom: 20px; gap: 22px; }
+    .family-pill { padding: 7px 12px; font-size: .82rem; }
+    .band { padding: 2.2rem 0; }
+    .section-head { margin-bottom: 1.25rem; }
+    .silex-orrery-wrap { margin: 1rem 0; padding: 1rem; }
+    .stones-banner { margin-bottom: 1.25rem; }
+    .stones-banner img { max-height: 220px; }
+    .cards-grid { gap: .9rem; }
+    .card { gap: 10px; padding: 1rem; }
+    .card-shot { max-height: 185px; object-fit: cover; object-position: top; }
+    .card-more-summary { display: inline-flex; }
+    .card-more .card-list { margin-top: 8px; }
+    .card-actions { padding-top: 9px; gap: 8px; }
+    .btn { padding: 6px 11px; font-size: .76rem; }
+    .demo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .demo-tile span { padding: 8px 10px; font-size: .76rem; line-height: 1.35; }
+    .section-foot { margin-top: 18px; }
+    footer { padding: 2.5rem 0 10.5rem; }
   }
   @media (max-width: 420px) {
     .card-head { flex-wrap: wrap; }
@@ -1553,6 +1619,8 @@
     .sn-name { font-size: .78rem; }
     .sn-role { font-size: .68rem; }
     .theme-toggle span { display: none; }
+    .theme-toggle { padding: 0 10px; }
+    .nav-toggle { padding: 0 11px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1643,10 +1711,10 @@
   <div class="planet-moon"></div>
 </div>
 
-<nav class="site-nav" aria-label="Navigation par familles de projets">
+<nav class="site-nav" id="site-nav" aria-label="Navigation par familles de projets">
   <div class="container nav-inner">
     <a href="#top" class="nav-logo"><span>@</span>yrbane</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#silex">Silex</a></li>
       <li><a href="#systeme">Syst&egrave;me</a></li>
       <li><a href="#audio">Audio</a></li>
@@ -1656,10 +1724,16 @@
       <li><a href="#stack">Stack</a></li>
       <li><a href="https://github.com/yrbane">GitHub</a></li>
     </ul>
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Basculer entre le th&egrave;me clair et sombre">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-      <span id="theme-label">Clair</span>
-    </button>
+    <div class="nav-controls">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Basculer entre le th&egrave;me clair et sombre">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <span id="theme-label">Clair</span>
+      </button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu de navigation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -1714,18 +1788,21 @@
               <span class="card-genre">Syst&egrave;me d'exploitation</span>
             </div>
           </div>
-          <span class="pill stone-pill">v0.47.0 · Rust</span>
+          <span class="pill stone-pill">v0.48.0 · Rust</span>
         </div>
         <p class="card-pitch">Un syst&egrave;me d'exploitation &eacute;crit de z&eacute;ro en Rust, autour d'un micro-noyau &agrave; capacit&eacute;s et d'un d&eacute;marrage UEFI.</p>
         <div class="card-wide-grid">
           <img class="card-shot" src="shots/silex.webp" alt="Bureau de Silex : l'application R&eacute;glages ouverte sur le panneau R&eacute;seau &agrave; gauche, et la fen&ecirc;tre Terminal &agrave; droite" loading="lazy">
           <div class="card-wide-side">
-            <ul class="card-list">
+            <details class="card-more" open>
+              <summary class="card-more-summary">Points cl&eacute;s</summary>
+              <ul class="card-list">
               <li><strong>Premier bureau int&eacute;gr&eacute; :</strong> Fichiers persistants, R&eacute;glages (14 cat&eacute;gories), Notes, Mat&eacute;riel, Moniteur et Terminal.</li>
               <li><strong>Chiffrement au repos :</strong> Phrase secr&egrave;te, cl&eacute; de secours, d&eacute;lai croissant apr&egrave;s erreur et effacement au verrouillage.</li>
-              <li><strong>Confiance r&eacute;seau stricte :</strong> Ethernet, Wi-Fi WPA2 et TLS 1.3 bloquant toute liste de r&eacute;vocation refus&eacute;e ou absente.</li>
+              <li><strong>R&eacute;seau et micrologiciels sobres :</strong> Ethernet, Wi-Fi WPA2 et TLS 1.3 &agrave; r&eacute;vocation stricte ; micrologiciels Wi-Fi hors cl&eacute; publi&eacute;e, sur option explicite avec licence.</li>
               <li><strong>Isolation par capacit&eacute;s :</strong> Chaque pilote et service vit dans son processus avec ses propres droits.</li>
             </ul>
+            </details>
             <details class="card-details">
               <summary>Ce qui reste &agrave; construire</summary>
               <p>Le Terminal affiche le journal du noyau en lecture seule, et les applications partagent encore un processus. Aucun installeur n'est publi&eacute; et Secure Boot reste &agrave; signer.</p>
@@ -1735,7 +1812,7 @@
         <div class="card-actions">
           <a class="btn btn-primary" href="https://silex-forge.github.io/">Site officiel <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           <a class="btn" href="https://github.com/silex-forge/silex">D&eacute;p&ocirc;t</a>
-          <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.47.0">Release v0.47.0</a>
+          <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.48.0">Release v0.48.0</a>
         </div>
       </article>
 
@@ -1745,7 +1822,7 @@
           <span class="orrery-ring orrery-ring-1" aria-hidden="true"></span>
           <span class="orrery-ring orrery-ring-2" aria-hidden="true"></span>
           <span class="orrery-ring orrery-ring-3" aria-hidden="true"></span>
-          <a class="orrery-core t-silex" href="#pierre-silex" title="Silex — Syst&egrave;me d'exploitation v0.47.0">
+          <a class="orrery-core t-silex" href="#pierre-silex" title="Silex — Syst&egrave;me d'exploitation v0.48.0">
             <img src="logos/silex.svg" width="44" height="44" alt="Silex">
           </a>
 
@@ -1826,7 +1903,7 @@
               </a>
             </div>
             <div class="orrery-sat t-gres" style="--ang:290deg;--rad:46cqw">
-              <a class="orrery-sat-badge" href="#pierre-gres" title="Gr&egrave;s — Briques v0.6.1">
+              <a class="orrery-sat-badge" href="#pierre-gres" title="Gr&egrave;s — Briques v0.7.0">
                 <span class="orrery-sat-icon"><img src="logos/gres.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Gr&egrave;s</span>
               </a>
@@ -1835,10 +1912,10 @@
         </div>
       </div>
 
-      <div class="stone-nav-block">
-        <p class="stone-nav-title">Les treize pierres en un coup d'&oelig;il</p>
+      <details class="stone-nav-block mobile-fold" open>
+        <summary class="mobile-fold-summary">Les treize pierres en un coup d'&oelig;il</summary>
         <ul class="stone-nav" aria-label="Acc&egrave;s rapide aux treize pierres">
-          <li class="t-silex"><a href="#pierre-silex-site"><img src="logos/silex.svg" width="32" height="32" alt=""><span><strong class="sn-name">Silex</strong><span class="sn-role">Syst&egrave;me · v0.47.0</span></span></a></li>
+          <li class="t-silex"><a href="#pierre-silex-site"><img src="logos/silex.svg" width="32" height="32" alt=""><span><strong class="sn-name">Silex</strong><span class="sn-role">Syst&egrave;me · v0.48.0</span></span></a></li>
           <li class="t-basalte"><a href="#pierre-basalte"><img src="logos/basalte.svg" width="32" height="32" alt=""><span><strong class="sn-name">Basalte</strong><span class="sn-role">Kernel · 0.34.0</span></span></a></li>
           <li class="t-galet"><a href="#pierre-galet"><img src="logos/galet.svg" width="32" height="32" alt=""><span><strong class="sn-name">Galet</strong><span class="sn-role">Amorceur · 0.11.0</span></span></a></li>
           <li class="t-quartz"><a href="#pierre-quartz"><img src="logos/quartz.svg" width="32" height="32" alt=""><span><strong class="sn-name">Quartz</strong><span class="sn-role">Pilotes · 0.39.1</span></span></a></li>
@@ -1850,9 +1927,9 @@
           <li class="t-onyx"><a href="#pierre-onyx"><img src="logos/onyx.svg" width="32" height="32" alt=""><span><strong class="sn-name">Onyx</strong><span class="sn-role">Crypto · 0.17.0</span></span></a></li>
           <li class="t-pyrite"><a href="#pierre-pyrite"><img src="logos/pyrite.svg" width="32" height="32" alt=""><span><strong class="sn-name">Pyrite</strong><span class="sn-role">Compilateur · 0.20.1</span></span></a></li>
           <li class="t-geode"><a href="#pierre-geode"><img src="logos/geode.svg" width="32" height="32" alt=""><span><strong class="sn-name">G&eacute;ode</strong><span class="sn-role">Paquets · 0.5.1</span></span></a></li>
-          <li class="t-gres"><a href="#pierre-gres"><img src="logos/gres.svg" width="32" height="32" alt=""><span><strong class="sn-name">Gr&egrave;s</strong><span class="sn-role">Briques · 0.6.1</span></span></a></li>
+          <li class="t-gres"><a href="#pierre-gres"><img src="logos/gres.svg" width="32" height="32" alt=""><span><strong class="sn-name">Gr&egrave;s</strong><span class="sn-role">Briques · 0.7.0</span></span></a></li>
         </ul>
-      </div>
+      </details>
 
       <figure class="stones-banner">
         <img src="shots/silex-pierres.webp" width="1200" height="680" alt="Les treize pierres de Silex avec leurs logos, r&ocirc;les et versions publi&eacute;es" loading="lazy">
@@ -1869,18 +1946,21 @@
                 <span class="card-genre">Vitrine officielle</span>
               </div>
             </div>
-            <span class="pill stone-pill">v1.15.0 · FR / EN</span>
+            <span class="pill stone-pill">v1.16.0 · FR / EN</span>
           </div>
           <p class="card-pitch">Le site bilingue du projet Silex : une visite honn&ecirc;te de ce qui tourne aujourd'hui et de ce qui reste &agrave; b&acirc;tir.</p>
-          <img class="card-shot" src="shots/silex-site.webp" alt="Accueil du site officiel silex-forge.github.io : pr&eacute;sentation de Silex 0.47.0 et grille des treize pierres" loading="lazy">
-          <ul class="card-list">
+          <img class="card-shot" src="shots/silex-site.webp" alt="Accueil du site officiel silex-forge.github.io : pr&eacute;sentation de Silex 0.48.0 et grille des treize pierres" loading="lazy">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>&Eacute;tat honn&ecirc;te :</strong> Bilan clair entre fonctions pr&ecirc;tes et chantiers ouverts, illustr&eacute; par le bureau.</li>
             <li><strong>Treize pierres :</strong> Fiches d&eacute;di&eacute;es, sch&eacute;ma d'architecture, feuille de route et acc&egrave;s direct aux d&eacute;p&ocirc;ts.</li>
             <li><strong>Galet face &agrave; GRUB :</strong> Comparatif direct sur le d&eacute;marrage UEFI, la taille et les compromis.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://silex-forge.github.io/">Visiter le site <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.47.0">Silex v0.47.0</a>
+            <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.48.0">Silex v0.48.0</a>
           </div>
         </article>
 
@@ -1896,12 +1976,15 @@
             <span class="pill stone-pill">v0.34.0 · Rust</span>
           </div>
           <p class="card-pitch">Le micro-noyau &agrave; capacit&eacute;s de Silex : m&eacute;moire, ordonnancement multi-c&oelig;urs, messages et droits, rien de plus.</p>
-          <img class="card-shot" src="shots/basalte.webp" alt="Pr&eacute;sentation de Basalte v0.34.0 : isolation par capacit&eacute;s et IOMMU, multi-c&oelig;urs, IPC et journal syst&egrave;me" loading="lazy">
-          <ul class="card-list">
+          <img class="card-shot" src="shots/basalte.webp" alt="Pr&eacute;sentation de Basalte v0.34.0 : isolation par capacit&eacute;s et IOMMU, multi-c&oelig;urs, caches devant le tas et journal syst&egrave;me" loading="lazy">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Isolation stricte :</strong> Un processus par pilote ou service, confinement DMA par IOMMU et protection W^X.</li>
-            <li><strong>Appels &agrave; &eacute;ch&eacute;ance :</strong> &Eacute;changes inter-processus born&eacute;s dans le temps et portes d'interruption versionn&eacute;es.</li>
+            <li><strong>Caches et &eacute;ch&eacute;ances :</strong> Caches d'allocations devant le tas, appels IPC born&eacute;s dans le temps et portes d'interruption versionn&eacute;es.</li>
             <li><strong>Transparence syst&egrave;me :</strong> Journal non bloquant et mesures CPU, m&eacute;moire et processus pour le Moniteur.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Architecture</summary>
             <p>Cible x86_64 d&eacute;marr&eacute;e par UEFI, tables SMBIOS scell&eacute;es, 32 capacit&eacute;s par service et arr&ecirc;t ACPI.</p>
@@ -1925,11 +2008,14 @@
           </div>
           <p class="card-pitch">Un chargeur UEFI x86_64 de 301 Kio sans une ligne de C, qui remplace GRUB et d&eacute;marre Basalte ou un autre OS.</p>
           <img class="card-shot" src="shots/galet.webp" alt="Menu graphique de Galet : choix des syst&egrave;mes, d&eacute;finition 2560 &times; 1600 et aide des touches en bas" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>R&eacute;solution native :</strong> Choisit la meilleure d&eacute;finition jusqu'&agrave; 3 840 &times; 2 400, ajustable au clavier.</li>
             <li><strong>Menu habill&eacute; :</strong> Logo Silex, aide des touches, cha&icirc;nage vers d'autres OS et messages en fran&ccedil;ais.</li>
             <li><strong>Z&eacute;ro configuration :</strong> Un seul fichier BOOTX64.EFI autonome, sans script de d&eacute;marrage &agrave; maintenir.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Limite actuelle</summary>
             <p>Galet n'est pas encore sign&eacute; pour Secure Boot. Voir le comparatif sur silex-forge.github.io.</p>
@@ -1953,11 +2039,14 @@
             <span class="pill stone-pill">v0.39.1 · Rust</span>
           </div>
           <p class="card-pitch">Tous les pilotes en espace utilisateur : un processus confin&eacute; par p&eacute;riph&eacute;rique, cantonn&eacute; &agrave; sa puce.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Affichage et entr&eacute;es :</strong> virtio-gpu 2D en double tampon, curseur mat&eacute;riel, repli micrologiciel, PS/2 et USB xHCI.</li>
             <li><strong>Stockage et r&eacute;seau :</strong> Disques NVMe confin&eacute;s par IOMMU, r&eacute;seau c&acirc;bl&eacute; virtio-net et pilotes Wi-Fi 802.11.</li>
             <li><strong>Micrologiciel Wi-Fi :</strong> Chargement complet jusqu'&agrave; la lecture de la configuration mat&eacute;rielle et de l'adresse MAC.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>&Agrave; venir</summary>
             <p>Les pilotes GPU et Ethernet d&eacute;di&eacute;s, les concentrateurs USB et le pav&eacute; tactile restent &agrave; &eacute;crire.</p>
@@ -1981,11 +2070,14 @@
           </div>
           <p class="card-pitch">La bo&icirc;te &agrave; outils graphique sur processeur et la charte visuelle de Silex, en Rust pur sans d&eacute;pendance.</p>
           <img class="card-shot" src="shots/jaspe.webp" alt="Application Fichiers dessin&eacute;e par Jaspe : dossier personnel, barre d'outils et barre d'&eacute;tat de persistance" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Applications du bureau :</strong> Fichiers, R&eacute;glages &agrave; 14 cat&eacute;gories, Notes, Mat&eacute;riel, Moniteur et Terminal.</li>
             <li><strong>R&eacute;glages &rsaquo; S&eacute;curit&eacute; :</strong> Activation du chiffrement, changement de phrase, cl&eacute; de secours et verrouillage.</li>
             <li><strong>Hygi&egrave;ne m&eacute;moire :</strong> Effacement imm&eacute;diat des champs secrets et des tampons de fen&ecirc;tre &agrave; la fermeture.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Rendu CPU</summary>
             <p>Jaspe reste volontairement opaque et imm&eacute;diat sur processeur ; les effets GPU reviennent &agrave; Opale.</p>
@@ -2008,11 +2100,14 @@
             <span class="pill stone-pill">En pr&eacute;paration · Rust</span>
           </div>
           <p class="card-pitch">Le futur moteur de rendu acc&eacute;l&eacute;r&eacute; par carte graphique : composition, transparence, ombres et transitions fluides.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Composition sobre :</strong> Gestion par couches et zones modifi&eacute;es pour ne rien redessiner inutilement au repos.</li>
             <li><strong>Pipeline maison :</strong> Assembleur de nuanceurs SPIR-V et dialogue Vulkan par protocole Venus.</li>
             <li><strong>Compl&eacute;ment de Jaspe :</strong> Active le rendu acc&eacute;l&eacute;r&eacute; quand un GPU est pr&eacute;sent, sans alourdir l'interface CPU.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>&Eacute;tat d'avancement</summary>
             <p>Pierre interne en construction, pas encore publi&eacute;e ni branch&eacute;e dans le bureau de Silex.</p>
@@ -2034,11 +2129,14 @@
             <span class="pill stone-pill">v0.21.6 · Rust</span>
           </div>
           <p class="card-pitch">Syst&egrave;me de fichiers en copie sur &eacute;criture avec sommes de contr&ocirc;le : le volume reste coh&eacute;rent apr&egrave;s coupure.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Chiffrement par domaine :</strong> Noms et contenus scell&eacute;s en XChaCha20-Poly1305 via Onyx, sans perte sur coupure.</li>
             <li><strong>Verrouillage net :</strong> Destruction du trousseau au verrouillage et effacement de chaque bloc m&eacute;moire lib&eacute;r&eacute;.</li>
             <li><strong>Cloisonnement :</strong> Dossiers priv&eacute;s par service, quotas avec espace r&eacute;serv&eacute; et lecture seule ext4.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Autres fonctions</summary>
             <p>Gros fichiers par blocs avec installation atomique, copie c&ocirc;t&eacute; service et dates UTC.</p>
@@ -2061,11 +2159,14 @@
             <span class="pill stone-pill">v0.9.1 · Rust</span>
           </div>
           <p class="card-pitch">La pile r&eacute;seau de Silex en Rust pur : Ethernet, Wi-Fi WPA2-Personnel, DHCPv4, DNS, TCP et TLS 1.3.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>R&eacute;vocation stricte :</strong> Une liste CRL refus&eacute;e, expir&eacute;e ou future bloque explicitement la configuration TLS.</li>
             <li><strong>Budget m&eacute;moire born&eacute; :</strong> Taille maximale contr&ocirc;l&eacute;e sur les listes de r&eacute;vocation contre toute saturation.</li>
             <li><strong>Z&eacute;ro code unsafe :</strong> Logique r&eacute;seau en no_std + alloc, appuy&eacute;e sur la cryptographie d'Onyx.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Int&eacute;gration</summary>
             <p>Tourmaline alimente le service r&eacute;seau de Silex, tandis que les pilotes restent isol&eacute;s dans Quartz.</p>
@@ -2088,11 +2189,14 @@
             <span class="pill stone-pill">v0.2.12 · Rust</span>
           </div>
           <p class="card-pitch">Le coffre de secrets, notes s&eacute;curis&eacute;es et codes TOTP qu'aucune application ne peut lire directement.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Remplissage consenti :</strong> Choix de l'entr&eacute;e dans une fen&ecirc;tre syst&egrave;me ; seul le secret choisi est transmis une fois.</li>
             <li><strong>Verrouillage auto :</strong> Effacement des cl&eacute;s en m&eacute;moire, d&eacute;lai d'inactivit&eacute; et r&eacute;authentification sensible.</li>
             <li><strong>&Eacute;criture atomique :</strong> Format chiffr&eacute; par Onyx con&ccedil;u pour r&eacute;sister aux coupures sans corrompre le coffre.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Avancement</summary>
             <p>Le service syst&egrave;me et son interface graphique restent &agrave; int&eacute;grer dans le bureau de Silex.</p>
@@ -2115,11 +2219,14 @@
             <span class="pill stone-pill">v0.17.0 · Rust</span>
           </div>
           <p class="card-pitch">Une couche cryptographique unique en Rust sans C pour tout Silex : scellement, d&eacute;rivation, signatures et TLS 1.3.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>API anti-erreurs :</strong> Nonces uniques impos&eacute;s par le compilateur, domaines s&eacute;par&eacute;s et effacement auto des cl&eacute;s.</li>
             <li><strong>Scellement sur place :</strong> Chiffrement AEAD sans allocation et remise &agrave; z&eacute;ro imm&eacute;diate en cas de refus.</li>
             <li><strong>TLS 1.3 et WPA2 :</strong> Fournisseur onyx-rustls, Argon2id, SHA-256 et Ed25519 strict, 100 % Rust.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Maturation</summary>
             <p>Biblioth&egrave;que en cours de maturation, non destin&eacute;e &agrave; la production avant la version 1.0.</p>
@@ -2142,11 +2249,14 @@
             <span class="pill stone-pill">v0.20.1 · Rust</span>
           </div>
           <p class="card-pitch">La biblioth&egrave;que standard et la cha&icirc;ne Rust native pour permettre &agrave; Silex de se compiler lui-m&ecirc;me.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Cha&icirc;ne sans LLVM :</strong> std sur x86_64-unknown-silex, rustc Cranelift, &eacute;diteur de liens wild, silex-as et sbuild.</li>
             <li><strong>Build reproductible :</strong> Produit sous Silex un noyau Basalte identique octet pour octet, d&eacute;marrable multi-c&oelig;urs.</li>
             <li><strong>Empreinte r&eacute;duite :</strong> Partage des cadres r&eacute;duisant la pile noyau de 24 %, avec respect strict de W^X.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Suite</summary>
             <p>Le r&eacute;seau dans std et la compilation du syst&egrave;me complet depuis Silex restent &agrave; venir.</p>
@@ -2169,11 +2279,14 @@
             <span class="pill stone-pill">v0.5.1 · Rust</span>
           </div>
           <p class="card-pitch">Le format de paquets sign&eacute;s de Silex : aucun script d'installation et des permissions accord&eacute;es &agrave; la demande.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Arbre de Merkle :</strong> Chaque fichier d'un paquet .geode est adress&eacute; par son empreinte cryptographique.</li>
             <li><strong>Cha&icirc;ne de confiance :</strong> Signatures Ed25519 (place post-quantique pr&eacute;vue) contre les attaques de d&eacute;p&ocirc;t.</li>
             <li><strong>Outillage pr&ecirc;t :</strong> Commandes geode check, pack et inspect pour pr&eacute;parer et examiner les paquets.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>&Agrave; venir</summary>
             <p>Le d&eacute;p&ocirc;t public, le magasin d'applications et les mises &agrave; jour syst&egrave;me restent &agrave; construire.</p>
@@ -2193,21 +2306,24 @@
                 <span class="card-genre">Briques</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.6.1 · Rust</span>
+            <span class="pill stone-pill">v0.7.0 · Rust</span>
           </div>
-          <p class="card-pitch">Les petites biblioth&egrave;ques partag&eacute;es au socle de Silex : no_std, sans d&eacute;pendance tierce, sans C et sans unsafe.</p>
-          <ul class="card-list">
-            <li><strong>Pseudo-terminal :</strong> Brique gres-pty en espace utilisateur avec discipline de ligne, sans signaux noyau.</li>
-            <li><strong>Lecture prudente :</strong> Sommes gres-crc32, partitions GPT sans allocation (gres-gpt) et parsing s&ucirc;r (gres-secu).</li>
+          <p class="card-pitch">Les petites biblioth&egrave;ques partag&eacute;es au socle de Silex : no_std, sans d&eacute;pendance tierce, sans C et &agrave; interface s&ucirc;re.</p>
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
+            <li><strong>Effacement garanti :</strong> Nouvelle brique gres-wipe pour nettoyer la m&eacute;moire sensible sans optimisation, adopt&eacute;e par gres-pty.</li>
+            <li><strong>Pseudo-terminal et disques :</strong> gres-pty en espace utilisateur, sommes gres-crc32, partitions GPT (gres-gpt) et parsing s&ucirc;r.</li>
             <li><strong>Versions align&eacute;es :</strong> Manifeste unique dependances.toml pour garder toutes les pierres coh&eacute;rentes.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Philosophie</summary>
             <p>Chaque octet venu d'un disque, d'un r&eacute;seau ou d'un firmware est trait&eacute; sans jamais paniquer.</p>
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/gres">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/gres/releases/tag/v0.6.1">Release v0.6.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/gres/releases/tag/v0.7.0">Release v0.7.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
       </div>
@@ -2238,11 +2354,14 @@
           </div>
           <p class="card-pitch">Messagerie instantan&eacute;e pair-&agrave;-pair, post-quantique et sans serveur central, sur desktop et terminal.</p>
           <img class="card-shot" src="shots/miaou.webp" alt="Client desktop Miaou : conversations, bulles chiffr&eacute;es de bout en bout, image partag&eacute;e et badge E2EE" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Chiffrement post-quantique :</strong> Poign&eacute;e de main PQXDH (X25519 + ML-KEM-768) et Double Ratchet dans SQLCipher.</li>
             <li><strong>R&eacute;seau d&eacute;centralis&eacute; :</strong> Transport Yggdrasil (QUIC + TLS), DHT Kademlia et relais aveugles Reed-Solomon.</li>
             <li><strong>Deux clients compatibles :</strong> Une TUI fa&ccedil;on WeeChat et une app Tauri + Svelte 5 avec groupes, images et r&eacute;actions.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/miaou">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2255,12 +2374,15 @@
           </div>
           <p class="card-pitch">Terminal GPU rapide en Rust avec onglets color&eacute;s, splits glissables, images kitty et barre de titre maison.</p>
           <img class="card-shot" src="shots/rustty.webp" alt="Fen&ecirc;tre rustty : barre de titre maison, onglets color&eacute;s et deux panneaux s&eacute;par&eacute;s sous leurs bandeaux" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Onglets et divisions :</strong> Vrai bouton &times;, splits au clavier ou glisser-d&eacute;poser, reflow en direct et zoom par panneau.</li>
             <li><strong>Images et liens cliquables :</strong> Protocole graphique kitty (rustty img) et hyperliens OSC 8 avec aper&ccedil;u au survol.</li>
             <li><strong>Confort visuel :</strong> Contraste minimal r&eacute;glable, opacit&eacute; du fond, barre de titre colorable et config TOML &agrave; chaud.</li>
             <li><strong>Infobulles de correction :</strong> Affiche au survol les suggestions LanguageTool du mod ortho et corrige en un clic.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/rustty">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2272,11 +2394,14 @@
             <span class="pill lang-rust"><span class="lang-dot" aria-hidden="true"></span>Rust</span>
           </div>
           <p class="card-pitch">Pare-feu applicatif natif et open source pour Linux, inspir&eacute; de Little Snitch.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Interception par processus :</strong> Filtre chaque nouvelle connexion (nftables + NFQUEUE) et l'attribue via eBPF.</li>
             <li><strong>D&eacute;cision imm&eacute;diate :</strong> App Tauri pour autoriser, bloquer ou cr&eacute;er une r&egrave;gle durable en un clic.</li>
             <li><strong>Contr&ocirc;le continu :</strong> Moniteur en direct, journal d'audit, mode apprentissage et kill-switch anti-lockout.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/SysWall">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2289,12 +2414,15 @@
           </div>
           <p class="card-pitch">Correcteur orthographique et grammatical en direct dans le terminal, propuls&eacute; par un LanguageTool local.</p>
           <img class="card-shot" src="shots/ortho.webp" alt="ortho dans rustty : mots soulign&eacute;s en rouge et bleu avec l'infobulle de suggestions au survol" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Soulignement en direct :</strong> Signale orthographe (rouge) et grammaire (bleu) pendant la frappe sans toucher au texte envoy&eacute;.</li>
             <li><strong>Respect du code :</strong> Ignore automatiquement blocs de code, URL, chemins de fichiers et identifiants.</li>
             <li><strong>100 % local :</strong> Lance LanguageTool sur la machine ; aucune donn&eacute;e ne sort sur Internet.</li>
             <li><strong>Correction au clic :</strong> Dans rustty, un survol ouvre les suggestions et un clic remplace le mot.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/claude-ortho">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             <a class="btn" href="https://github.com/yrbane/rustty">Avec rustty</a>
@@ -2308,11 +2436,14 @@
           </div>
           <p class="card-pitch">Route tout le trafic de la machine via Tor en un clic depuis la barre GNOME, sans aucune fuite.</p>
           <img class="card-shot" src="shots/torall.webp" alt="Tableau de bord torall : carte du circuit Tor, choix du pays de sortie et mesure de d&eacute;bit" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Z&eacute;ro fuite r&eacute;seau :</strong> Routage transparent nftables avec verrouillage strict DNS, UDP et IPv6.</li>
             <li><strong>Tableau de bord local :</strong> Carte du trajet des donn&eacute;es, choix du pays de sortie au clic et changement d'IP.</li>
             <li><strong>Choix du circuit :</strong> Mesure de d&eacute;bit int&eacute;gr&eacute;e et recherche d'un chemin plus rapide (GNOME 45 &agrave; 51).</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/torall">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2325,11 +2456,14 @@
           </div>
           <p class="card-pitch">R&eacute;impl&eacute;mentation moderne de GNU cp en Rust, taill&eacute;e pour les gros volumes et la copie parall&egrave;le.</p>
           <img class="card-shot" src="shots/cp.webp" alt="Documentation du clone cp en Rust : options CLI, zero-copy et benchmarks" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Entr&eacute;es-sorties zero-copy :</strong> Exploite sendfile, copy_file_range et reflink sur les syst&egrave;mes de fichiers compatibles.</li>
             <li><strong>Copie parall&egrave;le :</strong> Traite plusieurs fichiers simultan&eacute;ment tout en pr&eacute;servant les fichiers &eacute;pars.</li>
             <li><strong>Compatible GNU :</strong> Prend en charge plus de trente options CLI courantes pour remplacer cp sans friction.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/cp/">Documentation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             <a class="btn" href="https://github.com/yrbane/cp">D&eacute;p&ocirc;t</a>
@@ -2342,11 +2476,14 @@
             <span class="pill lang-rust"><span class="lang-dot" aria-hidden="true"></span>Rust</span>
           </div>
           <p class="card-pitch">Un seul clavier et une seule souris pour piloter plusieurs ordinateurs sur le r&eacute;seau local.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Partage KVM r&eacute;seau :</strong> Passe le curseur et la frappe d'un &eacute;cran &agrave; l'autre sans bo&icirc;tier mat&eacute;riel.</li>
             <li><strong>Multiplateforme :</strong> Fonctionne entre postes Linux, macOS et Windows.</li>
             <li><strong>L&eacute;ger et r&eacute;actif :</strong> &Eacute;crit en Rust pour garder une latence imperceptible au quotidien.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/multishiva">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2359,11 +2496,14 @@
           </div>
           <p class="card-pitch">Outil de bootstrap, durcissement syst&egrave;me et gestion multi-domaines cl&eacute; en main pour Debian 13.</p>
           <img class="card-shot" src="shots/debian13-admin.webp" alt="Documentation de debian13-admin : modules de durcissement et gestion multi-domaines Debian 13" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Durcissement guid&eacute; :</strong> Configure pare-feu, SSH, mises &agrave; jour automatiques et permissions sans surprise.</li>
             <li><strong>Multi-domaines :</strong> Ajoute et administre facilement plusieurs sites et certificats sur un m&ecirc;me serveur.</li>
             <li><strong>Z&eacute;ro d&eacute;pendance :</strong> Scripts Shell autonomes, lisibles et directement pr&ecirc;ts sur une Debian fra&icirc;che.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/debian13-admin/">Documentation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2376,11 +2516,14 @@
           </div>
           <p class="card-pitch">Trie vos photos par date EXIF, &eacute;limine les doublons exacts et sert une galerie web locale.</p>
           <img class="card-shot" src="shots/photo-sort.webp" alt="Interface de photo-sort : classement EXIF, d&eacute;tection de doublons BLAKE3 et galerie web" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Classement EXIF :</strong> Range automatiquement les clich&eacute;s par ann&eacute;e et mois &agrave; partir des m&eacute;tadonn&eacute;es.</li>
             <li><strong>D&eacute;duplication BLAKE3 :</strong> Rep&egrave;re les fichiers identiques &agrave; tr&egrave;s haute vitesse sans faux positifs.</li>
             <li><strong>Galerie et API :</strong> Explorez la phototh&egrave;que avec tags depuis un serveur web et REST int&eacute;gr&eacute;.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/photo-sort/">Documentation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             <a class="btn" href="https://github.com/yrbane/photo-sort">D&eacute;p&ocirc;t</a>
@@ -2394,11 +2537,14 @@
           </div>
           <p class="card-pitch">Nettoie, identifie et r&eacute;organise une biblioth&egrave;que musicale enti&egrave;re sans jamais risquer de perte.</p>
           <img class="card-shot" src="shots/music-sorter.webp" alt="Aper&ccedil;u de music-sorter : identification MusicBrainz, tags assainis et quarantaine s&ucirc;re" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Identification fiable :</strong> Croise MusicBrainz, AcoustID et Discogs, avec gestion propre des compilations.</li>
             <li><strong>Tags assainis :</strong> Corrige les m&eacute;tadonn&eacute;es (WAV inclus) et d&eacute;tecte les doublons acoustiques.</li>
             <li><strong>Retri s&ucirc;r sur place :</strong> Quarantaine automatique et retour arri&egrave;re complet en cas de doute.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/music-sorter">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2430,11 +2576,14 @@
           </div>
           <p class="card-pitch">Oscilloscope audio st&eacute;r&eacute;o temps r&eacute;el sur le bureau, dans l'esprit du Mordax DATA.</p>
           <img class="card-shot" src="shots/oscillo.webp" alt="Oscillo — oscilloscope audio st&eacute;r&eacute;o temps r&eacute;el, formes d'onde et figures de Lissajous" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Rendu fluide 60 FPS :</strong> Capture cpal (WASAPI/CoreAudio/ALSA) et ring buffer lock-free sans allocation.</li>
             <li><strong>Modes Overlay, Split et XY :</strong> Affiche les deux canaux superpos&eacute;s, s&eacute;par&eacute;s ou en figures de Lissajous.</li>
             <li><strong>Vrai d&eacute;clenchement :</strong> Trigger sur niveau, front et single-shot, avec gain, offset et r&eacute;glages sauvegard&eacute;s.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/oscillo">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2447,11 +2596,14 @@
           </div>
           <p class="card-pitch">Table de mixage DJ compl&egrave;te dans le navigateur pour encha&icirc;ner vid&eacute;os YouTube et fichiers locaux.</p>
           <img class="card-shot" src="shots/youtubator.webp" alt="youtubator — deux platines en mix avec formes d'onde, &eacute;galiseur et contr&ocirc;les d'automix" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Automix intelligent :</strong> Mix harmonique, &eacute;change de basses, beatmatch automatique et courbes de fondu.</li>
             <li><strong>Outils de club :</strong> &Eacute;galiseur 3 bandes, boucles cal&eacute;es au temps, waveforms et pilotage MIDI.</li>
             <li><strong>Pr&ecirc;t en un clic :</strong> PWA installable qui tourne directement dans le navigateur sans installation.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/youtubator/">Mixer en ligne <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2464,12 +2616,15 @@
           </div>
           <p class="card-pitch">Transforme n'importe quel son en kit de 20 percussions jouables dans une fen&ecirc;tre r&eacute;tro Windows XP.</p>
           <img class="card-shot" src="shots/makeitdrum.webp" alt="make it drum : fen&ecirc;tre r&eacute;tro avec 20 pads de percussions, formes d'onde et s&eacute;quenceur 20 &times; 16 pas" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Synth&egrave;se proc&eacute;durale :</strong> Filtre, replie, sature et fait r&eacute;sonner le sample import&eacute; sur 20 pads distincts.</li>
             <li><strong>Jeu et s&eacute;quenceur :</strong> Clavier, MIDI avec v&eacute;locit&eacute;, s&eacute;quenceur 20 &times; 16 pas et sauvegarde des kits.</li>
             <li><strong>Export studio :</strong> Exporte .kit.zip pour le plugin, Drum Rack Ableton (.adg), SFZ ou envoi direct dans Live.</li>
             <li><strong>Mono-fichier autonome :</strong> Un seul fichier HTML sans d&eacute;pendance, pr&ecirc;t hors ligne.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/makeItDrum/">Ouvrir la bo&icirc;te &agrave; rythmes <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2482,11 +2637,14 @@
           </div>
           <p class="card-pitch">Le plugin VST3, CLAP et Audio Unit qui joue vos kits make it drum dans n'importe quel DAW.</p>
           <img class="card-shot" src="shots/makeitdrum-plugin.webp" alt="Interface du plugin make it drum kit player : s&eacute;lecteur de kit, gain et 20 pads nomm&eacute;s" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Formats universels :</strong> VST3, CLAP et AU (Logic Pro, GarageBand) pour Linux, Windows et macOS.</li>
             <li><strong>Kits &agrave; la vol&eacute;e :</strong> D&eacute;posez un .kit.zip dans le dossier, changez de kit au vol et sauvez-le dans le preset.</li>
             <li><strong>Moteur temps r&eacute;el :</strong> 20 voix one-shot (notes MIDI 36 &agrave; 55) sur un thread audio sans allocation.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/makeItDrum-plugin">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2499,11 +2657,14 @@
           </div>
           <p class="card-pitch">Accordeur chromatique dans le navigateur, pens&eacute; pour accorder vite et juste les synth&eacute;s analogiques.</p>
           <img class="card-shot" src="shots/tuner.webp" alt="Accordeur chromatique affichant LA1 &agrave; +1 cent, aiguille centr&eacute;e en vert" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Lecture instantan&eacute;e :</strong> Note g&eacute;ante, &eacute;cart en cents, aiguille pr&eacute;cise et code couleur sans ambigu&iuml;t&eacute;.</li>
             <li><strong>Signal stable :</strong> Autocorr&eacute;lation filtr&eacute;e par m&eacute;diane et hyst&eacute;r&eacute;sis anti-sauts, avec potard SENS.</li>
             <li><strong>Priv&eacute; et autonome :</strong> Z&eacute;ro d&eacute;pendance : aucun son ne quitte jamais le navigateur.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://tuner.nethttp.net">S'accorder maintenant <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2516,11 +2677,14 @@
           </div>
           <p class="card-pitch">Extension navigateur qui fait r&eacute;agir et glitcher n'importe quelle page web au son ou au MIDI.</p>
           <img class="card-shot" src="shots/webglitch.webp" alt="Console WebGlitch en th&egrave;me n&eacute;on avec analyse trois bandes kick, mids et hats" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Audio et MIDI en direct :</strong> Analyse le loopback audio ou un contr&ocirc;leur MIDI pour piloter des variables CSS.</li>
             <li><strong>Apprentissage rapide :</strong> Mode CC learn, presets enregistr&eacute;s par site et snippets d'effets pr&ecirc;ts &agrave; jouer.</li>
             <li><strong>Taill&eacute; pour le VJing :</strong> Transforme n'importe quel onglet en support visuel synchronis&eacute; sur la musique.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/WebGlitch">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2533,11 +2697,14 @@
           </div>
           <p class="card-pitch">Contr&ocirc;les audio style Ableton et Traktor en Web Components natifs, sans aucune d&eacute;pendance.</p>
           <img class="card-shot" src="shots/potard.webp" alt="D&eacute;monstration de potard : boutons rotatifs, faders, crossfader et sliders li&eacute;s" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Composants complets :</strong> Potentiom&egrave;tres rotatifs, faders, sliders et crossfader pr&ecirc;ts &agrave; int&eacute;grer.</li>
             <li><strong>Groupes &agrave; somme constante :</strong> R&eacute;partit automatiquement un budget ou des points entre plusieurs curseurs.</li>
             <li><strong>Documentation live :</strong> Bac &agrave; sable interactif pour manipuler chaque composant dans le navigateur.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/potard/">Essayer potard <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2550,11 +2717,14 @@
           </div>
           <p class="card-pitch">Un paysage vivant sculpt&eacute; par la musique : chaque plan en parallaxe suit la courbe d'&eacute;nergie du morceau.</p>
           <img class="card-shot" src="shots/cor-ex-machina-horizon.webp" alt="Paysage musical g&eacute;n&eacute;ratif cor-ex-machina-horizon avec plans en parallaxe et silhouettes" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Quatre mondes complets :</strong> Rivage, vall&eacute;e aux biomes vari&eacute;s, ville nocturne anim&eacute;e et fond des oc&eacute;ans.</li>
             <li><strong>Vie et m&eacute;t&eacute;o :</strong> Soleil, lune, pluie, foule urbaine, poissons et 45 types de passages visuels.</li>
             <li><strong>Playlist et r&eacute;glages :</strong> Un seul fichier HTML avec playlist int&eacute;gr&eacute;e et contr&ocirc;les potard.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/cor-ex-machina-horizon/">Lancer le paysage <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2586,12 +2756,15 @@
           </div>
           <p class="card-pitch">Agr&eacute;gateur d'actualit&eacute;s libre sans algorithme : collez une URL, le flux est d&eacute;tect&eacute; tout seul.</p>
           <img class="card-shot" src="shots/veilleur.webp" alt="Veilleur : fil d'actualit&eacute;s par rubriques, tendances, mots-cl&eacute;s, favoris et lecture sur place" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Fil clair et ma&icirc;tris&eacute; :</strong> Rubriques, mots-cl&eacute;s extraits, tendances, notes, favoris, lecture sur place et exports.</li>
             <li><strong>Communaut&eacute; et alertes :</strong> Suggestions de sources, badges, notifications push et r&eacute;sum&eacute; matinal par courriel.</li>
             <li><strong>Appli installable :</strong> PWA consultable hors ligne avec sessions longues et mise &agrave; jour transparente.</li>
             <li><strong>Tableau de bord admin :</strong> Statistiques anonymes sur 30 jours, gestion des comptes et des sources triables.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://news.nethttp.net">Ouvrir Veilleur <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2604,11 +2777,14 @@
           </div>
           <p class="card-pitch">Auto-d&eacute;pistage visuel indicatif en 14 bilans dans le navigateur, calibr&eacute; sur votre &eacute;cran et 100 % local.</p>
           <img class="card-shot" src="shots/okulist.webp" alt="okulist — barres duochrome rouge/vert au-dessus de l'&eacute;cran de calibrage visuel" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>14 bilans visuels :</strong> Acuit&eacute; (anneaux de Landolt), duochrome, astigmatisme, contraste, couleurs et Amsler.</li>
             <li><strong>Calibrage pr&eacute;cis :</strong> &Eacute;talonnage &agrave; la carte bancaire, gamma mesur&eacute; et suivi de distance webcam local.</li>
             <li><strong>Suivi et accessibilit&eacute; :</strong> Historique en courbes et suggestions de r&eacute;glages d'accessibilit&eacute; macOS.</li>
           </ul>
+          </details>
           <details class="card-details">
             <summary>Pr&eacute;cision</summary>
             <p>Outil indicatif, non m&eacute;dical. PWA hors ligne en un seul fichier, sans d&eacute;pendance.</p>
@@ -2625,11 +2801,14 @@
           </div>
           <p class="card-pitch">Bouclier anti-d&eacute;marcheurs pour Android qui bloque pr&eacute;fixes commerciaux, appels masqu&eacute;s et num&eacute;ros &eacute;trangers.</p>
           <img class="card-shot" src="shots/lachemoilagrappe.webp" alt="Pr&eacute;sentation de LacheMoiLaGrappe : filtrage des appels ind&eacute;sirables sur Android" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Pr&eacute;fixes ARCEP :</strong> Intercepte automatiquement les tranches r&eacute;serv&eacute;es au d&eacute;marchage t&eacute;l&eacute;phonique.</li>
             <li><strong>Appels masqu&eacute;s et &eacute;trangers :</strong> Refoule les num&eacute;ros cach&eacute;s et les appels internationaux hors contacts.</li>
             <li><strong>Respect des proches :</strong> Laisse toujours passer votre carnet d'adresses sans configuration complexe.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/LacheMoiLaGrappe/">D&eacute;couvrir l'appli <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2642,11 +2821,14 @@
           </div>
           <p class="card-pitch">Framework CSS 100 % natif (OKLCH, light-dark(), nesting) avec 30 th&egrave;mes et z&eacute;ro d&eacute;pendance Node.</p>
           <img class="card-shot" src="shots/lunar-aurora.webp" alt="Vitrine lunar-aurora : palettes clair/sombre et composants CSS natifs" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>CSS moderne pur :</strong> Couleurs OKLCH, light-dark() et imbrication native sans pr&eacute;processeur.</li>
             <li><strong>30 th&egrave;mes contrast&eacute;s :</strong> Contrastes AA soign&eacute;s en clair et en sombre, polices embarqu&eacute;es sans requ&ecirc;te tierce.</li>
             <li><strong>Build en Rust :</strong> Outil de compilation l&eacute;ger et autonome, sans Node ni cha&icirc;ne JS.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/lunar-aurora/">Explorer lunar-aurora <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2659,11 +2841,14 @@
           </div>
           <p class="card-pitch">Socle de site statique pr&ecirc;t pour la production : th&egrave;me sans flash, hors-ligne, CSP stricte et z&eacute;ro traceur.</p>
           <img class="card-shot" src="shots/boilerplate.webp" alt="Aper&ccedil;u du socle boilerplate : page statique sobre avec th&egrave;me clair/sombre" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Confort imm&eacute;diat :</strong> Th&egrave;me clair/sombre sans flash, mode hors-ligne et pages l&eacute;gales incluses.</li>
             <li><strong>S&eacute;curit&eacute; et sobri&eacute;t&eacute; :</strong> En-t&ecirc;tes CSP stricts, z&eacute;ro service tiers et z&eacute;ro suivi publicitaire.</li>
             <li><strong>Qualit&eacute; suivie :</strong> Budgets de poids et contrastes AA contr&ocirc;l&eacute;s &agrave; chaque compilation.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/boilerplate">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2676,11 +2861,14 @@
           </div>
           <p class="card-pitch">Moteur de blog statique rapide avec administration PHP, recherche plein texte et articles sur-mesure.</p>
           <img class="card-shot" src="shots/micro-blog-static.webp" alt="Site propuls&eacute; par micro-blog-static : articles mis en page, recherche et th&egrave;mes d&eacute;di&eacute;s" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Publication rapide :</strong> G&eacute;n&egrave;re des pages statiques l&eacute;g&egrave;res avec m&eacute;dias WebP/LQIP et fil d'Ariane auto.</li>
             <li><strong>Admin complet :</strong> Recherche full-text, archives, webhooks et protection 2FA TOTP.</li>
             <li><strong>Articles sur-mesure :</strong> Autorise des th&egrave;mes d&eacute;di&eacute;s et des modules interactifs par article.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://nethttp.net">Voir le blog <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2692,11 +2880,14 @@
             <span class="pill lang-php"><span class="lang-dot" aria-hidden="true"></span>PHP</span>
           </div>
           <p class="card-pitch">Framework CLI PHP autonome pour b&acirc;tir des outils console propres sans lourde d&eacute;pendance.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Commandes structur&eacute;es :</strong> D&eacute;claration simple des sous-commandes, arguments et options.</li>
             <li><strong>Rendu soign&eacute; :</strong> Helpers de sortie console, couleurs lisibles et mise en forme de tableaux.</li>
             <li><strong>Autonome :</strong> Pens&eacute; pour rester l&eacute;ger et rapide &agrave; int&eacute;grer dans un projet PHP.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/lunar-cli">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2727,11 +2918,14 @@
           </div>
           <p class="card-pitch">Un pr&eacute;nom, un chat en pixel art anim&eacute;, pour toujours &mdash; 100 % d&eacute;terministe et hors-ligne.</p>
           <img class="card-shot" src="shots/minoupix.webp" alt="minoupix.com : grille des 210 chats illustres anim&eacute;s en pixel art" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>G&eacute;n&eacute;ration d&eacute;terministe :</strong> Le pr&eacute;nom fixe la graine : 29 robes, 12 humeurs, 36 accessoires et GIF anim&eacute;s.</li>
             <li><strong>Collection gen&egrave;se :</strong> 210 chats illustres publi&eacute;s sur Base avec m&eacute;tadonn&eacute;es IPFS gel&eacute;es.</li>
             <li><strong>Galerie multilingue :</strong> Chaque chat poss&egrave;de sa fiche illustr&eacute;e en 11 langues sur minoupix.com.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://minoupix.com">Visiter minoupix.com <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2744,11 +2938,14 @@
           </div>
           <p class="card-pitch">Portage Rust du l&eacute;gendaire mouton eSheep pour GNOME Shell sous Wayland.</p>
           <img class="card-shot" src="shots/rustypet.webp" alt="RustyPet : le mouton en superman, parachute, fus&eacute;e, parapluie, avec la moutonne et les agneaux" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Vie sur vos fen&ecirc;tres :</strong> Tombe du ciel, marche sur les toits, danse, part en fus&eacute;e ou sort son parapluie.</li>
             <li><strong>Multi-pets et interactions :</strong> La moutonne et deux agneaux le rejoignent ; on l'attrape &agrave; la souris.</li>
             <li><strong>28 compagnons d'origine :</strong> D&eacute;mon D-Bus + extension GNOME compatible avec les 28 pets classiques.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/rustypet">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2760,11 +2957,14 @@
             <span class="pill lang-rust"><span class="lang-dot" aria-hidden="true"></span>Rust</span>
           </div>
           <p class="card-pitch">Moteur de templates runiques en Rust &mdash; &laquo; Ancient Symbols for Modern Web Magic &raquo;.</p>
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>Syntaxe runique :</strong> Compose des gabarits web avec une grammaire inspir&eacute;e des runes.</li>
             <li><strong>Moteur Rust :</strong> Compilation rapide et rendu l&eacute;ger c&ocirc;t&eacute; serveur.</li>
             <li><strong>Projet phare du compte :</strong> Le d&eacute;p&ocirc;t le plus &eacute;toil&eacute; sur le profil GitHub.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://github.com/yrbane/mystical-runic">D&eacute;p&ocirc;t <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2777,11 +2977,14 @@
           </div>
           <p class="card-pitch">Animation 3D filaire g&eacute;n&eacute;rative en pur JavaScript, configurable directement par l'URL.</p>
           <img class="card-shot" src="shots/geo3d.webp" alt="Animation 3D filaire geo3d : poly&egrave;dre lumineux en rotation" loading="lazy">
-          <ul class="card-list">
+          <details class="card-more" open>
+            <summary class="card-more-summary">Points cl&eacute;s</summary>
+            <ul class="card-list">
             <li><strong>7 poly&egrave;dres et 8 palettes :</strong> Combine formes g&eacute;om&eacute;triques et ambiances color&eacute;es en temps r&eacute;el.</li>
             <li><strong>Mode al&eacute;atoire :</strong> Encha&icirc;ne automatiquement de nouvelles compositions hypnotiques.</li>
             <li><strong>Z&eacute;ro d&eacute;pendance :</strong> Pilotable par param&egrave;tres d'URL pour int&eacute;grer ou partager un rendu pr&eacute;cis.</li>
           </ul>
+          </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://yrbane.github.io/geo3d/">Voir la d&eacute;mo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -2806,7 +3009,7 @@
         </div>
       </div>
       <div class="demo-gallery">
-        <a class="demo-tile" href="https://silex-forge.github.io/"><img src="shots/silex-site.webp" alt="Site officiel de Silex v1.15.0" loading="lazy"><span>silex-forge.github.io &mdash; les treize pierres, le bureau et Galet face &agrave; GRUB 🪨</span></a>
+        <a class="demo-tile" href="https://silex-forge.github.io/"><img src="shots/silex-site.webp" alt="Site officiel de Silex v1.16.0" loading="lazy"><span>silex-forge.github.io &mdash; les treize pierres, le bureau et Galet face &agrave; GRUB 🪨</span></a>
         <a class="demo-tile" href="https://nethttp.net"><img src="shots/micro-blog-static.webp" alt="micro-blog-static" loading="lazy"><span>micro-blog-static &mdash; blog statique PHP, th&egrave;mes sur-mesure et recherche 📝</span></a>
         <a class="demo-tile" href="https://yrbane.github.io/youtubator/"><img src="shots/youtubator.webp" alt="youtubator" loading="lazy"><span>youtubator &mdash; mixe YouTube et fichiers locaux ou laisse l'automix jouer 🎛️</span></a>
         <a class="demo-tile" href="https://news.nethttp.net"><img src="shots/veilleur.webp" alt="veilleur" loading="lazy"><span>veilleur &mdash; tes sources d'actu en un fil sans algorithme, PWA et notifs 📰</span></a>
@@ -2903,6 +3106,46 @@
       try{localStorage.setItem('yrbane-theme',next);}catch(_){}
     });
   }
+
+  /* ═══════ MENU MOBILE ACCESSIBLE (CLAVIER + ESCAPE) ═══════ */
+  var siteNav=document.getElementById('site-nav');
+  var navToggle=document.getElementById('nav-toggle');
+  var navLinks=document.getElementById('nav-links');
+  function closeMenu(refocus){
+    if(!siteNav||!navToggle)return;
+    siteNav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded','false');
+    navToggle.setAttribute('aria-label','Ouvrir le menu de navigation');
+    if(refocus)navToggle.focus();
+  }
+  if(navToggle&&siteNav&&navLinks){
+    navToggle.addEventListener('click',function(){
+      var open=siteNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+      navToggle.setAttribute('aria-label',open?'Fermer le menu de navigation':'Ouvrir le menu de navigation');
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){closeMenu(false);});
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&siteNav.classList.contains('is-open'))closeMenu(true);
+    });
+    document.addEventListener('click',function(e){
+      if(siteNav.classList.contains('is-open')&&!siteNav.contains(e.target))closeMenu(false);
+    });
+  }
+
+  /* ═══════ REPLI AUTOMATIQUE SUR MOBILE (<= 720 px) ═══════ */
+  var mobMq=window.matchMedia?window.matchMedia('(max-width: 720px)'):null;
+  function syncMobileFolds(){
+    var isMob=mobMq?mobMq.matches:(window.innerWidth<=720);
+    document.querySelectorAll('details.card-more, details.mobile-fold').forEach(function(d){
+      if(isMob)d.removeAttribute('open');
+      else d.setAttribute('open','');
+    });
+  }
+  syncMobileFolds();
+  if(mobMq&&mobMq.addEventListener)mobMq.addEventListener('change',syncMobileFolds);
 
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
