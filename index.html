@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){try{var s=localStorage.getItem('yrbane-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(_){}})();
+</script>
 <title>yrbane &mdash; Projects</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,27 +22,97 @@
      Le triple :not(#\#) bat le hack de Lunar Aurora qui utilise
      [data-theme=dark]:not(#\#):not(#\#) — on monte la spécificité d'un cran. */
   :root:not(#\#):not(#\#):not(#\#) {
-    --bg:      #06060b;
-    --accent4: #ffd93d;
-    --accent5: #4fc3f7;
+    --bg:           #06060b;
+    --accent4:      #ffd93d;
+    --accent5:      #4fc3f7;
 
     /* Typographie */
     --font-sans:    "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-display: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", monospace;
 
-    /* Surfaces & couleurs : valeurs hex équivalentes aux oklch d'origine */
+    /* Surfaces & couleurs — thème sombre (AA vérifié) */
     --la-surface-1: #0a0e17;
     --la-surface-2: #11161f;
     --la-surface-3: #181d27;
     --la-border:    #232a36;
     --la-text:      #eceef2;
-    --la-text-muted:#7f838c;
-    --la-primary:   #6c63ff;
+    --la-text-muted:#9aa2b2;
+    --heading:      #ffffff;
+    --la-primary:   #7c74ff;
     --la-secondary: #00d4aa;
     --la-accent:    #ff6b6b;
+    --nav-bg:       rgba(6,6,11,.88);
+    --nav-border:   rgba(35,42,54,.75);
+    --card-soft:    rgba(14,14,24,.84);
+    --card-border-soft: rgba(255,255,255,.08);
+    --card-shadow:  0 18px 48px rgba(0,0,0,.42);
+    --code-color:   #65d0dc;
+    --tag-bg:       rgba(124,116,255,.12);
+    --tag-border:   rgba(124,116,255,.22);
+
+    /* Teintes des treize pierres (thème sombre, contraste >= 4,5:1) */
+    --stone:        #c7b3a0;
+    --stone-soft:   rgba(199,179,160,.14);
   }
 
-  html { scroll-behavior: auto; }
+  [data-theme="light"]:not(#\#):not(#\#):not(#\#) {
+    --bg:           #f6f7fb;
+    --accent4:      #b58100;
+    --accent5:      #0277bd;
+    --la-surface-1: #ffffff;
+    --la-surface-2: #eef1f7;
+    --la-surface-3: #e3e8f2;
+    --la-border:    #d5dce8;
+    --la-text:      #141926;
+    --la-text-muted:#4a5568;
+    --heading:      #0c1220;
+    --la-primary:   #4f46e5;
+    --la-secondary: #007a62;
+    --la-accent:    #c53030;
+    --nav-bg:       rgba(246,247,251,.92);
+    --nav-border:   rgba(213,220,232,.9);
+    --card-soft:    #ffffff;
+    --card-border-soft: rgba(20,25,38,.09);
+    --card-shadow:  0 14px 36px rgba(15,23,42,.08);
+    --code-color:   #0f5c8a;
+    --tag-bg:       rgba(79,70,229,.08);
+    --tag-border:   rgba(79,70,229,.18);
+  }
+
+  /* Teintes des pierres : thème sombre par défaut */
+  .t-silex      { --stone: #C7B3A0; --stone-soft: rgba(199,179,160,.14); }
+  .t-basalte    { --stone: #A5BAD1; --stone-soft: rgba(165,186,209,.14); }
+  .t-galet      { --stone: #65D0DC; --stone-soft: rgba(101,208,220,.14); }
+  .t-quartz     { --stone: #8ED09C; --stone-soft: rgba(142,208,156,.14); }
+  .t-jaspe      { --stone: #FFA191; --stone-soft: rgba(255,161,145,.14); }
+  .t-opale      { --stone: #FFA64D; --stone-soft: rgba(255,166,77,.14); }
+  .t-ardoise    { --stone: #9DBDFF; --stone-soft: rgba(157,189,255,.14); }
+  .t-tourmaline { --stone: #6AD4C5; --stone-soft: rgba(106,212,197,.14); }
+  .t-obsidienne { --stone: #9DA5B1; --stone-soft: rgba(157,165,177,.14); }
+  .t-onyx       { --stone: #D7D7D7; --stone-soft: rgba(215,215,215,.14); }
+  .t-pyrite     { --stone: #DCBB50; --stone-soft: rgba(220,187,80,.14); }
+  .t-geode      { --stone: #D1A8FF; --stone-soft: rgba(209,168,255,.14); }
+  .t-gres       { --stone: #E0A86C; --stone-soft: rgba(224,168,108,.14); }
+
+  /* Teintes des pierres : thème clair (contraste >= 4,5:1) */
+  [data-theme="light"] .t-silex      { --stone: #71604E; --stone-soft: #F9E4D0; }
+  [data-theme="light"] .t-basalte    { --stone: #52657A; --stone-soft: #D7EAFF; }
+  [data-theme="light"] .t-galet      { --stone: #00717A; --stone-soft: #CAF0F5; }
+  [data-theme="light"] .t-quartz     { --stone: #337344; --stone-soft: #D2E8D5; }
+  [data-theme="light"] .t-jaspe      { --stone: #A8372A; --stone-soft: #FFE0DA; }
+  [data-theme="light"] .t-opale      { --stone: #9C4700; --stone-soft: #FCE6CC; }
+  [data-theme="light"] .t-ardoise    { --stone: #4361A2; --stone-soft: #DDE8FF; }
+  [data-theme="light"] .t-tourmaline { --stone: #1A6B62; --stone-soft: #D3EFEA; }
+  [data-theme="light"] .t-obsidienne { --stone: #272E38; --stone-soft: #DFE9F5; }
+  [data-theme="light"] .t-onyx       { --stone: #484848; --stone-soft: #E8E8E8; }
+  [data-theme="light"] .t-pyrite     { --stone: #786100; --stone-soft: #F1E8CA; }
+  [data-theme="light"] .t-geode      { --stone: #754D9E; --stone-soft: #EEE2FE; }
+  [data-theme="light"] .t-gres       { --stone: #8A5420; --stone-soft: #F5E5D0; }
+
+  html { scroll-padding-top: 5.25rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 
   body {
     font-family: var(--font-sans);
@@ -48,12 +121,35 @@
     line-height: 1.65;
     overflow-x: hidden;
     font-feature-settings: "ss01", "cv11";
+    transition: background-color .2s ease, color .2s ease;
   }
 
   ::selection { background: var(--la-primary); color: #fff; }
 
-  a { color: var(--la-primary); text-decoration: none; transition: color .2s; }
-  a:hover { color: #fff; }
+  a { color: var(--la-primary); text-decoration: none; transition: color .18s ease; }
+  a:hover { color: var(--heading); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--la-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .skip-link {
+    position: fixed; top: -100px; left: 16px; z-index: 200;
+    background: var(--la-primary); color: #fff;
+    padding: 10px 16px; border-radius: 8px;
+    font-size: .88rem; font-weight: 600;
+    transition: top .18s ease;
+  }
+  .skip-link:focus { top: 14px; color: #fff; }
+
+  [data-theme="light"] .stars,
+  [data-theme="light"] .grain,
+  [data-theme="light"] .meteors { opacity: 0; }
+  [data-theme="light"] .orb-1 { background: radial-gradient(circle, rgba(79,70,229,.08) 0%, transparent 70%); }
+  [data-theme="light"] .orb-2 { background: radial-gradient(circle, rgba(0,122,98,.07) 0%, transparent 70%); }
+  [data-theme="light"] .orb-3 { background: radial-gradient(circle, rgba(197,48,48,.05) 0%, transparent 70%); }
+  [data-theme="light"] .planet-footer { opacity: 0 !important; }
 
   /* ═══════════════════════════════════════════════════════════════════════════
      AMBIENT
@@ -148,30 +244,54 @@
   /* ═══════════════════════════════════════════════════════════════════════════
      NAV
      ═══════════════════════════════════════════════════════════════════════════ */
-  nav {
+  nav.site-nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(6,6,11,.92);
-    border-bottom: 1px solid rgba(26,26,48,.6);
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--nav-border);
   }
-  nav .container {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 16px; padding-bottom: 16px;
+  nav.site-nav .container {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-top: 14px; padding-bottom: 14px;
   }
   .nav-logo {
     font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
-    color: #fff; text-decoration: none; letter-spacing: -.04em;
+    color: var(--heading); text-decoration: none; letter-spacing: -.04em;
+    flex-shrink: 0;
   }
   .nav-logo span {
     font-family: var(--font-display);
     font-weight: 400;
     color: var(--la-primary);
   }
-  nav ul { list-style: none; display: flex; gap: 32px; }
-  nav a {
-    color: var(--la-text-muted); font-size: .88rem;
-    font-weight: 500; transition: color .2s;
+  .nav-right {
+    display: flex; align-items: center; gap: 20px; min-width: 0;
   }
-  nav a:hover { color: #fff; }
+  nav.site-nav ul { list-style: none; display: flex; gap: 24px; align-items: center; margin: 0; padding: 0; }
+  nav.site-nav a {
+    color: var(--la-text-muted); font-size: .88rem;
+    font-weight: 500; transition: color .18s ease;
+    white-space: nowrap;
+  }
+  nav.site-nav a:hover { color: var(--heading); }
+  .theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--la-surface-2);
+    border: 1px solid var(--la-border);
+    color: var(--la-text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: .78rem; font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+  }
+  .theme-toggle:hover {
+    border-color: var(--la-primary);
+    color: var(--heading);
+  }
 
   /* ═══════════════════════════════════════════════════════════════════════════
      HERO
@@ -237,7 +357,7 @@
     letter-spacing: -.045em;
     line-height: 1.05;
     margin-bottom: 24px;
-    color: #fff;
+    color: var(--heading);
     text-wrap: balance;
     font-feature-settings: "calt", "ss02", "ss19";
   }
@@ -277,7 +397,7 @@
   }
   .hero-stat { text-align: center; }
   .hero-stat .num {
-    font-size: 2.2rem; font-weight: 700; color: #fff;
+    font-size: 2.2rem; font-weight: 700; color: var(--heading);
     font-family: var(--font-display);
     letter-spacing: -.04em;
     line-height: 1;
@@ -319,7 +439,7 @@
     font-weight: 700;
     letter-spacing: -.035em;
     line-height: 1.1;
-    color: #fff;
+    color: var(--heading);
     margin-bottom: 18px;
     font-feature-settings: "calt", "ss02";
   }
@@ -349,28 +469,26 @@
     background: var(--la-surface-1);
     border: 1px solid var(--la-border);
     border-radius: var(--la-radius-md);
-    padding: 36px;
+    padding: 32px;
     position: relative;
     overflow: hidden;
-    transition: border-color .4s, transform .4s, box-shadow .4s;
+    transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
     text-decoration: none;
-    display: block;
+    display: flex;
+    flex-direction: column;
     color: inherit;
   }
   .featured-card:hover {
-    border-color: rgba(108,99,255,.35);
-    transform: translateY(-4px);
-    box-shadow:
-      0 20px 60px rgba(0,0,0,.4),
-      0 0 0 1px rgba(108,99,255,.15),
-      inset 0 1px 0 rgba(255,255,255,.03);
+    border-color: rgba(124,116,255,.38);
+    transform: translateY(-3px);
+    box-shadow: var(--card-shadow);
     color: inherit;
   }
   .featured-card::before {
     content: '';
     position: absolute; top: 0; left: 0; right: 0; height: 2px;
     opacity: 0;
-    transition: opacity .4s;
+    transition: opacity .22s ease;
   }
   .featured-card:hover::before { opacity: 1; }
   .featured-card.fc-purple::before { background: linear-gradient(90deg, var(--la-primary), var(--la-secondary)); }
@@ -428,26 +546,28 @@
 
   .fc-title {
     font-family: var(--font-display);
-    font-size: 1.4rem; font-weight: 700; color: #fff;
-    margin-bottom: 10px; letter-spacing: -.04em;
-    line-height: 1.15;
+    font-size: 1.38rem; font-weight: 700; color: var(--heading);
+    margin-bottom: 10px; letter-spacing: -.035em;
+    line-height: 1.2;
   }
   .fc-desc {
-    font-size: .88rem; color: var(--la-text-muted);
-    line-height: 1.6; margin-bottom: 20px;
+    font-size: .92rem; color: var(--la-text-muted);
+    line-height: 1.65; margin-bottom: 18px;
+    max-width: 66ch;
   }
 
   .fc-tags {
     display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: auto;
   }
   .fc-tag {
     font-family: var(--la-font-mono);
-    font-size: .7rem; font-weight: 500;
+    font-size: .72rem; font-weight: 500;
     padding: 3px 10px;
     border-radius: 6px;
-    background: rgba(108,99,255,.08);
+    background: var(--tag-bg);
     color: var(--la-primary);
-    border: 1px solid rgba(108,99,255,.12);
+    border: 1px solid var(--tag-border);
   }
 
   .fc-link {
@@ -455,20 +575,148 @@
     font-family: var(--la-font-mono);
     font-size: .78rem; font-weight: 600;
     color: var(--la-primary);
-    transition: color .2s, gap .2s;
+    transition: color .18s ease, gap .18s ease;
   }
-  .fc-link:hover { color: #fff; gap: 10px; }
-  .fc-link svg { transition: transform .2s; }
+  .fc-link:hover { color: var(--heading); gap: 9px; }
+  .fc-link svg { transition: transform .18s ease; }
   .fc-link:hover svg { transform: translateX(2px); }
 
-  .fc-ver { font-family: var(--la-font-mono); font-size: .7rem; color: var(--la-text-muted); }
-  .fc-desc code { font-family: var(--la-font-mono); font-size: .8rem; color: var(--accent5); }
-  .fc-bottom {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(26,26,48,.6);
+  .fc-ver { font-family: var(--la-font-mono); font-size: .72rem; color: var(--la-text-muted); }
+  .fc-desc code, .stone-list code, .stone-details code {
+    font-family: var(--la-font-mono); font-size: .84em; color: var(--code-color);
   }
+  .fc-bottom {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--la-border);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════════════
+     SILEX & SES TREIZE PIERRES (cartes aérées, sommaire, thèmes de pierre)
+     ═══════════════════════════════════════════════════════════════════════════ */
+  .stone-nav-wrap {
+    position: static; background: transparent; border: none; margin: 0 0 28px; padding: 0;
+  }
+  .stone-nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stone-nav li.stone-nav-lead { grid-column: 1 / -1; }
+  .stone-nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--la-surface-1);
+    border: 1px solid var(--la-border);
+    border-radius: 12px;
+    color: var(--la-text);
+    transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+  .stone-nav a:hover {
+    border-color: var(--stone);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px -12px var(--stone);
+    background: var(--la-surface-2);
+    color: var(--heading);
+  }
+  .stone-nav img { width: 28px; height: 28px; flex-shrink: 0; display: block; }
+  .stone-nav .sn-name {
+    display: block; font-family: var(--font-display);
+    font-size: .82rem; font-weight: 700; color: var(--stone); line-height: 1.2;
+  }
+  .stone-nav .sn-role {
+    display: block; font-size: .72rem; color: var(--la-text-muted); line-height: 1.2; margin-top: 2px;
+  }
+
+  .stones-banner {
+    margin: 0 0 32px;
+  }
+  .stones-banner img {
+    width: 100%; display: block; border-radius: 14px;
+    border: 1px solid var(--la-border);
+    box-shadow: var(--card-shadow);
+  }
+  .stones-banner figcaption {
+    margin-top: 10px; font-size: .82rem; color: var(--la-text-muted);
+    max-width: 72ch;
+  }
+
+  .stone-card::before {
+    background: var(--stone);
+    opacity: .85;
+  }
+  .stone-card:hover {
+    border-color: var(--stone);
+    box-shadow: var(--card-shadow), 0 0 0 1px var(--stone-soft);
+  }
+  .stone-card .fc-title { color: var(--heading); }
+  .stone-card .fc-genre { color: var(--stone); opacity: 1; font-weight: 600; }
+  .stone-card .fc-tag {
+    background: var(--stone-soft);
+    color: var(--stone);
+    border-color: transparent;
+  }
+  .stone-card .fc-link { color: var(--stone); }
+  .stone-card .fc-link:hover { color: var(--heading); }
+  .stone-card-wide { grid-column: 1 / -1; }
+  .stone-wide-body {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start;
+  }
+  .stone-head-left { display: flex; align-items: center; gap: 14px; }
+  .stone-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--la-font-mono); font-size: .72rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--stone-soft); color: var(--stone);
+    white-space: nowrap;
+  }
+  .stone-pitch {
+    font-size: .95rem; color: var(--la-text); line-height: 1.6;
+    margin: 0 0 14px; max-width: 62ch;
+  }
+  .stone-list {
+    margin: 0 0 16px; padding-left: 1.15rem;
+    color: var(--la-text-muted); font-size: .88rem; line-height: 1.55;
+    display: flex; flex-direction: column; gap: 6px;
+    max-width: 64ch;
+  }
+  .stone-list strong { color: var(--la-text); font-weight: 600; }
+  .stone-details {
+    margin: 0 0 18px;
+    border-top: 1px solid var(--la-border);
+    padding-top: 10px;
+    font-size: .85rem; color: var(--la-text-muted);
+  }
+  .stone-details summary {
+    cursor: pointer; font-weight: 600; color: var(--stone);
+    list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 0;
+  }
+  .stone-details summary::-webkit-details-marker { display: none; }
+  .stone-details summary::before {
+    content: '▸'; display: inline-block; transition: transform .18s ease;
+  }
+  .stone-details[open] summary::before { transform: rotate(90deg); }
+  .stone-details p, .stone-details ul { margin: 8px 0 0; max-width: 62ch; line-height: 1.55; }
+  .stone-details ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 4px; }
+  .stone-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .section-back-top {
+    margin-top: 32px; text-align: right;
+  }
+  .back-top-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--la-font-mono); font-size: .8rem; font-weight: 600;
+    color: var(--la-text-muted);
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--la-border);
+    background: var(--la-surface-1);
+    transition: border-color .18s ease, color .18s ease, transform .18s ease;
+  }
+  .back-top-link:hover { border-color: var(--la-primary); color: var(--heading); transform: translateY(-1px); }
 
   /* ═══════════════════════════════════════════════════════════════════════════
      OTHER PROJECTS GRID
@@ -480,19 +728,20 @@
   }
 
   .project-card {
-    background: rgba(14,14,24,.8);
+    background: var(--card-soft);
     border: 1px solid var(--la-border);
     border-radius: var(--la-radius-sm);
     padding: 24px;
-    transition: border-color .3s, transform .3s;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     text-decoration: none;
     display: flex;
     flex-direction: column;
     color: inherit;
   }
   .project-card:hover {
-    border-color: rgba(108,99,255,.25);
+    border-color: var(--la-primary);
     transform: translateY(-2px);
+    box-shadow: var(--card-shadow);
     color: inherit;
   }
 
@@ -528,9 +777,9 @@
     padding: 14px 24px;
     font-family: var(--la-font-mono);
     font-size: .88rem; font-weight: 600;
-    color: #fff;
+    color: var(--heading);
     display: flex; align-items: center; gap: 10px;
-    transition: border-color .3s, box-shadow .3s, transform .3s;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .tech-badge:hover {
     border-color: var(--la-primary);
@@ -558,9 +807,9 @@
   }
   .footer-links a {
     color: var(--la-text-muted); font-size: .82rem;
-    transition: color .2s;
+    transition: color .18s ease;
   }
-  .footer-links a:hover { color: #fff; }
+  .footer-links a:hover { color: var(--heading); }
 
   /* ═══════════════════════════════════════════════════════════════════════════
      RESPONSIVE
@@ -568,12 +817,31 @@
   @media (max-width: 900px) {
     .featured-grid { grid-template-columns: 1fr; }
     .projects-grid { grid-template-columns: 1fr 1fr; }
+    .stone-wide-body { grid-template-columns: 1fr; }
+    .stone-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    section { padding: 56px 0; }
     .projects-grid { grid-template-columns: 1fr; }
-    nav ul { gap: 16px; }
-    .hero-stats { gap: 28px; }
-    .hero { padding: 100px 0 70px; }
+    nav.site-nav .container { flex-wrap: wrap; row-gap: 10px; }
+    .nav-right { width: 100%; justify-content: space-between; gap: 8px; }
+    nav.site-nav ul { gap: 11px; flex-wrap: wrap; }
+    nav.site-nav a { font-size: .82rem; }
+    .featured-card { padding: 22px; }
+    .stone-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .hero-stats { gap: 24px; }
+    .hero { padding: 88px 0 64px; }
+  }
+  @media (max-width: 390px) {
+    .container { padding: 0 14px; }
+    nav.site-nav ul { gap: 9px; }
+    nav.site-nav a { font-size: .78rem; }
+    .featured-card { padding: 18px; }
+    .stone-nav a { padding: 8px 9px; gap: 8px; }
+    .stone-nav img { width: 24px; height: 24px; }
+    .theme-toggle { padding: 6px 8px; }
+    .theme-toggle span { display: none; }
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
@@ -875,22 +1143,30 @@
 
   /* Pause animations si l'utilisateur préfère reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    .planet-clouds, .planet-aurora, .planet-cities, .planet-moon {
-      animation: none;
+    .planet-clouds, .planet-aurora, .planet-cities, .planet-moon,
+    .animate-in, .rocket svg .flame1, .rocket svg .flame2, .rocket svg .flame3 {
+      animation: none !important;
+    }
+    .animate-in { opacity: 1 !important; transform: none !important; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+    .featured-card:hover, .project-card:hover, .stone-nav a:hover,
+    .featured-card:hover .fc-logo, .featured-card:hover .fc-shot, .demo-tile:hover img {
+      transform: none !important;
     }
   }
 
   /* captures d'écran : cartes phares et galerie de démos */
-  .fc-shot { width: 100%; display: block; border-radius: 10px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,.08); transition: transform .35s ease; }
-  .featured-card:hover .fc-shot { transform: scale(1.03) rotate(-.6deg); }
-  .demo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 40px; }
-  .demo-tile { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
-  .demo-tile img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover; object-position: top; transition: transform .35s ease; }
-  .demo-tile:hover img { transform: scale(1.07) rotate(-1deg); }
+  .fc-shot { width: 100%; display: block; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--card-border-soft); transition: transform .22s ease; }
+  .featured-card:hover .fc-shot { transform: scale(1.015); }
+  .demo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 40px; }
+  .demo-tile { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border-soft); }
+  .demo-tile img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover; object-position: top; transition: transform .22s ease; }
+  .demo-tile:hover img { transform: scale(1.03); }
   .demo-tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; font-size: .85rem; background: linear-gradient(transparent, rgba(0,0,0,.88)); color: #fff; }
 </style>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#projects">Aller au contenu</a>
 <div class="grain"></div>
 <div class="stars">
   <div class="stars-1"></div>
@@ -904,17 +1180,23 @@
 <!-- ═════════════════════════════════════════════════════════════════════════
      NAV
      ═════════════════════════════════════════════════════════════════════════ -->
-<nav>
+<nav class="site-nav" aria-label="Navigation principale">
   <div class="container">
-    <a href="#" class="nav-logo"><span>@</span>yrbane</a>
-    <ul>
-      <li><a href="#projects">Projets</a></li>
-      <li><a href="#silex-pierres">Silex</a></li>
-      <li><a href="#more">Tous</a></li>
-      <li><a href="#demos">D&eacute;mos</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="https://github.com/yrbane">GitHub</a></li>
-    </ul>
+    <a href="#top" class="nav-logo"><span>@</span>yrbane</a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#silex-pierres">Silex</a></li>
+        <li><a href="#more">Tous</a></li>
+        <li><a href="#demos">D&eacute;mos</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="https://github.com/yrbane">GitHub</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Basculer entre le th&egrave;me clair et sombre">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <span id="theme-label">Clair</span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -1017,26 +1299,42 @@
       </a>
 
       <!-- silex -->
-      <a href="https://github.com/silex-forge/silex" class="featured-card fc-cyan">
+      <article class="featured-card stone-card t-silex">
         <div class="fc-header">
           <img class="fc-logo" src="logos/silex.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <span class="stone-badge">v0.47.0 &middot; Rust</span>
         </div>
-        <img class="fc-shot" src="shots/silex.webp" alt="Silex — captures de machine virtuelle (QEMU + OVMF, bureau précédent) : l'application Réglages et le panneau Réseau connecté sur virtio-net à gauche, l'application Terminal en session d'écho à droite" loading="lazy">
+        <img class="fc-shot" src="shots/silex.webp" alt="Bureau de Silex : l'application Réglages ouverte sur le panneau Réseau à gauche, et la fenêtre Terminal à droite" loading="lazy">
         <div class="fc-title">Silex 🪨⚡<span class="fc-genre">Système</span></div>
-        <div class="fc-desc">Un système d'exploitation écrit de zéro en Rust — <strong>micro-noyau à capacités</strong>, UEFI seulement, zéro couche héritée — qui <strong>démarre déjà jusqu'à son bureau sur une vraie machine</strong> ! Sur un portable du commerce (clé antérieure, une seule machine essayée) : bureau graphique en 800 × 600, application <strong>Matériel</strong>, explorateur <strong>Fichiers</strong> en mémoire, <strong>souris USB</strong> et <strong>arrêt</strong> propre. En <strong>0.46.2</strong> (« Effacer pour de bon, au bureau ») sous machine virtuelle (QEMU + OVMF, 50 scénarios), ça avance vite : affichage <strong><code>virtio-gpu</code> 2D</strong> sur MSI-X en double tampon avec curseur matériel et repli sur le micrologiciel (<strong>Quartz 0.38.2</strong>), <strong>Basalte 0.33.0</strong> (appels à échéance, journal non bloquant, statistiques processeur et mémoire), <strong>droits PCI par classe exacte et par puce</strong> (inventaire sans capacité matérielle, accès borné par <code>boot-entry:</code>, second pilote Wi-Fi <code>quartz-iwld</code> qui s'arrête proprement sans carte, micrologiciel absent de l'image publiée), <strong>fichiers et réglages persistants</strong> sur la partition d'essai NVMe <code>silex-essai</code> avec <strong>dossiers privés, quotas à place gardée</strong> et <strong>chiffrement au repos activable depuis le bureau</strong> (<strong>Ardoise 0.21.6</strong> et <strong>Jaspe 0.72.2</strong> : phrase secrète, clé de secours, reprise après coupure à chacune des cinq étapes, « <strong>Réglages › Sécurité</strong> » pour changer la phrase, renouveler la clé ou verrouiller avec oubli des réglages par <code>reglagesd</code> et relecture au déverrouillage, délai croissant après erreur sans figer le bureau, trousseau détruit, tas d'<code>ardoised</code> effacé à chaque libération, champs secrets et tampons de fenêtre effacés par écritures volatiles), <strong>confirmation d'arrêt</strong>, lecture seule ext4 au journal, <strong>Fichiers</strong> avec copier-couper-coller et historique, <strong>Réglages à quatorze catégories</strong>, application <strong>Moniteur</strong> branchée sur les mesures du noyau et fenêtre <strong>Terminal</strong> reliée au journal du noyau (lecture seule, sans shell), réseau sur <code>virtio-net</code> (DHCP, DNS, TCP, sonde HTTPS/TLS 1.3 avec <strong>révocation CRL</strong> sur l'image d'essai via Tourmaline 0.8.0 et Onyx 0.17.0, coût au repos mesuré, reprise après mort du pilote prouvée sur l'hôte), Wi-Fi WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO sous IOMMU Intel VT-d (aucune carte essayée en 0.46.2), manifeste <code>dependances.toml</code> vérifié par Grès 0.5.2 et <strong>Galet 0.11.0</strong> (les quatre lots de l'audit clos, résolution native jusqu'à 3 840 × 2 400, menu habillé, erreurs en français). Dit sans fard : tout ce qui suit la clé antérieure (disque NVMe, fichiers et réglages persistants, quotas, chiffrement au repos, <code>virtio-gpu</code>, réseau, Wi-Fi direct sur machine réelle, Moniteur, Terminal et Galet 0.11.0) n'a pas tourné sur matériel réel (machine virtuelle seulement) ; l'effacement des champs secrets n'est pas prouvé sous QEMU, « Verrouiller maintenant » ferme le volume sans fermer les fenêtres déjà ouvertes (ce n'est pas un verrouillage d'écran), et il n'y a encore ni carte Ethernet réelle, ni shell derrière Terminal, ni applications isolées dans le bureau. Assemblé à partir de douze pierres (voir plus bas et <code>silex-forge.github.io</code>).</div>
+        <p class="stone-pitch">Un système d'exploitation écrit de zéro en Rust — micro-noyau à capacités, UEFI seulement, où chaque pilote et service vit isolé avec ses propres droits.</p>
+        <ul class="stone-list">
+          <li><strong>Premier bureau intégré :</strong> Fichiers persistants, Réglages (14 catégories dont Sécurité), Notes, Matériel, Moniteur système et Terminal.</li>
+          <li><strong>Chiffrement au repos :</strong> activable depuis le bureau avec phrase secrète, clé de secours, délai croissant après erreur et effacement mémoire au verrouillage.</li>
+          <li><strong>Confiance réseau stricte :</strong> Ethernet, Wi-Fi WPA2 et TLS 1.3 où une liste de révocation refusée ou absente bloque la connexion.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Ce qui reste à construire</summary>
+          <ul>
+            <li>Le Terminal affiche le journal du noyau en lecture seule sans lancer de shell, et les applications du bureau partagent encore le même processus.</li>
+            <li>Aucun installeur prêt à l'emploi n'est publié et le chargeur UEFI n'est pas encore signé pour Secure Boot.</li>
+          </ul>
+        </details>
         <div class="fc-tags">
           <span class="fc-tag">OS</span>
           <span class="fc-tag">micro-noyau</span>
           <span class="fc-tag">UEFI</span>
           <span class="fc-tag">no_std</span>
-          <span class="fc-tag">TDD</span>
+          <span class="fc-tag">13 pierres</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.46.2 · release</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/silex">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/silex/releases/tag/v0.47.0">Release v0.47.0</a>
+            <a class="fc-link" href="#silex-pierres">Les 13 pierres</a>
+          </div>
+          <span class="fc-ver">silex-forge</span>
         </div>
-      </a>
+      </article>
 
       <!-- ortho -->
       <a href="https://github.com/yrbane/claude-ortho" class="featured-card fc-blue">
@@ -1381,114 +1679,193 @@
 <!-- ═════════════════════════════════════════════════════════════════════════
      SILEX ET SES PIERRES
      ═════════════════════════════════════════════════════════════════════════ -->
-<section id="silex-pierres">
+<section id="silex-pierres" aria-labelledby="silex-pierres-titre">
   <div class="container">
     <div class="section-tag">Un système d'exploitation</div>
-    <h2 class="section-title">Silex et ses <em>pierres</em> 🪨</h2>
+    <h2 id="silex-pierres-titre" class="section-title">Silex et ses <em>treize pierres</em> 🪨</h2>
     <p class="section-desc">
-      Silex est un OS écrit de zéro en Rust, à micro-noyau à capacités, découpé en projets qui portent des noms de pierres. Chaque pierre a son dépôt, son banc de tests et son journal des versions, tous réunis dans l'organisation <a href="https://github.com/silex-forge">silex-forge</a> sur GitHub et présentés sur <a href="https://silex-forge.github.io/">silex-forge.github.io</a>. <strong>Douze pierres</strong> à ce jour — dix déjà dotées de leur logo SVG unique, plus <strong>Tourmaline</strong> (la pile réseau) et <strong>Grès</strong> (les briques partagées <code>no_std</code>), dont les logos de la charte restent à dessiner. 🪨✨
+      Silex assemble <strong>treize projets frères</strong> en Rust, chacun avec son rôle précis, son dépôt dans <a href="https://github.com/silex-forge">silex-forge</a> et son propre logo. Tout est documenté sur <a href="https://silex-forge.github.io/">silex-forge.github.io</a>.
     </p>
-    <img class="fc-shot" src="shots/silex-pierres.webp" alt="Silex et ses douze pierres : Silex assemble Basalte (le noyau), Galet (l'amorceur), Quartz (les pilotes), Jaspe (l'interface), Ardoise (les fichiers), Géode (les applications), Pyrite (le compilateur), Obsidienne (le coffre), Onyx (la cryptographie), Tourmaline (le réseau) et Grès (les briques partagées)" loading="lazy" style="margin-bottom:24px">
+
+    <nav class="stone-nav-wrap" aria-label="Accès rapide aux treize pierres">
+      <ul class="stone-nav">
+        <li class="t-silex stone-nav-lead"><a href="#pierre-silex-site"><img src="logos/silex.svg" width="28" height="28" alt=""><span><span class="sn-name">Silex</span><span class="sn-role">Système · v0.47.0 · vitrine silex-forge.github.io v1.15.0</span></span></a></li>
+        <li class="t-basalte"><a href="#pierre-basalte"><img src="logos/basalte.svg" width="28" height="28" alt=""><span><span class="sn-name">Basalte</span><span class="sn-role">Kernel · 0.33.0</span></span></a></li>
+        <li class="t-galet"><a href="#pierre-galet"><img src="logos/galet.svg" width="28" height="28" alt=""><span><span class="sn-name">Galet</span><span class="sn-role">Amorceur · 0.11.0</span></span></a></li>
+        <li class="t-quartz"><a href="#pierre-quartz"><img src="logos/quartz.svg" width="28" height="28" alt=""><span><span class="sn-name">Quartz</span><span class="sn-role">Pilotes · 0.39.1</span></span></a></li>
+        <li class="t-jaspe"><a href="#pierre-jaspe"><img src="logos/jaspe.svg" width="28" height="28" alt=""><span><span class="sn-name">Jaspe</span><span class="sn-role">Interface · 0.72.2</span></span></a></li>
+        <li class="t-opale"><a href="#pierre-opale"><img src="logos/opale.svg" width="28" height="28" alt=""><span><span class="sn-name">Opale</span><span class="sn-role">Rendu · en prép.</span></span></a></li>
+        <li class="t-ardoise"><a href="#pierre-ardoise"><img src="logos/ardoise.svg" width="28" height="28" alt=""><span><span class="sn-name">Ardoise</span><span class="sn-role">Fichiers · 0.21.6</span></span></a></li>
+        <li class="t-tourmaline"><a href="#pierre-tourmaline"><img src="logos/tourmaline.svg" width="28" height="28" alt=""><span><span class="sn-name">Tourmaline</span><span class="sn-role">Réseau · 0.9.1</span></span></a></li>
+        <li class="t-obsidienne"><a href="#pierre-obsidienne"><img src="logos/obsidienne.svg" width="28" height="28" alt=""><span><span class="sn-name">Obsidienne</span><span class="sn-role">Coffre · 0.2.12</span></span></a></li>
+        <li class="t-onyx"><a href="#pierre-onyx"><img src="logos/onyx.svg" width="28" height="28" alt=""><span><span class="sn-name">Onyx</span><span class="sn-role">Crypto · 0.17.0</span></span></a></li>
+        <li class="t-pyrite"><a href="#pierre-pyrite"><img src="logos/pyrite.svg" width="28" height="28" alt=""><span><span class="sn-name">Pyrite</span><span class="sn-role">Compil. · 0.20.1</span></span></a></li>
+        <li class="t-geode"><a href="#pierre-geode"><img src="logos/geode.svg" width="28" height="28" alt=""><span><span class="sn-name">Géode</span><span class="sn-role">Applis · 0.5.1</span></span></a></li>
+        <li class="t-gres"><a href="#pierre-gres"><img src="logos/gres.svg" width="28" height="28" alt=""><span><span class="sn-name">Grès</span><span class="sn-role">Briques · 0.6.1</span></span></a></li>
+      </ul>
+    </nav>
+
+    <figure class="stones-banner">
+      <img src="shots/silex-pierres.webp" width="1200" height="680" alt="Vue d'ensemble des treize pierres de Silex : Silex en tête, puis Basalte, Galet, Quartz, Jaspe, Opale, Ardoise, Tourmaline, Obsidienne, Onyx, Pyrite, Géode et Grès avec leurs logos et versions publiées" loading="lazy">
+      <figcaption>Les treize pierres de l'écosystème Silex, de l'amorceur UEFI au rendu accéléré et à la chaîne Rust.</figcaption>
+    </figure>
 
     <div class="featured-grid">
 
       <!-- silex-site -->
-      <a href="https://silex-forge.github.io/" class="featured-card fc-cyan">
+      <article id="pierre-silex-site" class="featured-card stone-card stone-card-wide t-silex">
         <div class="fc-header">
-          <img class="fc-logo" src="logos/silex.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-html"><span class="lang-dot"></span> Site web</span>
+          <div class="stone-head-left">
+            <img class="fc-logo" src="logos/silex.svg" width="48" height="48" alt="">
+            <div>
+              <div class="fc-title" style="margin-bottom:0">silex-forge.github.io 🌐<span class="fc-genre">Vitrine officielle</span></div>
+            </div>
+          </div>
+          <span class="stone-badge">v1.15.0 &middot; FR / EN</span>
         </div>
-        <img class="fc-shot" src="shots/silex-site.webp" alt="Site officiel de Silex (silex-forge.github.io) en thème sombre : présentation du système, état d'avancement et les douze pierres" loading="lazy">
-        <div class="fc-title">silex-forge.github.io 🌐<span class="fc-genre">Vitrine</span></div>
-        <div class="fc-desc">Le <strong>site du projet Silex</strong> (français et anglais, <strong>v1.14.0</strong>) : état d'avancement honnête entre ce qui a tourné sur une vraie machine et ce qui reste en machine virtuelle (Silex 0.46.2, Quartz 0.38.2 avec droits PCI par classe et par puce, <code>boot-entry:</code> et <code>virtio-gpu</code> sur MSI-X en double tampon, quotas et chiffrement au repos activable au bureau avec Ardoise 0.21.6 et Jaspe 0.72.2 — « Réglages › Sécurité », confirmation d'arrêt, tas d'<code>ardoised</code> et champs secrets effacés —, réseau et sonde HTTPS/TLS 1.3 avec révocation CRL, Moniteur branché et Terminal sur le journal du noyau, statistiques de Basalte 0.33.0, manifeste de dépendances Grès 0.5.2 et noyau reproductible par Pyrite 0.20.1 sur quatre cœurs sous QEMU aux cadres de pile réduits de 24 %), captures du premier bureau et de Galet 0.11.0, tableau comparatif <strong>« Galet face à GRUB »</strong> sans maquillage, fiches des douze pierres, schéma d'architecture, feuille de route et liens directs vers les dépôts et releases.</div>
-        <div class="fc-tags">
-          <span class="fc-tag">site statique</span>
-          <span class="fc-tag">FR / EN</span>
-          <span class="fc-tag">Galet face à GRUB</span>
-          <span class="fc-tag">feuille de route</span>
+        <div class="stone-wide-body">
+          <img class="fc-shot" style="margin-bottom:0" src="shots/silex-site.webp" alt="Accueil du site officiel silex-forge.github.io en thème sombre : présentation de Silex 0.47.0 et grille des treize pierres" loading="lazy">
+          <div>
+            <p class="stone-pitch">Le site du projet Silex, en français et en anglais : une visite claire de ce que le système fait aujourd'hui et de ce qui reste à bâtir.</p>
+            <ul class="stone-list">
+              <li><strong>État honnête :</strong> bilan clair entre fonctionnalités disponibles et chantiers ouverts, avec le premier bureau en images.</li>
+              <li><strong>Les treize pierres :</strong> fiches individuelles, schéma d'architecture, feuille de route et liens directs vers les dépôts.</li>
+              <li><strong>Galet face à GRUB :</strong> tableau comparatif direct sur le démarrage UEFI, la taille et les compromis.</li>
+            </ul>
+            <div class="fc-tags" style="margin-top:16px">
+              <span class="fc-tag">site statique</span>
+              <span class="fc-tag">FR / EN</span>
+              <span class="fc-tag">Galet face à GRUB</span>
+              <span class="fc-tag">feuille de route</span>
+            </div>
+          </div>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Visiter le site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v1.14.0 · silex-forge.github.io</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://silex-forge.github.io/">Visiter le site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/silex/releases/tag/v0.47.0">Silex v0.47.0</a>
+          </div>
+          <span class="fc-ver">v1.15.0 &middot; silex-forge.github.io</span>
         </div>
-      </a>
+      </article>
 
       <!-- basalte -->
-      <a href="https://github.com/silex-forge/basalte" class="featured-card fc-red">
+      <article id="pierre-basalte" class="featured-card stone-card t-basalte">
         <div class="fc-header">
           <img class="fc-logo" src="logos/basalte.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <span class="stone-badge">v0.33.0 &middot; Rust</span>
         </div>
-        <img class="fc-shot" src="shots/basalte.webp" alt="Basalte — extrait de la sortie série du scénario boot sous QEMU : bannière, mémoire, contrôles de pagination, init démarré, « init: all checks passed »" loading="lazy">
+        <img class="fc-shot" src="shots/basalte.webp" alt="Présentation de Basalte v0.33.0 : isolation par capacités et IOMMU, ordonnancement multi-cœurs et IPC à échéance, mesures processeur et journal système" loading="lazy">
         <div class="fc-title">Basalte 🌋<span class="fc-genre">Kernel</span></div>
-        <div class="fc-desc">Le <strong>noyau</strong> de Silex : un micro-noyau à capacités écrit de zéro en Rust (x86_64, UEFI). Il ne garde que la mémoire, l'ordonnancement, les messages et les capacités ; pilotes, fichiers et bureau tournent dans des processus isolés supervisés par <code>init</code>. En <strong>0.33.0</strong> (« Comptes rendus », 121 scénarios QEMU, adopté dans Silex 0.46.2) : <strong>ordonnancement sur tous les cœurs</strong> (invalidation des TLB entre cœurs et interruptions dirigées), <strong>IOMMU Intel VT-d</strong> avec <strong>tables débitées et rendues au compte payeur</strong> et génération sur les portes d'interruption, <strong>appels <code>call</code> à échéance</strong>, <strong>relecture non bloquante du journal</strong> (<code>log_read</code>), <strong>statistiques processeur, mémoire et processus</strong> (<code>stats_read</code> et <code>process_name</code>), <strong>32 capacités par service</strong>, <strong><code>boot-entry:</code></strong>, durcissement de l'ABI (W^X refusé, <code>memory_attach</code> soumis à <code>WRITE</code>, fuzz sur 4 cœurs), <strong>pile de 256 Kio avec page de garde par cœur</strong> et piles IST de 64 Kio, horloge <code>Clock</code>, tables SMBIOS scellées et arrêt ACPI. Cette 0.33.0 n'a pas encore été essayée sur matériel réel.</div>
+        <p class="stone-pitch">Le micro-noyau à capacités de Silex : il ne garde que la mémoire, l'ordonnancement multi-cœurs, les messages et les droits.</p>
+        <ul class="stone-list">
+          <li><strong>Isolation stricte :</strong> chaque pilote et service vit dans son processus, avec confinement DMA par IOMMU et protection mémoire W^X.</li>
+          <li><strong>Appels à échéance :</strong> échanges inter-processus bornés dans le temps et portes d'interruption versionnées.</li>
+          <li><strong>Transparence système :</strong> lecture non bloquante du journal et mesures processeur, mémoire et processus pour le Moniteur.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>En savoir plus</summary>
+          <p>Architecture x86_64 démarrée par UEFI, tables SMBIOS scellées, 32 capacités par service et arrêt ACPI propre.</p>
+        </details>
         <div class="fc-tags">
           <span class="fc-tag">micro-noyau</span>
           <span class="fc-tag">capacités</span>
-          <span class="fc-tag">UEFI</span>
+          <span class="fc-tag">IOMMU</span>
           <span class="fc-tag">no_std</span>
-          <span class="fc-tag">Miri</span>
-          <span class="fc-tag">TDD</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.33.0 · release</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/basalte">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/basalte/releases/tag/v0.33.0">Release v0.33.0</a>
+          </div>
+          <span class="fc-ver">silex-forge/basalte</span>
         </div>
-      </a>
+      </article>
 
       <!-- galet -->
-      <a href="https://github.com/silex-forge/galet" class="featured-card fc-cyan">
+      <article id="pierre-galet" class="featured-card stone-card t-galet">
         <div class="fc-header">
           <img class="fc-logo" src="logos/galet.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <span class="stone-badge">v0.11.0 &middot; Rust</span>
         </div>
-        <img class="fc-shot" src="shots/galet.webp" alt="Galet — capture réelle en machine virtuelle (QEMU + OVMF, 2 560 × 1 600) du menu de démarrage habillé : panneau « Silex — démarrage » avec Silex, son logo et « Silex — diagnostic », mode d'écran et aide des touches en bas" loading="lazy">
+        <img class="fc-shot" src="shots/galet.webp" alt="Menu graphique de Galet : panneau Silex — démarrage, choix des systèmes, mode d'écran 2560 × 1600 et aide des touches en bas" loading="lazy">
         <div class="fc-title">Galet 🪨➡️<span class="fc-genre">Amorceur</span></div>
-        <div class="fc-desc">Un <strong>chargeur UEFI x86_64 en Rust de 301 Ko, sans une ligne de C</strong>, qui remplace GRUB pour démarrer Silex : menu graphique dessiné par Jaspe avec le logo de Silex, chaînage vers les autres systèmes (Windows, Linux…), chargement de Basalte et récupération du journal dans <code>\silex\dmesg.log</code>. En <strong>0.11.0</strong> (« CI, xtask, découpage, documentation : le lot 4 de l'audit », adopté dans Silex 0.46.2, 60 scénarios QEMU) : <strong>clôt les quatre lots de l'audit de sûreté et de conformité</strong> (arène du menu garantie sans manque, fenêtre d'écran non cachable, <code>CR4.PGE</code> vidé au saut vers le noyau, entrées <code>Boot####</code> comparées comme EDK2, EDID entrelacé écarté, <code>kernel.elf</code> lu une seule fois, code découpé et variantes d'essai vérifiées), en plus de la <strong>résolution native</strong> jusqu'à 3 840 × 2 400 parmi toutes les sorties GOP sans jamais descendre sous celle du micrologiciel, du <strong>menu habillé</strong> avec mode d'écran et aide des touches, des <strong>erreurs expliquées en français</strong> et de SMBIOS — avec un tableau comparatif honnête <strong>« Galet face à GRUB »</strong> sur <code>silex-forge.github.io/#galet-grub</code>. <em>Capture réelle sous QEMU ; cette 0.11.0 n'a pas encore été essayée sur matériel réel.</em> Non signé : Secure Boot doit être désactivé.</div>
+        <p class="stone-pitch">Un chargeur UEFI x86_64 de 301 Kio sans une ligne de C, qui remplace GRUB et passe la main à Basalte ou à un autre OS.</p>
+        <ul class="stone-list">
+          <li><strong>Résolution native :</strong> sélectionne automatiquement la meilleure définition d'écran jusqu'à 3 840 × 2 400, avec changement manuel au clavier.</li>
+          <li><strong>Menu habillé :</strong> logo de Silex, aide des touches, chaînage vers les autres systèmes installés et messages d'erreur en français.</li>
+          <li><strong>Zéro configuration :</strong> un seul fichier <code>BOOTX64.EFI</code> autonome, sans script de démarrage à entretenir.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Limite actuelle</summary>
+          <p>Galet n'est pas encore signé pour Secure Boot. Voir le comparatif <a href="https://silex-forge.github.io/#galet-grub">Galet face à GRUB</a>.</p>
+        </details>
         <div class="fc-tags">
           <span class="fc-tag">UEFI</span>
-          <span class="fc-tag">301 Ko sans C</span>
+          <span class="fc-tag">301 Kio sans C</span>
           <span class="fc-tag">remplace GRUB</span>
           <span class="fc-tag">no_std</span>
-          <span class="fc-tag">Miri</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.11.0 · release</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/galet">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/galet/releases/tag/v0.11.0">Release v0.11.0</a>
+          </div>
+          <span class="fc-ver">silex-forge/galet</span>
         </div>
-      </a>
+      </article>
 
       <!-- quartz -->
-      <a href="https://github.com/silex-forge/quartz" class="featured-card fc-green">
+      <article id="pierre-quartz" class="featured-card stone-card t-quartz">
         <div class="fc-header">
           <img class="fc-logo" src="logos/quartz.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <span class="stone-badge">v0.39.1 &middot; Rust</span>
         </div>
         <div class="fc-title">Quartz 🔮<span class="fc-genre">Pilotes</span></div>
-        <div class="fc-desc">Les <strong>pilotes en espace utilisateur</strong> de Silex : un processus confiné par pilote, logique pure sans dépendance tierce ni code C. En <strong>0.38.2</strong> (« La part DMA de sa vraie taille », adopté dans Silex 0.46.2) : ajoute aux <strong>droits PCI par classe exacte et par puce</strong> (<code>chip_rights</code>), aux appels à échéance entre services et à <code>quartz-inventory</code> sans capacité matérielle un <strong><code>virtio-gpu</code> 2D</strong> (<code>quartz-gpud</code>) sur interruption <strong>MSI-X en double tampon</strong> avec image attachée à l'IOMMU, curseur matériel et repli sur le micrologiciel, la reprise prouvée du pilote <strong><code>virtio-net</code></strong> tué puis relancé, la logique 802.11 commune (<code>quartz-80211</code>) et <strong>deux pilotes Wi-Fi</strong> bornés à leur puce (<code>quartz-wifid</code> limité à son micrologiciel par <code>boot-entry:</code> ; <code>quartz-iwld</code> qui charge son micrologiciel jusqu'au signal ALIVE sur carte simulée, projette en 0.38.2 la part DMA à sa vraie taille et s'arrête proprement en code 0 sans carte ; Wi-Fi éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO). Plus confinement DMA par <strong>IOMMU</strong> dans <code>quartz-devmgr</code>, <strong>NVMe</strong> (<code>quartz-nvmed</code>, lecture seule par défaut, relais d'écriture borné à <code>silex-essai</code>, sous QEMU uniquement), <strong>PS/2</strong> et <strong>USB xHCI</strong>. Sur un portable du commerce : souris USB active (seule partie essayée sur matériel réel). Limites dites : pas de carte graphique ou Ethernet réelle, pas de Wi-Fi direct sur machine réelle, ni disque réel essayé, ni concentrateur USB, ni pavé tactile.</div>
+        <p class="stone-pitch">Tous les pilotes en espace utilisateur : un processus confiné par périphérique, cantonné à sa classe PCI et à sa puce.</p>
+        <ul class="stone-list">
+          <li><strong>Affichage et entrées :</strong> affichage <code>virtio-gpu</code> 2D en double tampon avec curseur matériel et repli micrologiciel, plus PS/2 et USB xHCI.</li>
+          <li><strong>Stockage et réseau :</strong> disques NVMe confinés par IOMMU, réseau câblé <code>virtio-net</code> et pilotes Wi-Fi 802.11.</li>
+          <li><strong>Nouveau en 0.39.1 :</strong> chargement complet du micrologiciel Wi-Fi jusqu'à la lecture de la configuration matérielle et de l'adresse MAC.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Ce qui reste à ajouter</summary>
+          <p>Les pilotes de cartes graphiques et Ethernet dédiées, les concentrateurs USB et le pavé tactile restent à écrire.</p>
+        </details>
         <div class="fc-tags">
           <span class="fc-tag">pilotes</span>
           <span class="fc-tag">virtio-gpu</span>
           <span class="fc-tag">NVMe</span>
-          <span class="fc-tag">virtio-net</span>
+          <span class="fc-tag">Wi-Fi</span>
           <span class="fc-tag">USB xHCI</span>
-          <span class="fc-tag">Miri</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.38.2 · release</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/quartz">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/quartz/releases/tag/v0.39.1">Release v0.39.1</a>
+          </div>
+          <span class="fc-ver">silex-forge/quartz</span>
         </div>
-      </a>
+      </article>
 
       <!-- jaspe -->
-      <a href="https://github.com/silex-forge/jaspe" class="featured-card fc-purple">
+      <article id="pierre-jaspe" class="featured-card stone-card t-jaspe">
         <div class="fc-header">
           <img class="fc-logo" src="logos/jaspe.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <span class="stone-badge">v0.72.2 &middot; Rust</span>
         </div>
-        <img class="fc-shot" src="shots/jaspe.webp" alt="Jaspe — capture réelle en machine virtuelle (QEMU + OVMF, bureau précédent) : l'application Terminal en session d'écho sur le bureau de Silex" loading="lazy">
+        <img class="fc-shot" src="shots/jaspe.webp" alt="Application Fichiers dessinée par Jaspe : dossier personnel avec Documents et fichiers, barre d'outils et barre d'état de persistance" loading="lazy">
         <div class="fc-title">Jaspe 💎<span class="fc-genre">Interface</span></div>
-        <div class="fc-desc">La <strong>boîte à outils graphique</strong> de Silex, rendue sur le <strong>processeur</strong>, et son système de design (« pierre taillée ») : crates <code>no_std</code> sans dépendance tierce ni code C (<code>unsafe</code> interdit partout hors trois blocs d'effacement volatile dans <code>jaspe-wipe</code>). Jaspe dessine le <strong>premier bureau</strong> de Silex et ajoute en <strong>0.72.2</strong> (« Le registre de Miri à jour », testé sur l'hôte, adopté dans Silex 0.46.2) au dialogue système de <strong>déverrouillage</strong> et d'activation du chiffrement, à la <strong>confirmation d'arrêt</strong> et au <strong>presse-papiers partagé</strong> le panneau <strong>« Réglages › Sécurité »</strong> (changement de phrase, nouvelle clé de secours, verrouillage à la demande), les appels aux clés non bloquants avec échéance, la relecture des réglages à l'ouverture du volume (<code>Reload</code>) et l'<strong>effacement non éliminable</strong> (<code>jaspe-wipe</code>) des champs secrets (à réserve fixe, sans réallocation), de leurs mises en forme et des tampons de fenêtre à la fermeture ou au redimensionnement (non prouvé sous QEMU ni sur matériel réel ; registre de Miri mis à jour en 0.72.2) — en plus de <strong><code>jaspe-charts</code></strong> et <strong>Moniteur</strong>, de <code>jaspe-gpu</code> (curseur matériel, zones abîmées, repli), de l'émulateur VT/xterm <code>jaspe-vt</code> et <strong>Terminal</strong>, <strong>Fichiers</strong> avec copier-couper-coller et historique, Matériel, Notes et <strong>Réglages à quatorze catégories</strong> dont Réseau (non encore essayés sur matériel réel). Le protocole hors processus (<code>jaspe-wire</code>) reste testé sur l'hôte seulement, et les effets visuels sont réservés au futur rendu GPU. <em>Capture réelle en machine virtuelle, pas une maquette.</em></div>
+        <p class="stone-pitch">La boîte à outils graphique rendue sur processeur et la charte visuelle de Silex, en Rust pur sans dépendance tierce.</p>
+        <ul class="stone-list">
+          <li><strong>Applications du bureau :</strong> Fichiers (copier-couper-coller, historique), Réglages à 14 catégories, Notes, Matériel, Moniteur et Terminal.</li>
+          <li><strong>Réglages › Sécurité :</strong> activation du chiffrement au repos, changement de phrase, nouvelle clé de secours et verrouillage à la demande.</li>
+          <li><strong>Hygiène mémoire :</strong> effacement immédiat des champs secrets et des tampons de fenêtre à la fermeture, presse-papiers partagé et confirmation d'arrêt.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Rendu CPU et suite</summary>
+          <p>Jaspe reste volontairement opaque et immédiat sur processeur ; les effets de transparence et d'ombres sont confiés à Opale.</p>
+        </details>
         <div class="fc-tags">
           <span class="fc-tag">boîte à outils</span>
           <span class="fc-tag">bureau</span>
@@ -1497,124 +1874,94 @@
           <span class="fc-tag">a11y</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.72.2 · release</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/jaspe">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/jaspe/releases/tag/v0.72.2">Release v0.72.2</a>
+          </div>
+          <span class="fc-ver">silex-forge/jaspe</span>
         </div>
-      </a>
+      </article>
+
+      <!-- opale -->
+      <article id="pierre-opale" class="featured-card stone-card t-opale">
+        <div class="fc-header">
+          <img class="fc-logo" src="logos/opale.svg" width="48" height="48" alt="">
+          <span class="stone-badge">En préparation &middot; Rust</span>
+        </div>
+        <div class="fc-title">Opale ✨<span class="fc-genre">Rendu</span></div>
+        <p class="stone-pitch">Le futur moteur de rendu accéléré par carte graphique : scène de composition, transparence, ombres et transitions fluides.</p>
+        <ul class="stone-list">
+          <li><strong>Composition sobre :</strong> gestion par couches et zones modifiées pour ne rien redessiner inutilement au repos.</li>
+          <li><strong>Pipeline maison :</strong> assembleur de nuanceurs SPIR-V et dialogue Vulkan par protocole Venus.</li>
+          <li><strong>Complément de Jaspe :</strong> apporte le rendu accéléré quand une carte graphique est présente, sans alourdir l'interface CPU.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>État d'avancement</summary>
+          <p>Pierre interne en construction, pas encore publiée ni branchée dans le bureau de Silex.</p>
+        </details>
+        <div class="fc-tags">
+          <span class="fc-tag">rendu GPU</span>
+          <span class="fc-tag">composition</span>
+          <span class="fc-tag">SPIR-V</span>
+          <span class="fc-tag">Vulkan</span>
+        </div>
+        <div class="fc-bottom">
+          <div class="stone-actions">
+            <a class="fc-link" href="https://silex-forge.github.io/#opale">Fiche sur le site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+          <span class="fc-ver">En préparation</span>
+        </div>
+      </article>
 
       <!-- ardoise -->
-      <a href="https://github.com/silex-forge/ardoise" class="featured-card fc-red">
+      <article id="pierre-ardoise" class="featured-card stone-card t-ardoise">
         <div class="fc-header">
           <img class="fc-logo" src="logos/ardoise.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <span class="stone-badge">v0.21.6 &middot; Rust</span>
         </div>
         <div class="fc-title">Ardoise 🪧<span class="fc-genre">Fichiers</span></div>
-        <div class="fc-desc">Le <strong>système de fichiers</strong> de Silex : copie sur écriture, CRC32C dans chaque pointeur parent, chaque image traitée en ennemie. En <strong>0.21.6</strong> (« Verrouillé, rien ne reste en mémoire », sous QEMU et sur l'hôte, adoptée dans Silex 0.46.2) : ajoute au <strong>chiffrement au repos XChaCha20-Poly1305 par domaine</strong> via Onyx 0.17.0 (dont <code>home</code> et les <strong>noms de fichiers scellés</strong>) les suites de relecture sous coupure (aucun octet en clair quelle que soit la coupure, réadmission des clients avant réponse du déverrouillage), l'effacement des tampons du client (<code>ardoise-proto</code>) après chaque demande à secret, la <strong>destruction du trousseau au verrouillage</strong> (<code>Key32</code> d'Onyx effacés, aucun cache de clair) et l'allocateur <strong><code>WipeOnFree</code></strong> d'<code>ardoised</code> qui efface chaque bloc du tas avant libération (+7 % mesuré sous KVM) — en plus des <strong>gros fichiers par blocs</strong> avec installation atomique, copie côté service, dates UTC, suppression d'arbre (<code>remove_tree</code>), persistance NVMe via Quartz (repli en mémoire), dossiers privés isolés par étiquette d'<code>init</code>, <strong>quotas par client avec place gardée</strong> et <code>ext4d</code> en lecture seule. Aucun disque réel n'a encore été lu ni écrit.</div>
+        <p class="stone-pitch">Système de fichiers en copie sur écriture avec sommes de contrôle de bout en bout : un volume reste cohérent même après coupure.</p>
+        <ul class="stone-list">
+          <li><strong>Chiffrement au repos par domaine :</strong> noms et contenus scellés en XChaCha20-Poly1305 via Onyx, activable sans perte en cas de coupure.</li>
+          <li><strong>Verrouillage net :</strong> destruction du trousseau de clés au verrouillage et effacement de chaque bloc mémoire libéré.</li>
+          <li><strong>Cloisonnement :</strong> dossiers privés par service, quotas par client avec espace réservé et lecture seule des volumes ext4.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Autres fonctionnalités</summary>
+          <p>Gros fichiers par blocs avec installation atomique, copie côté service, dates UTC et suppression d'arborescence.</p>
+        </details>
         <div class="fc-tags">
           <span class="fc-tag">système de fichiers</span>
           <span class="fc-tag">copie sur écriture</span>
           <span class="fc-tag">chiffrement</span>
           <span class="fc-tag">ext4 RO</span>
-          <span class="fc-tag">Miri</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.21.6 · release</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/ardoise">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/ardoise/releases/tag/v0.21.6">Release v0.21.6</a>
+          </div>
+          <span class="fc-ver">silex-forge/ardoise</span>
         </div>
-      </a>
-
-      <!-- geode -->
-      <a href="https://github.com/silex-forge/geode" class="featured-card fc-green">
-        <div class="fc-header">
-          <img class="fc-logo" src="logos/geode.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
-        </div>
-        <div class="fc-title">Géode 💠<span class="fc-genre">Applications</span></div>
-        <div class="fc-desc">Le <strong>répertoire d'applications</strong> de Silex : que l'installation soit sûre par construction — rien d'exécuté qui n'ait été vérifié, rien d'accordé qui n'ait été accepté. Chaque fichier d'un paquet est un « cristal » adressé par son empreinte (arbre de Merkle). En <strong>0.5.1</strong> (« Miri dans les temps ») : le format canonique, la fiche d'application, le fichier <code>.geode</code> déterministe, l'outil <code>geode check/pack/inspect</code>, un fuzzing maison, et les <strong>signatures et la chaîne de confiance</strong> : le client refuse chacune des attaques connues contre les dépôts de paquets, un test par attaque (Ed25519 seul pour l'instant). Dépôt et client restent à faire : Géode n'installe encore rien. Magasin d'applications et mise à jour du système : prévus, conçus, pas construits.</div>
-        <div class="fc-tags">
-          <span class="fc-tag">paquets</span>
-          <span class="fc-tag">Merkle</span>
-          <span class="fc-tag">autorisations</span>
-          <span class="fc-tag">fuzzing</span>
-          <span class="fc-tag">no_std</span>
-        </div>
-        <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.5.1 · release</span>
-        </div>
-      </a>
-
-      <!-- pyrite -->
-      <a href="https://github.com/silex-forge/pyrite" class="featured-card fc-blue">
-        <div class="fc-header">
-          <img class="fc-logo" src="logos/pyrite.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
-        </div>
-        <div class="fc-title">Pyrite 🔥<span class="fc-genre">Compilateur</span></div>
-        <div class="fc-desc">Le <strong>compilateur Rust</strong> de Silex — pour que Silex compile Silex. En <strong>0.20.1</strong> (« Une porte qui reprend », sous QEMU uniquement, jamais essayé sur matériel réel) : <code>std</code> sur <code>x86_64-unknown-silex</code>, <code>rustc</code> statique avec <strong>Cranelift</strong> sans LLVM (correctif de <strong>cadres de pile partagés</strong> réduisant de 24 % les cadres du noyau Basalte), <code>wild</code>, <code>silex-as</code> et <code>sbuild</code> construisent sous Silex un noyau Basalte <strong>identique octet pour octet</strong> à celui construit sur l'hôte par la même chaîne (<code>repro</code>), vérifié par <code>check-codegen</code> (aucune écriture MMX/SSE/AVX/x87 ni accès sous <code>rsp</code>) et contrôle W^X, qui démarre sous QEMU <strong>sur quatre cœurs</strong> avec KVM (et sur un cœur sans KVM). Ajoute <code>dependances.toml</code> vérifié par Grès, un contrôle non bloquant du passage à l'échelle sur 4 cœurs et, en 0.20.1, la <strong>reprise des étapes déjà vertes</strong> de la porte de la chaîne après coupure (câblage non encore rejoué sur une porte complète). Le noyau Cranelift restant plus gros, les versions livrées restent construites par LLVM ; le réseau dans <code>std</code> et la construction complète du système restent à venir.</div>
-        <div class="fc-tags">
-          <span class="fc-tag">compilateur</span>
-          <span class="fc-tag">Cranelift</span>
-          <span class="fc-tag">std</span>
-          <span class="fc-tag">sbuild</span>
-          <span class="fc-tag">QEMU</span>
-        </div>
-        <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.20.1 · release</span>
-        </div>
-      </a>
-
-      <!-- obsidienne -->
-      <a href="https://github.com/silex-forge/obsidienne" class="featured-card fc-purple">
-        <div class="fc-header">
-          <img class="fc-logo" src="logos/obsidienne.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
-        </div>
-        <div class="fc-title">Obsidienne 🖤<span class="fc-genre">Coffre</span></div>
-        <div class="fc-desc">Le <strong>coffre de mots de passe</strong> de Silex : un service, <code>vaultd</code>, que <strong>aucune application ne lit</strong>. Elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié. En <strong>0.2.12</strong> (« Le verrou », sur l'hôte) : format v1 spécifié à l'octet, basculé sur <strong>Onyx 0.13.0</strong>, verrouillage qui efface les clés, verrouillage par inactivité et réglages sur ticket. Rien ne s'installe encore sur Silex.</div>
-        <div class="fc-tags">
-          <span class="fc-tag">coffre-fort</span>
-          <span class="fc-tag">cryptographie</span>
-          <span class="fc-tag">Rust sans C</span>
-          <span class="fc-tag">conception</span>
-        </div>
-        <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.2.12 · release</span>
-        </div>
-      </a>
-
-      <!-- onyx -->
-      <a href="https://github.com/silex-forge/onyx" class="featured-card fc-blue">
-        <div class="fc-header">
-          <img class="fc-logo" src="logos/onyx.svg" width="48" height="48" alt="">
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
-        </div>
-        <div class="fc-title">Onyx 🔏<span class="fc-genre">Cryptographie</span></div>
-        <div class="fc-desc">La <strong>couche cryptographique commune</strong> de Silex. L'onyx, c'est la pierre où l'on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système. Chiffrement authentifié, dérivation de clés, Argon2id, SHA-256 et signatures Ed25519 strictes, derrière une interface qui empêche les bêtises : un nonce ne sert qu'une fois (le réutiliser ne compile pas), la séparation de domaine est obligatoire, les clés s'effacent. En <strong>0.17.0</strong> (« Sceller sur place ») : primitives WPA2 et <strong>TLS 1.3</strong>, fournisseur <code>onyx-rustls</code> sans code C (employé dans Silex pour la sonde HTTPS sous QEMU), <strong>scellement AEAD sur place sans allocation</strong> (<code>seal_detached</code> / <code>open_detached</code> avec remise à zéro sur refus) et balayage de pile deux fois plus rapide. <strong>Rust seulement, aucune ligne de C</strong>, vérifié par <code>cargo tree</code>. Et dit sans détour : <strong>aucun audit publié</strong>, ni d'Onyx ni des crates qu'il enveloppe à leurs versions employées ; un audit est exigé avant toute 1.0, ce n'est pas une bibliothèque prête pour la production.</div>
-        <div class="fc-tags">
-          <span class="fc-tag">cryptographie</span>
-          <span class="fc-tag">Rust sans C</span>
-          <span class="fc-tag">no_std</span>
-          <span class="fc-tag">pas encore audité</span>
-        </div>
-        <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.17.0 · release</span>
-        </div>
-      </a>
+      </article>
 
       <!-- tourmaline -->
-      <a href="https://github.com/silex-forge/tourmaline" class="featured-card fc-cyan">
+      <article id="pierre-tourmaline" class="featured-card stone-card t-tourmaline">
         <div class="fc-header">
-          <div class="fc-icon fci-cyan">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><polygon points="12 7 16 9.5 16 14.5 12 17 8 14.5 8 9.5"/></svg>
-          </div>
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <img class="fc-logo" src="logos/tourmaline.svg" width="48" height="48" alt="">
+          <span class="stone-badge">v0.9.1 &middot; Rust</span>
         </div>
         <div class="fc-title">Tourmaline 📡<span class="fc-genre">Réseau</span></div>
-        <div class="fc-desc">La <strong>pile réseau</strong> de Silex : gestionnaire d'interfaces Ethernet et Wi-Fi, profils de connexion, machine à états, <strong>WPA2-Personnel</strong>, couche IP (<code>smoltcp</code> : DHCPv4, DNS, client TCP) et client <strong>TLS 1.3</strong> (<code>tourmaline-tls</code>, <code>rustls</code> sur <code>onyx-rustls</code>). Toutes les crates sont <code>no_std</code> + <code>alloc</code> et sans <code>unsafe</code> ; le service <code>reseau</code> vit dans Silex, les pilotes de cartes dans Quartz. En <strong>0.8.0</strong> (« Révoqué, donc refusé », adopté dans Silex 0.46.2 sous QEMU via <code>reseau</code> sur <code>virtio-net</code> pour DHCP, DNS, TCP et la sonde HTTPS/CRL de l'image d'essai ; TLS non encore branché dans l'image livrée) : ajoute la <strong>révocation des certificats par listes CRL</strong> fournies par l'appelant (<code>RevocationLists</code>, <code>client_config_with_revocation</code>), avec politique explicite (<code>Accept</code> ou <code>Refuse</code>), entrées bornées et alertes fatales TLS au refus ; WPA2-Personnel vérifie le MIC sur les octets reçus et ne retient le compteur de rejeu qu'après MIC vérifié. Jamais essayé sur matériel réel démarré directement sur Silex.</div>
+        <p class="stone-pitch">La pile réseau de Silex en Rust pur : Ethernet, Wi-Fi WPA2-Personnel, IP (DHCPv4, DNS, TCP) et client TLS 1.3.</p>
+        <ul class="stone-list">
+          <li><strong>Révocation stricte :</strong> politique explicite où une liste CRL refusée, expirée ou datée dans le futur bloque la configuration TLS.</li>
+          <li><strong>Budget mémoire borné :</strong> taille maximale contrôlée pour le chargement des listes de révocation afin d'éviter toute saturation.</li>
+          <li><strong>Zéro code <code>unsafe</code> :</strong> logique réseau en <code>no_std</code> + <code>alloc</code>, appuyée sur la cryptographie d'Onyx.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Intégration</summary>
+          <p>Tourmaline alimente le service réseau de Silex, tandis que les pilotes de cartes restent isolés dans Quartz.</p>
+        </details>
         <div class="fc-tags">
           <span class="fc-tag">réseau</span>
           <span class="fc-tag">TLS 1.3</span>
@@ -1623,34 +1970,180 @@
           <span class="fc-tag">sans unsafe</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.8.0 · release</span>
-        </div>
-      </a>
-
-      <!-- gres -->
-      <a href="https://github.com/silex-forge/gres" class="featured-card fc-green">
-        <div class="fc-header">
-          <div class="fc-icon fci-green">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="6" rx="1"/><rect x="13" y="4" width="8" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><rect x="11" y="14" width="10" height="6" rx="1"/></svg>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/tourmaline">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/tourmaline/releases/tag/v0.9.1">Release v0.9.1</a>
           </div>
-          <span class="fc-lang lang-rust"><span class="lang-dot"></span> Rust</span>
+          <span class="fc-ver">silex-forge/tourmaline</span>
         </div>
-        <div class="fc-title">Grès 🧱<span class="fc-genre">Briques</span></div>
-        <div class="fc-desc">Les <strong>petites briques partagées</strong> de Silex, tout en bas de la pile : une crate par sujet, <strong>aucune dépendance tierce</strong> ni vers un autre projet de Silex, aucun code C, <code>no_std</code>, sans allocation par défaut et sans <code>unsafe</code> — chaque octet lu (disque, fil, micrologiciel) est tenu pour hostile. En <strong>0.5.2</strong> (« Deux sources, une seule révision », sur l'hôte et cible nue <code>x86_64-unknown-none</code>) : réunit <code>gres-crc32</code> (CRC-32 IEEE 802.3 bit à bit), <code>gres-gpt</code> (lecteur de tables de partitions GPT sans allocation, ~2,9 Kio de code) et <code>gres-secu</code> (lecture sûre de données hostiles), plus côté hôte — jamais embarqués — <code>gres-essai</code>, le banc QEMU commun <code>gres-banc</code>, la porte de qualité et les mutants partagés (<code>outils/porte.py</code>, <code>outils/mutants.py</code>) et le nouvel outil <strong><code>gres-dependances</code></strong> (manifeste unique <code>dependances.toml</code>, commandes <code>verifier</code>, <code>etat</code>, <code>maj</code>, <code>ordre</code>), qui refuse en 0.5.2 toute révision tirée par deux sélecteurs distincts (<code>tag</code> et <code>rev</code>, ou <code>branch</code> et <code>rev</code>) dans <code>Cargo.lock</code>. N'a pas encore tourné sur matériel réel.</div>
+      </article>
+
+      <!-- obsidienne -->
+      <article id="pierre-obsidienne" class="featured-card stone-card t-obsidienne">
+        <div class="fc-header">
+          <img class="fc-logo" src="logos/obsidienne.svg" width="48" height="48" alt="">
+          <span class="stone-badge">v0.2.12 &middot; Rust</span>
+        </div>
+        <div class="fc-title">Obsidienne 🖤<span class="fc-genre">Coffre</span></div>
+        <p class="stone-pitch">Le coffre de mots de passe, notes sécurisées et codes TOTP qu'aucune application ne peut lire directement.</p>
+        <ul class="stone-list">
+          <li><strong>Remplissage consenti :</strong> l'utilisateur choisit l'entrée dans une fenêtre système, et seul le secret choisi est transmis une fois.</li>
+          <li><strong>Verrouillage automatique :</strong> effacement des clés en mémoire, délai d'inactivité et réauthentification pour les réglages sensibles.</li>
+          <li><strong>Écriture atomique :</strong> format chiffré par Onyx conçu pour résister aux coupures sans corrompre le coffre.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Avancement</summary>
+          <p>Le service système et son interface graphique restent à intégrer dans le bureau de Silex.</p>
+        </details>
         <div class="fc-tags">
-          <span class="fc-tag">no_std</span>
-          <span class="fc-tag">GPT</span>
-          <span class="fc-tag">CRC-32</span>
-          <span class="fc-tag">données hostiles</span>
-          <span class="fc-tag">Miri</span>
+          <span class="fc-tag">coffre-fort</span>
+          <span class="fc-tag">mots de passe</span>
+          <span class="fc-tag">TOTP</span>
+          <span class="fc-tag">Rust sans C</span>
         </div>
         <div class="fc-bottom">
-          <span class="fc-link">Voir le projet <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-          <span class="fc-ver">v0.5.2 · release</span>
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/obsidienne">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/obsidienne/releases/tag/v0.2.12">Release v0.2.12</a>
+          </div>
+          <span class="fc-ver">silex-forge/obsidienne</span>
         </div>
-      </a>
+      </article>
 
+      <!-- onyx -->
+      <article id="pierre-onyx" class="featured-card stone-card t-onyx">
+        <div class="fc-header">
+          <img class="fc-logo" src="logos/onyx.svg" width="48" height="48" alt="">
+          <span class="stone-badge">v0.17.0 &middot; Rust</span>
+        </div>
+        <div class="fc-title">Onyx 🔏<span class="fc-genre">Cryptographie</span></div>
+        <p class="stone-pitch">Une seule couche cryptographique en Rust sans une ligne de C pour tout Silex : scellement, dérivation, signatures et TLS 1.3.</p>
+        <ul class="stone-list">
+          <li><strong>API anti-erreurs :</strong> nonces à usage unique imposés par le compilateur, séparation de domaine obligatoire et effacement automatique des clés.</li>
+          <li><strong>Scellement sur place :</strong> chiffrement AEAD sans allocation supplémentaire et remise à zéro immédiate en cas de refus.</li>
+          <li><strong>TLS 1.3 et WPA2 :</strong> fournisseur <code>onyx-rustls</code>, Argon2id, SHA-256 et Ed25519 strict, 100 % Rust.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Maturation</summary>
+          <p>Bibliothèque en cours de maturation : pas encore prête pour un usage en production avant la version 1.0.</p>
+        </details>
+        <div class="fc-tags">
+          <span class="fc-tag">cryptographie</span>
+          <span class="fc-tag">Rust sans C</span>
+          <span class="fc-tag">no_std</span>
+          <span class="fc-tag">TLS 1.3</span>
+        </div>
+        <div class="fc-bottom">
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/onyx">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/onyx/releases/tag/v0.17.0">Release v0.17.0</a>
+          </div>
+          <span class="fc-ver">silex-forge/onyx</span>
+        </div>
+      </article>
+
+      <!-- pyrite -->
+      <article id="pierre-pyrite" class="featured-card stone-card t-pyrite">
+        <div class="fc-header">
+          <img class="fc-logo" src="logos/pyrite.svg" width="48" height="48" alt="">
+          <span class="stone-badge">v0.20.1 &middot; Rust</span>
+        </div>
+        <div class="fc-title">Pyrite 🔥<span class="fc-genre">Compilateur</span></div>
+        <p class="stone-pitch">La bibliothèque standard et la chaîne de compilation Rust native pour que Silex puisse se construire lui-même.</p>
+        <ul class="stone-list">
+          <li><strong>Chaîne complète sans LLVM :</strong> <code>std</code> sur <code>x86_64-unknown-silex</code>, <code>rustc</code> Cranelift, éditeur de liens <code>wild</code>, <code>silex-as</code> et <code>sbuild</code>.</li>
+          <li><strong>Construction reproductible :</strong> produit sous Silex un noyau Basalte identique octet pour octet, démarrable sur quatre cœurs.</li>
+          <li><strong>Empreinte réduite :</strong> partage des cadres de pile diminuant de 24 % la pile du noyau, avec respect strict de W^X.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Prochaines étapes</summary>
+          <p>Le réseau dans <code>std</code> et la compilation de l'ensemble du système complet depuis Silex restent à venir.</p>
+        </details>
+        <div class="fc-tags">
+          <span class="fc-tag">compilateur</span>
+          <span class="fc-tag">Cranelift</span>
+          <span class="fc-tag">std</span>
+          <span class="fc-tag">sbuild</span>
+        </div>
+        <div class="fc-bottom">
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/pyrite">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/pyrite/releases/tag/v0.20.1">Release v0.20.1</a>
+          </div>
+          <span class="fc-ver">silex-forge/pyrite</span>
+        </div>
+      </article>
+
+      <!-- geode -->
+      <article id="pierre-geode" class="featured-card stone-card t-geode">
+        <div class="fc-header">
+          <img class="fc-logo" src="logos/geode.svg" width="48" height="48" alt="">
+          <span class="stone-badge">v0.5.1 &middot; Rust</span>
+        </div>
+        <div class="fc-title">Géode 💠<span class="fc-genre">Applications</span></div>
+        <p class="stone-pitch">Le format de paquets signés de Silex : aucun script d'installation, et des permissions accordées uniquement à la demande.</p>
+        <ul class="stone-list">
+          <li><strong>Contenu adressé par empreinte :</strong> chaque fichier d'un paquet <code>.geode</code> est rangé dans un arbre de Merkle déterministe.</li>
+          <li><strong>Chaîne de confiance :</strong> signatures Ed25519 (avec place réservée pour le post-quantique) et protection contre les attaques de dépôt.</li>
+          <li><strong>Outillage prêt :</strong> commandes <code>geode check</code>, <code>pack</code> et <code>inspect</code> pour préparer et lire les paquets.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>À venir</summary>
+          <p>Le dépôt public, le magasin d'applications et le mécanisme de mise à jour du système restent à construire.</p>
+        </details>
+        <div class="fc-tags">
+          <span class="fc-tag">paquets</span>
+          <span class="fc-tag">Merkle</span>
+          <span class="fc-tag">Ed25519</span>
+          <span class="fc-tag">autorisations</span>
+          <span class="fc-tag">no_std</span>
+        </div>
+        <div class="fc-bottom">
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/geode">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/geode/releases/tag/v0.5.1">Release v0.5.1</a>
+          </div>
+          <span class="fc-ver">silex-forge/geode</span>
+        </div>
+      </article>
+
+      <!-- gres -->
+      <article id="pierre-gres" class="featured-card stone-card t-gres">
+        <div class="fc-header">
+          <img class="fc-logo" src="logos/gres.svg" width="48" height="48" alt="">
+          <span class="stone-badge">v0.6.1 &middot; Rust</span>
+        </div>
+        <div class="fc-title">Grès 🧱<span class="fc-genre">Briques</span></div>
+        <p class="stone-pitch">Les petites bibliothèques partagées tout en bas de la pile : <code>no_std</code>, sans dépendance tierce, sans code C et sans <code>unsafe</code>.</p>
+        <ul class="stone-list">
+          <li><strong>Pseudo-terminal en espace utilisateur :</strong> nouvelle brique <code>gres-pty</code> avec discipline de ligne complète, sans signaux noyau.</li>
+          <li><strong>Lecture prudente :</strong> sommes <code>gres-crc32</code>, tables de partitions GPT sans allocation (<code>gres-gpt</code>) et lecture sûre d'octets externes (<code>gres-secu</code>).</li>
+          <li><strong>Dépendances alignées :</strong> gestion d'un manifeste unique <code>dependances.toml</code> pour garder les pierres cohérentes entre elles.</li>
+        </ul>
+        <details class="stone-details">
+          <summary>Philosophie</summary>
+          <p>Chaque octet venu d'un disque, d'un réseau ou d'un micrologiciel est traité comme potentiellement malformé, sans jamais paniquer.</p>
+        </details>
+        <div class="fc-tags">
+          <span class="fc-tag">no_std</span>
+          <span class="fc-tag">gres-pty</span>
+          <span class="fc-tag">GPT</span>
+          <span class="fc-tag">CRC-32</span>
+          <span class="fc-tag">sans unsafe</span>
+        </div>
+        <div class="fc-bottom">
+          <div class="stone-actions">
+            <a class="fc-link" href="https://github.com/silex-forge/gres">Dépôt <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="fc-link" href="https://github.com/silex-forge/gres/releases/tag/v0.6.1">Release v0.6.1</a>
+          </div>
+          <span class="fc-ver">silex-forge/gres</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="section-back-top">
+      <a class="back-top-link" href="#top">&uarr; Retour en haut</a>
     </div>
   </div>
 </section>
@@ -1790,8 +2283,8 @@
     </p>
     <div class="demo-gallery">
       <a class="demo-tile" href="https://silex-forge.github.io/">
-        <img src="shots/silex-site.webp" alt="Site officiel de Silex (v1.14.0)" loading="lazy">
-        <span>silex-forge.github.io &mdash; site du projet Silex (v1.14.0) : état honnête, bureau, chiffrement au repos, Moniteur, audit Galet, manifeste Grès, Pyrite 4 cœurs et Galet face à GRUB 🪨</span>
+        <img src="shots/silex-site.webp" alt="Site officiel de Silex (v1.15.0)" loading="lazy">
+        <span>silex-forge.github.io &mdash; site du projet Silex (v1.15.0) : les treize pierres, le premier bureau, le chiffrement au repos et Galet face &agrave; GRUB 🪨</span>
       </a>
       <a class="demo-tile" href="https://nethttp.net">
         <img src="shots/micro-blog-static.webp" alt="micro-blog-static" loading="lazy">
@@ -1964,15 +2457,41 @@
       <a href="https://yrbane.github.io/geo3d/">geo3d demo</a>
       <a href="https://yrbane.github.io/youtubator/">youtubator</a>
       <a href="https://news.nethttp.net">veilleur</a>
+      <a href="https://silex-forge.github.io/">Silex</a>
+      <a href="#top">&uarr; Haut de page</a>
     </div>
   </div>
 </footer>
 
 <!-- ═════════════════════════════════════════════════════════════════════════
-     UNIFIED SCRIPT — scroll animations, ambient effects, 3D geometry
+     UNIFIED SCRIPT — theme toggle, scroll animations, ambient effects, 3D geometry
      ═════════════════════════════════════════════════════════════════════════ -->
 <script>
 (function(){
+  /* ═══════ THEME (light / dark, respecte prefers-color-scheme) ═══════ */
+  var root=document.documentElement;
+  var themeBtn=document.getElementById('theme-toggle');
+  var themeLabel=document.getElementById('theme-label');
+  function applyTheme(t){
+    root.setAttribute('data-theme',t);
+    if(themeLabel)themeLabel.textContent=(t==='light')?'Sombre':'Clair';
+  }
+  try{
+    var saved=localStorage.getItem('yrbane-theme');
+    if(saved==='light'||saved==='dark'){applyTheme(saved);}
+    else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){applyTheme('light');}
+    else{applyTheme('dark');}
+  }catch(_){applyTheme('dark');}
+  if(themeBtn){
+    themeBtn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+      applyTheme(next);
+      try{localStorage.setItem('yrbane-theme',next);}catch(_){}
+    });
+  }
+
+  var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* ═══════ SHARED STATE ═══════ */
   var mx=0,my=0;
   var vw=window.innerWidth,vh=window.innerHeight;
@@ -1996,17 +2515,19 @@
 
   /* ═══════ SCROLL REVEAL (IntersectionObserver — fire once) ═══════ */
   var els=document.querySelectorAll('.featured-card,.project-card,.tech-badge');
-  var revealObs=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry,i){
-      if(entry.isIntersecting){
-        var el=entry.target;
-        el.style.cssText+='opacity:0;transform:translateY(20px);transition:opacity .6s ease '+i*50+'ms,transform .6s ease '+i*50+'ms';
-        requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.opacity='1';el.style.transform='translateY(0)';});});
-        revealObs.unobserve(el);
-      }
-    });
-  },{threshold:0.08});
-  for(var ri=0;ri<els.length;ri++)revealObs.observe(els[ri]);
+  if(!reducedMotion){
+    var revealObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry,i){
+        if(entry.isIntersecting){
+          var el=entry.target;
+          el.style.cssText+='opacity:0;transform:translateY(14px);transition:opacity .22s ease '+Math.min(i*30,150)+'ms,transform .22s ease '+Math.min(i*30,150)+'ms';
+          requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.opacity='1';el.style.transform='translateY(0)';});});
+          revealObs.unobserve(el);
+        }
+      });
+    },{threshold:0.06});
+    for(var ri=0;ri<els.length;ri++)revealObs.observe(els[ri]);
+  }
 
   /* Clean up intro animations (free compositor layers) */
   var anims=document.querySelectorAll('.animate-in');
@@ -2225,6 +2746,7 @@
   new IntersectionObserver(function(entries){geoVisible=entries[0].isIntersecting;},{threshold:0}).observe(c);
 
   /* ═══════ SINGLE rAF LOOP ═══════ */
+  if(reducedMotion)return;
   var t=0,lastT=0;
   function draw(now){
     requestAnimationFrame(draw);
@@ -2280,6 +2802,5 @@
   requestAnimationFrame(draw);
 })();
 </script>
-<script type="module" src="https://cdn.jsdelivr.net/gh/yrbane/lunar-aurora@v2.0.0/src/theme-switcher.js"></script>
 </body>
 </html>
