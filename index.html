@@ -1788,7 +1788,7 @@
               <span class="card-genre">Syst&egrave;me d'exploitation</span>
             </div>
           </div>
-          <span class="pill stone-pill">v0.48.0 · Rust</span>
+          <span class="pill stone-pill">v0.48.3 · Rust</span>
         </div>
         <p class="card-pitch">Un syst&egrave;me d'exploitation &eacute;crit de z&eacute;ro en Rust, autour d'un micro-noyau &agrave; capacit&eacute;s et d'un d&eacute;marrage UEFI.</p>
         <div class="card-wide-grid">
@@ -1797,22 +1797,22 @@
             <details class="card-more" open>
               <summary class="card-more-summary">Points cl&eacute;s</summary>
               <ul class="card-list">
-              <li><strong>Premier bureau int&eacute;gr&eacute; :</strong> Fichiers persistants, R&eacute;glages (14 cat&eacute;gories), Notes, Mat&eacute;riel, Moniteur et Terminal.</li>
-              <li><strong>Chiffrement au repos :</strong> Phrase secr&egrave;te, cl&eacute; de secours, d&eacute;lai croissant apr&egrave;s erreur et effacement au verrouillage.</li>
-              <li><strong>R&eacute;seau et micrologiciels sobres :</strong> Ethernet, Wi-Fi WPA2 et TLS 1.3 &agrave; r&eacute;vocation stricte ; micrologiciels Wi-Fi hors cl&eacute; publi&eacute;e, sur option explicite avec licence.</li>
-              <li><strong>Isolation par capacit&eacute;s :</strong> Chaque pilote et service vit dans son processus avec ses propres droits.</li>
+              <li><strong>Premier bureau int&eacute;gr&eacute; :</strong> Fichiers persistants, R&eacute;glages (14 cat&eacute;gories), Notes, Mat&eacute;riel, Moniteur sans faux z&eacute;ros et Journal du syst&egrave;me.</li>
+              <li><strong>Chiffrement au repos :</strong> Dossiers priv&eacute;s li&eacute;s &agrave; leur client, phrase secr&egrave;te, cl&eacute; de secours, d&eacute;lai croissant apr&egrave;s erreur et effacement au verrouillage.</li>
+              <li><strong>R&eacute;seau discret et sobre :</strong> Ethernet, Wi-Fi WPA2 contre le d&eacute;classement, silence aux sondes sur portes ferm&eacute;es et TLS 1.3 &agrave; r&eacute;vocation stricte.</li>
+              <li><strong>Isolation par capacit&eacute;s :</strong> Chaque pilote et service vit dans son processus avec ses propres droits et ses tables de pages r&eacute;serv&eacute;es.</li>
             </ul>
             </details>
             <details class="card-details">
               <summary>Ce qui reste &agrave; construire</summary>
-              <p>Le Terminal affiche le journal du noyau en lecture seule, et les applications partagent encore un processus. Aucun installeur n'est publi&eacute; et Secure Boot reste &agrave; signer.</p>
+              <p>Le Journal du syst&egrave;me reste en lecture seule, et les applications partagent encore un processus. Aucun installeur n'est publi&eacute; et Secure Boot reste &agrave; signer.</p>
             </details>
           </div>
         </div>
         <div class="card-actions">
           <a class="btn btn-primary" href="https://silex-forge.github.io/">Site officiel <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           <a class="btn" href="https://github.com/silex-forge/silex">D&eacute;p&ocirc;t</a>
-          <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.48.0">Release v0.48.0</a>
+          <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.48.3">Release v0.48.3</a>
         </div>
       </article>
 
@@ -1822,32 +1822,32 @@
           <span class="orrery-ring orrery-ring-1" aria-hidden="true"></span>
           <span class="orrery-ring orrery-ring-2" aria-hidden="true"></span>
           <span class="orrery-ring orrery-ring-3" aria-hidden="true"></span>
-          <a class="orrery-core t-silex" href="#pierre-silex" title="Silex — Syst&egrave;me d'exploitation v0.48.0">
+          <a class="orrery-core t-silex" href="#pierre-silex" title="Silex — Syst&egrave;me d'exploitation v0.48.3">
             <img src="logos/silex.svg" width="44" height="44" alt="Silex">
           </a>
 
           <!-- Orbite int&eacute;rieure : noyau, amorceur, pilotes, interface -->
           <div class="orrery-track" style="--dur:34s">
             <div class="orrery-sat t-basalte" style="--ang:0deg;--rad:21cqw">
-              <a class="orrery-sat-badge" href="#pierre-basalte" title="Basalte — Kernel v0.34.0">
+              <a class="orrery-sat-badge" href="#pierre-basalte" title="Basalte — Noyau v0.35.0">
                 <span class="orrery-sat-icon"><img src="logos/basalte.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Basalte</span>
               </a>
             </div>
             <div class="orrery-sat t-galet" style="--ang:90deg;--rad:21cqw">
-              <a class="orrery-sat-badge" href="#pierre-galet" title="Galet — Amorceur v0.11.0">
+              <a class="orrery-sat-badge" href="#pierre-galet" title="Galet — Amorceur v0.11.1">
                 <span class="orrery-sat-icon"><img src="logos/galet.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Galet</span>
               </a>
             </div>
             <div class="orrery-sat t-quartz" style="--ang:180deg;--rad:21cqw">
-              <a class="orrery-sat-badge" href="#pierre-quartz" title="Quartz — Pilotes v0.39.1">
+              <a class="orrery-sat-badge" href="#pierre-quartz" title="Quartz — Pilotes v0.39.2">
                 <span class="orrery-sat-icon"><img src="logos/quartz.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Quartz</span>
               </a>
             </div>
             <div class="orrery-sat t-jaspe" style="--ang:270deg;--rad:21cqw">
-              <a class="orrery-sat-badge" href="#pierre-jaspe" title="Jaspe — Interface v0.73.1">
+              <a class="orrery-sat-badge" href="#pierre-jaspe" title="Jaspe — Interface v0.75.0">
                 <span class="orrery-sat-icon"><img src="logos/jaspe.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Jaspe</span>
               </a>
@@ -1863,13 +1863,13 @@
               </a>
             </div>
             <div class="orrery-sat t-ardoise" style="--ang:135deg;--rad:34cqw">
-              <a class="orrery-sat-badge" href="#pierre-ardoise" title="Ardoise — Fichiers v0.21.6">
+              <a class="orrery-sat-badge" href="#pierre-ardoise" title="Ardoise — Fichiers v0.21.8">
                 <span class="orrery-sat-icon"><img src="logos/ardoise.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Ardoise</span>
               </a>
             </div>
             <div class="orrery-sat t-tourmaline" style="--ang:225deg;--rad:34cqw">
-              <a class="orrery-sat-badge" href="#pierre-tourmaline" title="Tourmaline — R&eacute;seau v0.9.2">
+              <a class="orrery-sat-badge" href="#pierre-tourmaline" title="Tourmaline — R&eacute;seau v0.14.0">
                 <span class="orrery-sat-icon"><img src="logos/tourmaline.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Tourmaline</span>
               </a>
@@ -1885,7 +1885,7 @@
           <!-- Orbite ext&eacute;rieure : crypto, compilateur, paquets, briques -->
           <div class="orrery-track" style="--dur:72s">
             <div class="orrery-sat t-onyx" style="--ang:20deg;--rad:46cqw">
-              <a class="orrery-sat-badge" href="#pierre-onyx" title="Onyx — Crypto v0.17.0">
+              <a class="orrery-sat-badge" href="#pierre-onyx" title="Onyx — Crypto v0.18.0">
                 <span class="orrery-sat-icon"><img src="logos/onyx.svg" width="26" height="26" alt=""></span>
                 <span class="orrery-sat-name">Onyx</span>
               </a>
@@ -1915,16 +1915,16 @@
       <details class="stone-nav-block mobile-fold" open>
         <summary class="mobile-fold-summary">Les treize pierres en un coup d'&oelig;il</summary>
         <ul class="stone-nav" aria-label="Acc&egrave;s rapide aux treize pierres">
-          <li class="t-silex"><a href="#pierre-silex-site"><img src="logos/silex.svg" width="32" height="32" alt=""><span><strong class="sn-name">Silex</strong><span class="sn-role">Syst&egrave;me · v0.48.0</span></span></a></li>
-          <li class="t-basalte"><a href="#pierre-basalte"><img src="logos/basalte.svg" width="32" height="32" alt=""><span><strong class="sn-name">Basalte</strong><span class="sn-role">Kernel · 0.34.0</span></span></a></li>
-          <li class="t-galet"><a href="#pierre-galet"><img src="logos/galet.svg" width="32" height="32" alt=""><span><strong class="sn-name">Galet</strong><span class="sn-role">Amorceur · 0.11.0</span></span></a></li>
-          <li class="t-quartz"><a href="#pierre-quartz"><img src="logos/quartz.svg" width="32" height="32" alt=""><span><strong class="sn-name">Quartz</strong><span class="sn-role">Pilotes · 0.39.1</span></span></a></li>
-          <li class="t-jaspe"><a href="#pierre-jaspe"><img src="logos/jaspe.svg" width="32" height="32" alt=""><span><strong class="sn-name">Jaspe</strong><span class="sn-role">Interface · 0.73.1</span></span></a></li>
+          <li class="t-silex"><a href="#pierre-silex-site"><img src="logos/silex.svg" width="32" height="32" alt=""><span><strong class="sn-name">Silex</strong><span class="sn-role">Syst&egrave;me · v0.48.3</span></span></a></li>
+          <li class="t-basalte"><a href="#pierre-basalte"><img src="logos/basalte.svg" width="32" height="32" alt=""><span><strong class="sn-name">Basalte</strong><span class="sn-role">Noyau · 0.35.0</span></span></a></li>
+          <li class="t-galet"><a href="#pierre-galet"><img src="logos/galet.svg" width="32" height="32" alt=""><span><strong class="sn-name">Galet</strong><span class="sn-role">Amorceur · 0.11.1</span></span></a></li>
+          <li class="t-quartz"><a href="#pierre-quartz"><img src="logos/quartz.svg" width="32" height="32" alt=""><span><strong class="sn-name">Quartz</strong><span class="sn-role">Pilotes · 0.39.2</span></span></a></li>
+          <li class="t-jaspe"><a href="#pierre-jaspe"><img src="logos/jaspe.svg" width="32" height="32" alt=""><span><strong class="sn-name">Jaspe</strong><span class="sn-role">Interface · 0.75.0</span></span></a></li>
           <li class="t-opale"><a href="#pierre-opale"><img src="logos/opale.svg" width="32" height="32" alt=""><span><strong class="sn-name">Opale</strong><span class="sn-role">Rendu · en cours</span></span></a></li>
-          <li class="t-ardoise"><a href="#pierre-ardoise"><img src="logos/ardoise.svg" width="32" height="32" alt=""><span><strong class="sn-name">Ardoise</strong><span class="sn-role">Fichiers · 0.21.6</span></span></a></li>
-          <li class="t-tourmaline"><a href="#pierre-tourmaline"><img src="logos/tourmaline.svg" width="32" height="32" alt=""><span><strong class="sn-name">Tourmaline</strong><span class="sn-role">R&eacute;seau · 0.9.2</span></span></a></li>
+          <li class="t-ardoise"><a href="#pierre-ardoise"><img src="logos/ardoise.svg" width="32" height="32" alt=""><span><strong class="sn-name">Ardoise</strong><span class="sn-role">Fichiers · 0.21.8</span></span></a></li>
+          <li class="t-tourmaline"><a href="#pierre-tourmaline"><img src="logos/tourmaline.svg" width="32" height="32" alt=""><span><strong class="sn-name">Tourmaline</strong><span class="sn-role">R&eacute;seau · 0.14.0</span></span></a></li>
           <li class="t-obsidienne"><a href="#pierre-obsidienne"><img src="logos/obsidienne.svg" width="32" height="32" alt=""><span><strong class="sn-name">Obsidienne</strong><span class="sn-role">Coffre · 0.2.12</span></span></a></li>
-          <li class="t-onyx"><a href="#pierre-onyx"><img src="logos/onyx.svg" width="32" height="32" alt=""><span><strong class="sn-name">Onyx</strong><span class="sn-role">Crypto · 0.17.0</span></span></a></li>
+          <li class="t-onyx"><a href="#pierre-onyx"><img src="logos/onyx.svg" width="32" height="32" alt=""><span><strong class="sn-name">Onyx</strong><span class="sn-role">Crypto · 0.18.0</span></span></a></li>
           <li class="t-pyrite"><a href="#pierre-pyrite"><img src="logos/pyrite.svg" width="32" height="32" alt=""><span><strong class="sn-name">Pyrite</strong><span class="sn-role">Compilateur · 0.20.1</span></span></a></li>
           <li class="t-geode"><a href="#pierre-geode"><img src="logos/geode.svg" width="32" height="32" alt=""><span><strong class="sn-name">G&eacute;ode</strong><span class="sn-role">Paquets · 0.5.1</span></span></a></li>
           <li class="t-gres"><a href="#pierre-gres"><img src="logos/gres.svg" width="32" height="32" alt=""><span><strong class="sn-name">Gr&egrave;s</strong><span class="sn-role">Briques · 0.7.0</span></span></a></li>
@@ -1946,10 +1946,10 @@
                 <span class="card-genre">Vitrine officielle</span>
               </div>
             </div>
-            <span class="pill stone-pill">v1.18.0 · FR / EN</span>
+            <span class="pill stone-pill">FR / EN</span>
           </div>
           <p class="card-pitch">Le site bilingue du projet Silex : une visite honn&ecirc;te de ce qui tourne aujourd'hui et de ce qui reste &agrave; b&acirc;tir.</p>
-          <img class="card-shot" src="shots/silex-site.webp" alt="Accueil du site officiel silex-forge.github.io : pr&eacute;sentation de Silex 0.48.0 et grille des treize pierres" loading="lazy">
+          <img class="card-shot" src="shots/silex-site.webp" alt="Accueil du site officiel silex-forge.github.io : pr&eacute;sentation de Silex 0.48.3 et grille des treize pierres" loading="lazy">
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
@@ -1960,7 +1960,7 @@
           </details>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://silex-forge.github.io/">Visiter le site <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.48.0">Silex v0.48.0</a>
+            <a class="btn" href="https://github.com/silex-forge/silex/releases/tag/v0.48.3">Silex v0.48.3</a>
           </div>
         </article>
 
@@ -1970,19 +1970,19 @@
               <img class="stone-logo" src="logos/basalte.svg" width="40" height="40" alt="">
               <div>
                 <h3 class="card-title">Basalte 🌋</h3>
-                <span class="card-genre">Kernel</span>
+                <span class="card-genre">Noyau</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.34.0 · Rust</span>
+            <span class="pill stone-pill">v0.35.0 · Rust</span>
           </div>
           <p class="card-pitch">Le micro-noyau &agrave; capacit&eacute;s de Silex : m&eacute;moire, ordonnancement multi-c&oelig;urs, messages et droits, rien de plus.</p>
-          <img class="card-shot" src="shots/basalte.webp" alt="Pr&eacute;sentation de Basalte v0.34.0 : isolation par capacit&eacute;s et IOMMU, multi-c&oelig;urs, caches devant le tas et journal syst&egrave;me" loading="lazy">
+          <img class="card-shot" src="shots/basalte.webp" alt="Pr&eacute;sentation de Basalte v0.35.0 : isolation par capacit&eacute;s et IOMMU, r&eacute;servation m&eacute;moire d&egrave;s la projection, caches et journal syst&egrave;me" loading="lazy">
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
             <li><strong>Isolation stricte :</strong> Un processus par pilote ou service, confinement DMA par IOMMU et protection W^X.</li>
-            <li><strong>Caches et &eacute;ch&eacute;ances :</strong> Caches d'allocations devant le tas, appels IPC born&eacute;s dans le temps et portes d'interruption versionn&eacute;es.</li>
-            <li><strong>Transparence syst&egrave;me :</strong> Journal non bloquant et mesures CPU, m&eacute;moire et processus pour le Moniteur.</li>
+            <li><strong>Quotas pay&eacute;s d'avance :</strong> Tables de pages r&eacute;serv&eacute;es d&egrave;s la projection, restitution imm&eacute;diate du quota et notifications orphelines propres.</li>
+            <li><strong>Multi-c&oelig;urs et transparence :</strong> Caches d'allocations devant le tas, journal non bloquant et mesures pour le Moniteur.</li>
           </ul>
           </details>
           <details class="card-details">
@@ -1991,7 +1991,7 @@
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/basalte">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/basalte/releases/tag/v0.34.0">Release v0.34.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/basalte/releases/tag/v0.35.0">Release v0.35.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -2004,14 +2004,14 @@
                 <span class="card-genre">Amorceur</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.11.0 · Rust</span>
+            <span class="pill stone-pill">v0.11.1 · Rust</span>
           </div>
-          <p class="card-pitch">Un chargeur UEFI x86_64 de 301 Kio sans une ligne de C, qui remplace GRUB et d&eacute;marre Basalte ou un autre OS.</p>
+          <p class="card-pitch">Un chargeur UEFI x86_64 de 305 Kio sans une ligne de C, qui remplace GRUB et d&eacute;marre Basalte ou un autre OS.</p>
           <img class="card-shot" src="shots/galet.webp" alt="Menu graphique de Galet : choix des syst&egrave;mes, d&eacute;finition 2560 &times; 1600 et aide des touches en bas" loading="lazy">
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
-            <li><strong>R&eacute;solution native :</strong> Choisit la meilleure d&eacute;finition jusqu'&agrave; 3 840 &times; 2 400, ajustable au clavier.</li>
+            <li><strong>R&eacute;solution de la dalle :</strong> S&eacute;lection vid&eacute;o renforc&eacute;e jusqu'&agrave; 3 840 &times; 2 400 pour atteindre la plus grande surface utile, ajustable au clavier.</li>
             <li><strong>Menu habill&eacute; :</strong> Logo Silex, aide des touches, cha&icirc;nage vers d'autres OS et messages en fran&ccedil;ais.</li>
             <li><strong>Z&eacute;ro configuration :</strong> Un seul fichier BOOTX64.EFI autonome, sans script de d&eacute;marrage &agrave; maintenir.</li>
           </ul>
@@ -2023,7 +2023,7 @@
           <div class="card-actions">
             <a class="btn" href="https://silex-forge.github.io/#galet-grub">Galet face &agrave; GRUB</a>
             <a class="btn" href="https://github.com/silex-forge/galet">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/galet/releases/tag/v0.11.0">Release v0.11.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/galet/releases/tag/v0.11.1">Release v0.11.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -2036,15 +2036,15 @@
                 <span class="card-genre">Pilotes</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.39.1 · Rust</span>
+            <span class="pill stone-pill">v0.39.2 · Rust</span>
           </div>
           <p class="card-pitch">Tous les pilotes en espace utilisateur : un processus confin&eacute; par p&eacute;riph&eacute;rique, cantonn&eacute; &agrave; sa puce.</p>
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
             <li><strong>Affichage et entr&eacute;es :</strong> virtio-gpu 2D en double tampon, curseur mat&eacute;riel, repli micrologiciel, PS/2 et USB xHCI.</li>
-            <li><strong>Stockage et r&eacute;seau :</strong> Disques NVMe confin&eacute;s par IOMMU, r&eacute;seau c&acirc;bl&eacute; virtio-net et pilotes Wi-Fi 802.11.</li>
-            <li><strong>Micrologiciel Wi-Fi :</strong> Chargement complet jusqu'&agrave; la lecture de la configuration mat&eacute;rielle et de l'adresse MAC.</li>
+            <li><strong>Stockage et r&eacute;seau :</strong> Disques NVMe confin&eacute;s par IOMMU, r&eacute;seau c&acirc;bl&eacute; et pilotes Wi-Fi 802.11.</li>
+            <li><strong>Journal discret :</strong> Les pilotes r&eacute;seau et Wi-Fi masquent les noms de r&eacute;seaux et les adresses mat&eacute;rielles dans le journal syst&egrave;me.</li>
           </ul>
           </details>
           <details class="card-details">
@@ -2053,7 +2053,7 @@
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/quartz">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/quartz/releases/tag/v0.39.1">Release v0.39.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/quartz/releases/tag/v0.39.2">Release v0.39.2 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -2066,16 +2066,16 @@
                 <span class="card-genre">Interface</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.73.1 · Rust</span>
+            <span class="pill stone-pill">v0.75.0 · Rust</span>
           </div>
           <p class="card-pitch">La bo&icirc;te &agrave; outils graphique sur processeur et la charte visuelle de Silex, en Rust pur sans d&eacute;pendance.</p>
           <img class="card-shot" src="shots/jaspe.webp" alt="Application Fichiers dessin&eacute;e par Jaspe : dossier personnel, barre d'outils et barre d'&eacute;tat de persistance" loading="lazy">
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
-            <li><strong>Applications du bureau :</strong> Fichiers, R&eacute;glages &agrave; 14 cat&eacute;gories, Notes, Mat&eacute;riel, Moniteur et Terminal.</li>
+            <li><strong>Infobulles et Alt-Tab clavier :</strong> Les boutons &agrave; ic&ocirc;ne seule annoncent leur r&ocirc;le au focus ou au survol ; navigation compl&egrave;te d'Alt-Tab au clavier.</li>
+            <li><strong>Moniteur clair :</strong> Mise en page adaptative sans chevauchement et mention &laquo;&nbsp;non mesur&eacute;&nbsp;&raquo; plut&ocirc;t que de faux z&eacute;ros.</li>
             <li><strong>Verrouillage net :</strong> Vues Fichiers et Notes, titres de fen&ecirc;tres et aper&ccedil;us Alt-Tab vid&eacute;s d&egrave;s le verrouillage du volume.</li>
-            <li><strong>Charte des pierres :</strong> Nouvelles ic&ocirc;nes de la gamme et effacement imm&eacute;diat des champs secrets en m&eacute;moire.</li>
           </ul>
           </details>
           <details class="card-details">
@@ -2084,7 +2084,7 @@
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/jaspe">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/jaspe/releases/tag/v0.73.1">Release v0.73.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/jaspe/releases/tag/v0.75.0">Release v0.75.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -2126,15 +2126,15 @@
                 <span class="card-genre">Fichiers</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.21.6 · Rust</span>
+            <span class="pill stone-pill">v0.21.8 · Rust</span>
           </div>
           <p class="card-pitch">Syst&egrave;me de fichiers en copie sur &eacute;criture avec sommes de contr&ocirc;le : le volume reste coh&eacute;rent apr&egrave;s coupure.</p>
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
-            <li><strong>Chiffrement par domaine :</strong> Noms et contenus scell&eacute;s en XChaCha20-Poly1305 via Onyx, sans perte sur coupure.</li>
-            <li><strong>Verrouillage net :</strong> Destruction du trousseau au verrouillage et effacement de chaque bloc m&eacute;moire lib&eacute;r&eacute;.</li>
-            <li><strong>Cloisonnement :</strong> Dossiers priv&eacute;s par service, quotas avec espace r&eacute;serv&eacute; et lecture seule ext4.</li>
+            <li><strong>Dossiers priv&eacute;s li&eacute;s :</strong> Chaque dossier priv&eacute; est li&eacute; cryptographiquement &agrave; son client, emp&ecirc;chant tout &eacute;change hors ligne.</li>
+            <li><strong>Chiffrement par domaine :</strong> Noms et contenus scell&eacute;s en XChaCha20-Poly1305 via Onyx, avec effacement du trousseau au verrouillage.</li>
+            <li><strong>Int&eacute;grit&eacute; et quotas :</strong> Protection contre les cycles de r&eacute;pertoires, quotas avec espace r&eacute;serv&eacute; et lecture seule ext4.</li>
           </ul>
           </details>
           <details class="card-details">
@@ -2143,7 +2143,7 @@
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/ardoise">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/ardoise/releases/tag/v0.21.6">Release v0.21.6 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/ardoise/releases/tag/v0.21.8">Release v0.21.8 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -2156,15 +2156,15 @@
                 <span class="card-genre">R&eacute;seau</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.9.2 · Rust</span>
+            <span class="pill stone-pill">v0.14.0 · Rust</span>
           </div>
           <p class="card-pitch">La pile r&eacute;seau de Silex en Rust pur : Ethernet, Wi-Fi WPA2-Personnel, DHCPv4, DNS, TCP et TLS 1.3.</p>
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
-            <li><strong>R&eacute;vocation stricte :</strong> Une liste CRL refus&eacute;e, expir&eacute;e ou future bloque explicitement la configuration TLS.</li>
-            <li><strong>Budget m&eacute;moire garanti :</strong> Plafond calcul&eacute; en constantes sur les listes CRL et poign&eacute;e de main TLS born&eacute;e contre la saturation.</li>
-            <li><strong>Z&eacute;ro code unsafe :</strong> Logique r&eacute;seau en no_std + alloc, appuy&eacute;e sur la cryptographie d'Onyx.</li>
+            <li><strong>Silence aux portes ferm&eacute;es :</strong> Filtrage silencieux avant la pile IP : les sondes vers des ports ferm&eacute;s ou protocoles inconnus restent sans r&eacute;ponse.</li>
+            <li><strong>TLS 1.3 strict et born&eacute; :</strong> R&eacute;vocation CRL obligatoire, budget m&eacute;moire garanti en constantes et poign&eacute;e de main born&eacute;e.</li>
+            <li><strong>Z&eacute;ro code unsafe :</strong> Logique r&eacute;seau en no_std + alloc, appuy&eacute;e sur Onyx, avec briques HTTP et politiques pr&ecirc;tes.</li>
           </ul>
           </details>
           <details class="card-details">
@@ -2173,7 +2173,7 @@
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/tourmaline">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/tourmaline/releases/tag/v0.9.2">Release v0.9.2 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/tourmaline/releases/tag/v0.14.0">Release v0.14.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -2216,15 +2216,15 @@
                 <span class="card-genre">Cryptographie</span>
               </div>
             </div>
-            <span class="pill stone-pill">v0.17.0 · Rust</span>
+            <span class="pill stone-pill">v0.18.0 · Rust</span>
           </div>
           <p class="card-pitch">Une couche cryptographique unique en Rust sans C pour tout Silex : scellement, d&eacute;rivation, signatures et TLS 1.3.</p>
           <details class="card-more" open>
             <summary class="card-more-summary">Points cl&eacute;s</summary>
             <ul class="card-list">
-            <li><strong>API anti-erreurs :</strong> Nonces uniques impos&eacute;s par le compilateur, domaines s&eacute;par&eacute;s et effacement auto des cl&eacute;s.</li>
-            <li><strong>Scellement sur place :</strong> Chiffrement AEAD sans allocation et remise &agrave; z&eacute;ro imm&eacute;diate en cas de refus.</li>
-            <li><strong>TLS 1.3 et WPA2 :</strong> Fournisseur onyx-rustls, Argon2id, SHA-256 et Ed25519 strict, 100 % Rust.</li>
+            <li><strong>API anti-erreurs :</strong> Nonces uniques impos&eacute;s par le compilateur, type MacTag d&eacute;di&eacute;, domaines s&eacute;par&eacute;s et effacement auto des cl&eacute;s.</li>
+            <li><strong>TLS 1.3 durci :</strong> Refus des cl&eacute;s ECDSA compress&eacute;es, rejet des cl&eacute;s HKDF vides et scellement AEAD sur place sans allocation.</li>
+            <li><strong>100 % Rust sans C :</strong> Fournisseur onyx-rustls, Argon2id, SHA-256, Ed25519 strict et primitives WPA2.</li>
           </ul>
           </details>
           <details class="card-details">
@@ -2233,7 +2233,7 @@
           </details>
           <div class="card-actions">
             <a class="btn" href="https://github.com/silex-forge/onyx">D&eacute;p&ocirc;t</a>
-            <a class="btn btn-primary" href="https://github.com/silex-forge/onyx/releases/tag/v0.17.0">Release v0.17.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/silex-forge/onyx/releases/tag/v0.18.0">Release v0.18.0 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
 
@@ -3009,7 +3009,7 @@
         </div>
       </div>
       <div class="demo-gallery">
-        <a class="demo-tile" href="https://silex-forge.github.io/"><img src="shots/silex-site.webp" alt="Site officiel de Silex v1.18.0" loading="lazy"><span>silex-forge.github.io &mdash; les treize pierres, le bureau et Galet face &agrave; GRUB 🪨</span></a>
+        <a class="demo-tile" href="https://silex-forge.github.io/"><img src="shots/silex-site.webp" alt="Site officiel de Silex" loading="lazy"><span>silex-forge.github.io &mdash; les treize pierres, le bureau et Galet face &agrave; GRUB 🪨</span></a>
         <a class="demo-tile" href="https://nethttp.net"><img src="shots/micro-blog-static.webp" alt="micro-blog-static" loading="lazy"><span>micro-blog-static &mdash; blog statique PHP, th&egrave;mes sur-mesure et recherche 📝</span></a>
         <a class="demo-tile" href="https://yrbane.github.io/youtubator/"><img src="shots/youtubator.webp" alt="youtubator" loading="lazy"><span>youtubator &mdash; mixe YouTube et fichiers locaux ou laisse l'automix jouer 🎛️</span></a>
         <a class="demo-tile" href="https://news.nethttp.net"><img src="shots/veilleur.webp" alt="veilleur" loading="lazy"><span>veilleur &mdash; tes sources d'actu en un fil sans algorithme, PWA et notifs 📰</span></a>
